@@ -35,7 +35,18 @@ REPO = "yuban"
 # 每个版本要上传的附件：(本机路径, 平台说明)
 # 2.0/2.1/2.2 的产物分别保存在 dist/、dist-android/、release/Windows/（均不入库）。
 VERSION_SPECS = {
+    "v1.2": [
+        ("release/发行版产物/语伴-v1.2.apk", "Android 7.0+（历史归档）"),
+    ],
+    "v1.3": [
+        ("release/发行版产物/语伴-v1.3.apk", "Android 7.0+（历史归档）"),
+    ],
+    "v1.4": [
+        ("release/发行版产物/语伴-v1.4.apk", "Android 7.0+（历史归档）"),
+    ],
     "v2.0": [
+        ("release/发行版产物/语伴-从零到会-v2.0-免安装.exe", "Windows 10/11 64 位（免安装）"),
+        ("release/发行版产物/语伴-管理员破解版-v2.0-免安装.exe", "Windows 10/11 64 位（免安装·管理员版）"),
         ("dist-android/语伴-v2.0.apk", "Android 7.0+"),
     ],
     "v2.1": [
@@ -53,7 +64,7 @@ VERSION_SPECS = {
         ("dist-android/语伴-2.2.apk", "Android 7.0+"),
     ],
 }
-ORDER = ["v2.0", "v2.1", "v2.2"]
+ORDER = ["v1.2", "v1.3", "v1.4", "v2.0", "v2.1", "v2.2"]
 
 
 def die(msg):
