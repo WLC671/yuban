@@ -8,6 +8,8 @@
     python tools/publish_gitee.py --only v2.2
     python tools/publish_gitee.py --dry-run  # 只检查文件与说明，不调用接口
 
+不设环境变量直接运行也可以：脚本会提示粘贴令牌（输入不回显）。
+
 脚本做四件事：
   1. 按 VERSION_SPECS 找齐每个版本在本机的产物（安装包 / 免安装版 / APK）；
   2. 用 Gitee OpenAPI 建 tag 与发行版，说明取自 CHANGELOG.md 对应小节；
@@ -244,7 +246,13 @@ def main():
 
     token = os.environ.get("GITEE_TOKEN") or os.environ.get("GITEE_ACCESS_TOKEN")
     if not token:
-        die("先设置环境变量 GITEE_TOKEN（Gitee → 设置 → 安全设置 → 私人令牌，勾选 projects）")
+        try:
+            import getpass
+            token = getpass.getpass("粘贴 Gitee 私人令牌（输入不回显，回车确认）：").strip()
+        except Exception:
+            token = ""
+    if not token:
+        die("未提供令牌。可先 set GITEE_TOKEN=xxx，或运行后按提示粘贴")
     for t in tags:
         publish(t, token, update_notes=a.update_notes)
 
