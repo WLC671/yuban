@@ -1,0 +1,490 @@
+# -*- coding: utf-8 -*-
+"""把课程数据、单元主题、语言元数据、音频、i18n 文案注入模板，生成自包含 HTML。"""
+import base64
+import json
+import os
+
+from curriculum import COURSES, LANGS, TOPICS
+from i18n_data import UI, UI_LANGS as BASE_LANGS
+from i18n_fr_ru import FR, RU, TOPIC_FR, TOPIC_RU
+from i18n_th_eo import EO, TH
+from i18n_v2 import V2
+from i18n_v21 import V21
+from i18n_more import MORE
+from lang_names import LOCAL_NAMES
+from translate_data import build_dict as _build_dict
+
+VERSION = "2.2"
+
+# 之后陆续上线的活动语言（只显示名字，做一门加一门）；夏威夷语已在 2.1 正式上线
+ACTIVITY_SOON = ["Te Reo Māori", "Diné Bizaad", "Gàidhlig", "Kernewek"]
+
+# 2.1 顶栏 logo：随当前目标语言变字样（用该语言自己的文字写“语伴 / yuban”），
+# 底色沿用选语言界面 .badge.<lang> 的渐变，所以图标和卡片一眼对得上。
+LOGOS = {
+    "zh": "语伴", "yue": "語伴", "en": "yuban", "ja": "ゴバン", "ko": "어반",
+    "es": "yuban", "de": "yuban", "fr": "yuban", "ru": "юбан", "th": "ยูบาน",
+    "eo": "yuban",
+    "ain": "ユバン", "bo": "ཡུ་བན", "mn": "юбан", "ug": "يۇبان",
+    "za": "yuban", "ii": "yuban", "khb": "yuban", "hea": "yuban", "kmc": "yuban",
+    "tji": "yuban",
+    "ta": "யுபான்", "bn": "যুবান", "gu": "યુબાન", "mr": "युबान", "ur": "یوبان",
+    "vi": "yuban", "ar": "يوبان", "fa": "یوبان", "ha": "yuban", "ckb": "یوبان",
+    "ps": "یوبان", "sw": "yuban", "yo": "yuban", "ig": "yuban", "am": "ዩባን",
+    "gn": "yuban", "qu": "yuban", "id": "yuban", "fil": "yuban", "jv": "yuban",
+    "haw": "yuban",
+}
+
+# 新增文案：key -> [zh, en, ja, ko, es, de]（fr/ru 见 i18n_fr_ru）
+EXTRA = {
+    "continueLearning": [
+        "继续学习", "Continue learning", "学習を続ける", "계속 학습하기",
+        "Seguir aprendiendo", "Weiterlernen"],
+    "levelCards":   ["{n} 张卡片", "{n} cards", "{n} 枚のカード", "{n}장 카드",
+                     "{n} tarjetas", "{n} Karten"],
+    "lessonWord":   ["第 {n} 课", "Lesson {n}", "第 {n} 課", "{n}과", "Lección {n}", "Lektion {n}"],
+    "toastNativeKeep": [
+        "母语已换成 {lang}，界面和当前课程都已切换，学习进度全部保留",
+        "Native language set to {lang}. Interface and course kept, all progress saved",
+        "母語を {lang} に変更しました。画面もコースもそのまま、進捗は保持されます",
+        "모국어를 {lang}(으)로 변경했습니다. 화면과 코스는 유지되고 진도는 보존됩니다",
+        "Idioma nativo: {lang}. Interfaz y curso mantenidos, progreso guardado",
+        "Muttersprache: {lang}. Oberfläche und Kurs bleiben, Fortschritt gespeichert"],
+    "toastNativeConflict": [
+        "{lang} 现在是你的母语。这门课的进度已完整保留，请选一门新的目标语言",
+        "{lang} is now your native language. Its progress is saved — pick a new course",
+        "{lang} が母語になりました。このコースの進捗は保存済みです。新しいコースを選んでください",
+        "{lang}이(가) 모국어가 되었습니다. 진도는 저장되었습니다. 새 코스를 선택하세요",
+        "Ahora {lang} es tu lengua nativa. El progreso está guardado: elige otro curso",
+        "{lang} ist jetzt deine Muttersprache. Fortschritt gespeichert — wähle einen neuen Kurs"],
+    "goalCards":    ["{n} 张/天", "{n}/day", "{n} 枚/日", "{n}장/일",
+                     "{n}/día", "{n}/Tag"],
+
+    # —— 阶段（初学→大师）——
+    "stageQ":       ["你大概是什么水平？", "What level are you at?", "今のレベルはどのくらいですか？",
+                     "현재 수준은 어느 정도인가요?", "¿Cuál es tu nivel actual?",
+                     "Auf welchem Niveau bist du?"],
+    "stageSub":     ["选一个起点，各阶段独立记进度，之后随时能换",
+                     "Pick a starting point. Each stage keeps its own progress, and you can switch anytime.",
+                     "開始地点を選んでください。段階ごとに進捗を保存し、いつでも変更できます。",
+                     "시작 지점을 고르세요. 단계별로 진도가 따로 저장되고 언제든 바꿀 수 있습니다.",
+                     "Elige un punto de partida. Cada etapa guarda su propio progreso y puedes cambiarla cuando quieras.",
+                     "Wähle einen Einstieg. Jede Stufe speichert ihren eigenen Fortschritt, wechseln jederzeit möglich."],
+    "stage1":       ["初学", "Beginner", "入門", "입문", "Principiante", "Anfänger"],
+    "stage2":       ["略懂", "Elementary", "初級", "초급", "Elemental", "Grundlagen"],
+    "stage3":       ["老手", "Intermediate", "中級", "중급", "Intermedio", "Mittelstufe"],
+    "stage4":       ["高手", "Advanced", "上級", "고급", "Avanzado", "Fortgeschritten"],
+    "stage5":       ["大师", "Master", "達人", "달인", "Maestro", "Meister"],
+    "stageDesc1":   ["从字母和发音起步，一关一关打基础",
+                     "Start with the alphabet and sounds, building basics level by level",
+                     "文字と発音から始め、一関ずつ基礎を固めます",
+                     "문자와 발음부터 시작해 한 관씩 기초를 쌓습니다",
+                     "Empieza con el alfabeto y los sonidos, base por base",
+                     "Beginne mit Alphabet und Lauten, Grundlage für Grundlage"],
+    "stageDesc2":   ["日常高频词：家人、食物、颜色、时间",
+                     "Everyday high-frequency words: family, food, colors, time",
+                     "日常でよく使う語彙：家族・食べ物・色・時間",
+                     "일상 고빈도 어휘: 가족, 음식, 색, 시간",
+                     "Palabras cotidianas: familia, comida, colores, tiempo",
+                     "Alltagswortschatz: Familie, Essen, Farben, Zeit"],
+    "stageDesc3":   ["能聊身边的事：身体、购物、住家、出行",
+                     "Talk about your surroundings: body, shopping, home, transport",
+                     "身近な話題：体・買い物・住まい・移動",
+                     "주변 이야기: 몸, 쇼핑, 집, 이동",
+                     "Habla de tu entorno: cuerpo, compras, casa, transporte",
+                     "Über den Alltag sprechen: Körper, Einkaufen, Wohnen, Verkehr"],
+    "stageDesc4":   ["表达感受与观点，应付工作和突发状况",
+                     "Express feelings and opinions, handle work and surprises",
+                     "感情と意見を伝え、仕事や急な出来事に対応",
+                     "감정과 의견을 표현하고 일과 돌발 상황을 처리",
+                     "Expresa emociones y opiniones, resuelve trabajo e imprevistos",
+                     "Gefühle und Meinungen ausdrücken, Arbeit und Unerwartetes meistern"],
+    "stageDesc5":   ["长句、习语与地道表达，接近母语者",
+                     "Long sentences, idioms and natural phrasing — near-native",
+                     "長文・慣用句・自然な言い回しで母語話者に近づく",
+                     "긴 문장, 관용구, 자연스러운 표현으로 원어민에 가까워지기",
+                     "Frases largas, modismos y expresiones naturales, casi nativo",
+                     "Lange Sätze, Redewendungen und natürlicher Ausdruck — fast muttersprachlich"],
+    "stageUnits":   ["单元 {a}–{b}", "Units {a}–{b}", "ユニット {a}–{b}", "유닛 {a}–{b}",
+                     "Unidades {a}–{b}", "Einheiten {a}–{b}"],
+    "stageRange":   ["{s} 阶段 · {u} 单元", "{s} stages · {u} units", "{s} 段階 · {u} ユニット",
+                     "{s}단계 · {u}유닛", "{s} etapas · {u} unidades", "{s} Stufen · {u} Einheiten"],
+    "changeStage":  ["切换阶段", "Change stage", "段階を変更", "단계 변경", "Cambiar etapa", "Stufe wechseln"],
+    "stageCurrent": ["当前阶段", "Current stage", "現在の段階", "현재 단계", "Etapa actual", "Aktuelle Stufe"],
+    "stageDone":    ["已学 {n}/{t} 关", "{n}/{t} levels done", "{n}/{t} 関クリア", "{n}/{t}관 완료",
+                     "{n}/{t} niveles hechos", "{n}/{t} Stufen geschafft"],
+    "stageNew":     ["从这个阶段开始", "Start here", "ここから開始", "여기서 시작",
+                     "Empezar aquí", "Hier starten"],
+    "toastStage":   ["已切换到「{stage}」，接着这里的进度学",
+                     "Switched to {stage} — resuming its progress",
+                     "「{stage}」に切り替えました。この段階の続きから再開します",
+                     "{stage}(으)로 바꿨습니다. 이 단계 진도부터 이어집니다",
+                     "Cambiado a {stage}: sigue su progreso",
+                     "Zu {stage} gewechselt — Fortschritt wird fortgesetzt"],
+    "stageCleared": ["这个阶段全部通关了", "Stage cleared!", "この段階を全クリア！",
+                     "이 단계를 모두 통과했습니다!", "¡Etapa completada!", "Diese Stufe ist geschafft!"],
+    "stageClearedSub": ["换到下一个阶段接着学，或留下复习",
+                        "Move to the next stage, or stay and review",
+                        "次の段階へ進むか、ここで復習しましょう",
+                        "다음 단계로 넘어가거나 여기서 복습하세요",
+                        "Pasa a la siguiente etapa o repasa aquí",
+                        "Zur nächsten Stufe wechseln oder hier wiederholen"],
+    "nextStage":    ["进入「{stage}」阶段", "Go to {stage}", "「{stage}」へ進む",
+                     "{stage} 단계로", "Ir a {stage}", "Zu {stage}"],
+    "resetStage":   ["重置本阶段进度（{stage}）", "Reset this stage's progress ({stage})",
+                     "この段階の進捗をリセット（{stage}）", "이 단계 진도 초기화 ({stage})",
+                     "Reiniciar el progreso de esta etapa ({stage})",
+                     "Fortschritt dieser Stufe zurücksetzen ({stage})"],
+    "resetStageDesc": ["只清空当前阶段的解锁和成绩，其他阶段不动",
+                       "Only clears this stage's unlocks and scores; other stages untouched",
+                       "現在の段階の解除と成績だけ消します。他の段階はそのまま",
+                       "현재 단계의 해제와 점수만 지웁니다. 다른 단계는 그대로",
+                       "Solo borra esta etapa; las demás no cambian",
+                       "Löscht nur diese Stufe; andere bleiben unberührt"],
+
+    # —— 活动语言 / 管理员版 ——
+    "activitySection": ["活动语言（限时小课包）", "Event languages (limited packs)",
+                        "イベント言語（期間限定ミニコース）", "이벤트 언어 (한정 미니 코스)",
+                        "Lenguas de evento (packs limitados)", "Event-Sprachen (kleine Pakete)"],
+    "activityNote": ["只开一个小课包，挑最常用的说法，学完能聊上两句",
+                     "A small pack of the most useful phrases — enough to chat a little",
+                     "小さな課だけ。よく使う言い方に絞って、学び終えれば少し話せます",
+                     "작은 코스만. 가장 자주 쓰는 표현만 골라 배우면 간단히 대화할 수 있습니다",
+                     "Solo 10 unidades con lo más usado: suficiente para conversar un poco",
+                     "Nur 10 Einheiten mit dem Wichtigsten — genug für ein kleines Gespräch"],
+    "activityTag":  ["活动", "Event", "イベント", "이벤트", "Evento", "Event"],
+    "activityStageDesc": ["后半段的常用词：食物、动物、身体、动作、打招呼",
+                          "The rest of the everyday words: food, animals, body, actions, greetings",
+                          "残りの常用語：食べ物・動物・体・動作・あいさつ",
+                          "나머지 일상 단어: 음식, 동물, 몸, 동작, 인사",
+                          "El resto de palabras básicas: comida, animales, cuerpo, acciones, saludos",
+                          "Die übrigen Alltagswörter: Essen, Tiere, Körper, Handlungen, Begrüßung"],
+    "comingSoon":   ["更多活动语言陆续更新：", "More event languages coming:",
+                     "イベント言語は順次追加：", "이벤트 언어는 계속 추가됩니다:",
+                     "Más lenguas de evento muy pronto:", "Weitere Event-Sprachen folgen:"],
+    "adminTag":     ["管理员版", "Admin", "管理者版", "관리자판", "Versión admin", "Admin-Version"],
+    "adminSection": ["管理员功能", "Admin tools", "管理者機能", "관리자 기능",
+                     "Herramientas de admin", "Admin-Werkzeuge"],
+    "adminUnlockAll": ["一键全部通关", "Unlock everything", "すべてクリアにする",
+                       "전부 클리어", "Desbloquear todo", "Alles freischalten"],
+    "adminUnlockDesc": ["破解版：任何关卡都能直接进，测验一律判及格",
+                        "Unlocked build: every level opens directly and every quiz passes",
+                        "解除版：どの関も直接入れ、クイズは必ず合格",
+                        "해제판: 모든 관에 바로 입장하고 퀴즈는 무조건 통과",
+                        "Versión desbloqueada: cualquier nivel se abre y todo test aprueba",
+                        "Freigeschaltete Version: jede Stufe direkt zugänglich, jeder Test bestanden"],
+
+    # —— 新词 / 复习标记 ——
+    "newWord":      ["新词", "New", "新しい語", "새 단어", "Nueva", "Neu"],
+    "reviewTag":    ["复习", "Review", "復習", "복습", "Repaso", "Wiederholung"],
+    "newRev":       ["{a} 新 · {b} 复习", "{a} new · {b} review", "新{a}・復習{b}",
+                     "새 {a} · 복습 {b}", "{a} nuevas · {b} repaso",
+                     "{a} neu · {b} Wiederholung"],
+    "reviewWrong":  ["复习错题（{n}）", "Review mistakes ({n})", "間違いを復習（{n}）",
+                     "오답 복습 ({n})", "Repasar errores ({n})", "Fehler wiederholen ({n})"],
+    "reviewNothing": ["还没有需要复习的词，先去闯几关",
+                      "Nothing to review yet — clear a few levels first",
+                      "復習する語はまだありません。まず関を進めよう",
+                      "아직 복습할 단어가 없습니다. 먼저 관을 진행하세요",
+                      "Aún no hay nada que repasar: avanza algunos niveles",
+                      "Noch nichts zu wiederholen – mach erst ein paar Stufen"],
+    "passedNoQuiz": ["这关已通关，不用再测验", "Already cleared — no quiz needed",
+                     "この関は合格済み、クイズは不要", "이미 통과한 관이라 퀴즈는 필요 없습니다",
+                     "Nivel superado: no hace falta repetir el test",
+                     "Bereits bestanden – kein Test nötig"],
+    "requiz":       ["再测一次（冲星）", "Retake quiz (farm stars)", "もう一度テスト（星ねらい）",
+                     "다시 테스트 (별 노리기)", "Repetir test (por estrellas)",
+                     "Test wiederholen (für Sterne)"],
+    "reviewLeft":   ["还剩 {n} 个错题待复习", "{n} mistakes left to review",
+                     "復習待ちの誤りは残り {n} 個", "복습할 오답 {n}개 남음",
+                     "Quedan {n} errores por repasar", "Noch {n} Fehler zu wiederholen"],
+    "reviewClearAll": ["错题都清干净了", "All mistakes cleared", "誤りはすべて解消",
+                       "오답을 모두 정리했습니다", "Todos los errores resueltos",
+                       "Alle Fehler abgehakt"],
+
+    # —— 卡片类型（词 / 词组 / 语法 / 句子）与拼句题 ——
+    "kindWord":     ["词", "Word", "単語", "단어", "Palabra", "Wort"],
+    "kindPhrase":   ["词组", "Phrase", "熟語", "구", "Frase", "Wendung"],
+    "kindGrammar":  ["语法", "Grammar", "文法", "문법", "Gramática", "Grammatik"],
+    "kindSentence": ["句子", "Sentence", "文", "문장", "Oración", "Satz"],
+    "gExample":     ["例句", "Example", "例文", "예문", "Ejemplo", "Beispiel"],
+    "qOrder":       ["把词块排成一句话", "Build the sentence", "語を並べて文を作る",
+                     "단어를 배열해 문장 만들기", "Ordena la frase", "Satz bauen"],
+    "qOrderHint":   ["点词块，按顺序拼出来", "Tap the words in order", "語を順番にタップ",
+                     "단어를 순서대로 탭하세요", "Toca las palabras en orden",
+                     "Wörter der Reihe nach tippen"],
+    "qCheck":       ["检查", "Check", "確認", "확인", "Comprobar", "Prüfen"],
+
+    # —— 存档导出 / 导入 ——
+    "dataSection":  ["存档与数据", "Save data", "セーブデータ", "저장 데이터",
+                     "Datos y guardado", "Daten & Sicherung"],
+    "exportSave":   ["导出存档", "Export save", "セーブを書き出す", "세이브 내보내기",
+                     "Exportar partida", "Spielstand exportieren"],
+    "exportSaveDesc": ["生成一段存档码，复制走就能在别的设备恢复进度",
+                       "Generates a code — copy it to restore this progress on another device",
+                       "セーブコードを作ります。コピーすれば別の端末で復元できます",
+                       "세이브 코드를 만들어 두면 다른 기기에서 복원할 수 있습니다",
+                       "Genera un código; cópialo y recupera el progreso en otro dispositivo",
+                       "Erzeugt einen Code – kopiert holt er den Fortschritt auf andere Geräte"],
+    "importSave":   ["导入存档", "Import save", "セーブを読み込む", "세이브 가져오기",
+                     "Importar partida", "Spielstand importieren"],
+    "importSaveDesc": ["粘贴存档码，用它覆盖当前的进度",
+                       "Paste a save code to overwrite the current progress",
+                       "セーブコードを貼り付けて現在の進捗を上書きします",
+                       "세이브 코드를 붙여 넣어 현재 진행도를 덮어씁니다",
+                       "Pega un código para sobrescribir el progreso actual",
+                       "Code einfügen und den aktuellen Fortschritt überschreiben"],
+    "copyCode":     ["复制", "Copy", "コピー", "복사", "Copiar", "Kopieren"],
+    "copied":       ["已复制", "Copied", "コピーしました", "복사했습니다", "Copiado", "Kopiert"],
+    "importBad":    ["存档码无效，请确认复制完整", "Invalid save code — check it was copied in full",
+                     "セーブコードが無効です。全体をコピーしたか確認を",
+                     "세이브 코드가 올바르지 않습니다. 전체를 복사했는지 확인하세요",
+                     "Código inválido: comprueba que lo copiaste entero",
+                     "Ungültiger Code – prüfe, ob alles kopiert wurde"],
+    "importOk":     ["存档已导入", "Save imported", "セーブを読み込みました", "세이브를 가져왔습니다",
+                     "Partida importada", "Spielstand importiert"],
+    "importConfirm": ["导入会覆盖当前的全部进度，确定继续吗",
+                      "Importing will overwrite all current progress. Continue?",
+                      "読み込むと現在の進捗はすべて上書きされます。続けますか",
+                      "가져오면 현재 진행도가 모두 덮어써집니다. 계속할까요",
+                      "Importar sobrescribirá todo el progreso. ¿Continuar?",
+                      "Importieren überschreibt den gesamten Fortschritt. Fortfahren?"],
+    "saveNote":     ["进度存在本机；换设备或卸载重装前，先导出一份",
+                     "Progress is stored on this device — export before switching devices or reinstalling",
+                     "進捗は端末内に保存されます。機種変更や再インストールの前に書き出しておくと安心",
+                     "진행도는 이 기기에 저장됩니다. 기기 변경이나 재설치 전에 내보내 두세요",
+                     "El progreso se guarda aquí: expórtalo antes de cambiar de equipo o reinstalar",
+                     "Fortschritt liegt lokal – vor Gerätewechsel oder Neuinstallation exportieren"],
+}
+
+# 20 个单元主题文案
+for i, row in enumerate(TOPICS, start=1):
+    EXTRA["topic%d" % i] = list(row)
+
+UI_BY_LANG = {lang: {k: vals[i] for k, vals in UI.items()} for i, lang in enumerate(BASE_LANGS)}
+for k, vals in EXTRA.items():
+    for i, lang in enumerate(BASE_LANGS):
+        UI_BY_LANG[lang][k] = vals[i]
+
+# 追加法语 / 俄语 / 泰语 / 世界语
+UI_BY_LANG["fr"] = dict(FR)
+UI_BY_LANG["ru"] = dict(RU)
+UI_BY_LANG["th"] = dict(TH)
+UI_BY_LANG["eo"] = dict(EO)
+for lang, topics in (("fr", TOPIC_FR), ("ru", TOPIC_RU)):
+    for i, name in enumerate(topics, start=1):
+        UI_BY_LANG[lang]["topic%d" % i] = name
+
+# v2.0 新增/改写文案（工具页、两栏设置、个性化、关于）
+for _lang, _rows in V2.items():
+    if _lang in UI_BY_LANG:
+        UI_BY_LANG[_lang].update(_rows)
+
+# v2.1 新增文案：特级大师 / 上帝 / 上帝以上，深研与母语深研说明
+for _lang, _rows in V21.items():
+    if _lang in UI_BY_LANG:
+        UI_BY_LANG[_lang].update(_rows)
+
+# 2.0：母语候选 = 全部课程语言。没有专门翻译的语言整份回退英文（粤语叠在中文上），
+# 这样界面上永远不会冒出生造的小语种文案；往后在 i18n_more.py 补键即可覆盖。
+NATIVE_LANGS = list(COURSES.keys())
+UI_LANGS = list(NATIVE_LANGS)
+for _lang in NATIVE_LANGS:
+    if _lang in UI_BY_LANG:
+        if _lang in MORE:
+            UI_BY_LANG[_lang].update(MORE[_lang])
+        continue
+    _base = "zh" if _lang == "yue" else "en"
+    _d = dict(UI_BY_LANG[_base])
+    _d.update(MORE.get(_lang, {}))
+    UI_BY_LANG[_lang] = _d
+
+# —— 完整性守卫：任何语言缺任何 key 立刻报错，避免界面上冒出 key 名 ——
+all_keys = set(UI_BY_LANG["zh"])
+problems = []
+for lang in UI_LANGS:
+    if lang not in UI_BY_LANG:
+        problems.append("缺少语言 %s" % lang)
+        continue
+    for k in all_keys:
+        v = UI_BY_LANG[lang].get(k)
+        if v is None or (isinstance(v, str) and not v.strip()):
+            problems.append("%s 缺文案 %s" % (lang, k))
+    extra_keys = set(UI_BY_LANG[lang]) - all_keys
+    for k in sorted(extra_keys):
+        problems.append("%s 多出 key %s（其他语言没有，界面会显示 key 名）" % (lang, k))
+if problems:
+    raise SystemExit("文案校验失败：\n  " + "\n  ".join(problems[:20]))
+
+with open("app_template.html", encoding="utf-8") as f:
+    tpl = f.read()
+
+# —— 音频来源：桌面版内嵌 base64；手机版导出独立 mp3（体积省 1/3、首屏解析快） ——
+import sys
+
+MOBILE = "--mobile" in sys.argv
+PREVIEW = "--preview" in sys.argv      # 轻量预览版：音频外链，给右侧面板/浏览器快速打开用
+ADMIN = "--admin" in sys.argv
+if MOBILE or PREVIEW:
+    import hashlib
+    import shutil
+    from curriculum import audio_jobs
+
+    out_dir = os.path.join("mobile", "www") if MOBILE else "preview"
+    dst_dir = os.path.join(out_dir, "audio")
+    os.makedirs(dst_dir, exist_ok=True)
+    mp, au, copied, missing = {}, {}, 0, []
+    for aid, text, lang in audio_jobs():
+        h = hashlib.md5(aid.encode()).hexdigest()
+        src = os.path.join("audio_small", h + ".mp3")
+        if not os.path.exists(src):
+            missing.append(aid)
+            continue
+        shutil.copyfile(src, os.path.join(dst_dir, h + ".mp3"))
+        mp[aid] = aid
+        au[aid] = h + ".mp3"
+        copied += 1
+    audio = {"map": mp, "audio": au, "base": "audio/"}
+    out_path = os.path.join(out_dir, "index.html")
+    if missing:
+        print("警告：%d 条音频缺失，例如 %s" % (len(missing), missing[:3]))
+    audio_bytes = sum(os.path.getsize(os.path.join(dst_dir, v)) for v in au.values())
+else:
+    with open("audio_data.json", encoding="utf-8") as f:
+        audio = json.load(f)
+    out_path = "language-learning-admin.html" if ADMIN else "language-learning.html"
+    audio_bytes = sum(len(x) for x in audio["audio"].values())
+
+# —— 注入工具页 / 字体 / 背景 ——
+from tools_data import kana as _kana, ipa as _ipa
+import curriculum as _cur
+
+with open("pinyin_chart.json", encoding="utf-8") as _f:
+    _pinyin = json.load(_f)
+
+_alpha = {}
+for _k, _v in _cur.SYMBOLS.items():
+    if _k in ("zh", "ja"):
+        continue
+    _alpha[_k] = {"zh": LANGS.get(_k, {}).get("autonym", _k),
+                  "en": LANGS.get(_k, {}).get("en", _k),
+                  "badge": LANGS.get(_k, {}).get("badge", "A"),
+                  "u1": [{"f": x["f"], "p": x.get("p", "")} for x in _v.get("u1", [])],
+                  "u2": [{"f": x["f"], "p": x.get("p", "")} for x in _v.get("u2", [])]}
+TOOLS = {"kana": _kana(), "pinyin": _pinyin, "ipa": _ipa(), "alpha": _alpha}
+
+# 语伴翻译 · 离线词典（从课程语料抽取，原文 -> 中英释义）
+DICT = _build_dict()
+
+# 背景图：用户提供的五张图，转成 jpg 后内嵌
+BG = {}
+for _bid in ("lake", "oasis", "city", "snow", "court"):
+    # 手机端用竖版主题图（backgrounds/m/），桌面端用横版；竖版缺失时回退横版
+    _p = "backgrounds/m/bg-%s.jpg" % _bid if MOBILE else "backgrounds/bg-%s.jpg" % _bid
+    if MOBILE and not os.path.exists(_p):
+        _p = "backgrounds/bg-%s.jpg" % _bid
+    if os.path.exists(_p):
+        with open(_p, "rb") as _f:
+            BG[_bid] = "data:image/jpeg;base64," + base64.b64encode(_f.read()).decode()
+
+# 内嵌少数文字字体：彝文、新傣泐文、藏文、传统蒙古文在 Windows / Android 上经常没有可用字形
+FONT_FACES = [
+    ("fonts/Noto_Sans_Yi.ttf", "Yuban Yi", "U+A000-A4CF"),
+    ("fonts/Noto_Sans_New_Tai_Lue.ttf", "Yuban Tai Lue", "U+1980-19DF"),
+    ("fonts/Noto_Serif_Tibetan.ttf", "Yuban Tibetan", "U+0F00-0FFF"),
+    ("fonts/NotoSansMongolian.ttf", "Yuban Mongolian", "U+1800-18AF"),
+]
+faces = []
+for _path, _fam, _rng in FONT_FACES:
+    if not os.path.exists(_path):
+        print("缺字体文件：%s（相应文字会退回系统字体）" % _path)
+        continue
+    with open(_path, "rb") as _f:
+        _b64 = base64.b64encode(_f.read()).decode()
+    faces.append("@font-face{font-family:'%s';src:url(data:font/ttf;base64,%s) format('truetype');"
+                 "font-display:swap;unicode-range:%s;}" % (_fam, _b64, _rng))
+
+
+def _parse_ranges(text):
+    out = set()
+    for part in text.split(","):
+        part = part.strip().lower().replace("u+", "")
+        if not part:
+            continue
+        if "-" in part:
+            a, b = part.split("-")[:2]
+            out.update(range(int(a, 16), int(b, 16) + 1))
+        elif "?" in part:
+            lo = int(part.replace("?", "0"), 16)
+            hi = int(part.replace("?", "f"), 16)
+            out.update(range(lo, hi + 1))
+        else:
+            out.add(int(part, 16))
+    return out
+
+
+# 先替换数据占位符，再按"实际用到的字符"筛字体切片（整套四套字体 11MB，
+# 只内嵌用得到的切片，体积小很多）
+for _ph, _val in (("__COURSES__", json.dumps(COURSES, ensure_ascii=False)),
+                  ("__LANGS__", json.dumps(LANGS, ensure_ascii=False)),
+                  ("__LOGOS__", json.dumps(LOGOS, ensure_ascii=False)),
+                  ("__LOCAL_NAMES__", json.dumps(LOCAL_NAMES, ensure_ascii=False)),
+                  ("__AUDIO__", json.dumps(audio, ensure_ascii=False)),
+                  ("__UI__", json.dumps(UI_BY_LANG, ensure_ascii=False)),
+                  ("__UI_LANGS__", json.dumps(UI_LANGS, ensure_ascii=False)),
+                  ("__NATIVE_LANGS__", json.dumps(NATIVE_LANGS, ensure_ascii=False)),
+                  ("__ADMIN__", "true" if ADMIN else "false"),
+                  ("__SOON__", json.dumps(ACTIVITY_SOON, ensure_ascii=False)),
+                  ("__TOOLS__", json.dumps(TOOLS, ensure_ascii=False, separators=(",", ":"))),
+                  ("__DICT__", json.dumps(DICT, ensure_ascii=False, separators=(",", ":"))),
+                  ("__BG__", json.dumps(BG, ensure_ascii=False, separators=(",", ":"))),
+                  ("__VERSION__", VERSION)):
+    tpl = tpl.replace(_ph, _val)
+
+_used = {ord(c) for c in tpl if ord(c) > 0x7F}
+FONT_META = {}
+_meta_path = os.path.join("fonts", "slices", "meta.json")
+if os.path.exists(_meta_path):
+    with open(_meta_path, encoding="utf-8") as _f:
+        _slices = json.load(_f)
+    for _fid, _fam in _slices.items():
+        _fam_css = "Yuban " + "".join(x.capitalize() for x in _fid)
+        _kept = 0
+        _bytes = 0
+        for _b in _fam["blocks"]:
+            _rg = _parse_ranges(_b["range"])
+            if not (_rg & _used):
+                continue
+            _fp = os.path.join("fonts", "slices", _fid, _b["file"])
+            if not os.path.exists(_fp):
+                continue
+            with open(_fp, "rb") as _f:
+                _raw = _f.read()
+            _kept += 1
+            _bytes += len(_raw)
+            faces.append("@font-face{font-family:'%s';src:url(data:font/woff2;base64,%s) format('woff2');"
+                         "font-display:swap;unicode-range:%s;}" % (
+                             _fam_css, base64.b64encode(_raw).decode(), _b["range"]))
+        FONT_META[_fid] = {"zh": _fam["zh"], "en": _fam["en"], "css": _fam_css,
+                           "slices": _kept}
+        print("字体 %-8s 保留 %3d/%3d 切片 %.2f MB" % (_fid, _kept, len(_fam["blocks"]), _bytes / 1048576))
+tpl = tpl.replace("/* __FONT_FACES__ */", "\n".join(faces))
+tpl = tpl.replace("__FONTS__", json.dumps(FONT_META, ensure_ascii=False))
+
+
+os.makedirs(os.path.dirname(out_path) or ".", exist_ok=True)
+with open(out_path, "w", encoding="utf-8") as f:
+    f.write(tpl)
+
+size = os.path.getsize(out_path)
+lessons = sum(len(v["levels"]) for v in COURSES.values())
+slots = sum(len(lv["items"]) for v in COURSES.values() for lv in v["levels"])
+print("生成 %s (%s): %.2f MB" % (out_path, "手机版·音频独立文件" if MOBILE else "桌面版·内嵌音频",
+                                size / 1048576))
+print("课程: %d 门, %d 关, %d 卡位, 每门 %d 单元 × %d 课"
+      % (len(COURSES), lessons, slots, len(COURSES["zh"]["unitTopics"]),
+         len(COURSES["zh"]["levels"]) // len(COURSES["zh"]["unitTopics"])))
+print("音频: %d 段, %.1f MB" % (len(audio["audio"]), audio_bytes / 1048576))
+print("界面语言: %d 种 (%s), 每种 %d 条文案"
+      % (len(UI_LANGS), ",".join(UI_LANGS), len(UI_BY_LANG["zh"])))
+print("母语候选: %s" % ",".join(NATIVE_LANGS))

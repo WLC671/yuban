@@ -1,0 +1,51 @@
+# -*- coding: utf-8 -*-
+"""2.1：各语言的本地化名称（按界面语言 = 母语显示）。
+
+目标语言卡片第二行原先固定显示英文名，中文母语时会冒出 Tibetan / Mongolian。
+这里按 UI 语言给出名称；没覆盖到的小语种回退英文。
+"""
+
+LOCAL_NAMES = {
+    "zh": {"zh": "中文", "en": "Chinese", "ja": "中国語", "ko": "중국어", "es": "chino", "de": "Chinesisch", "fr": "chinois", "ru": "китайский", "th": "ภาษาจีน"},
+    "en": {"zh": "英语", "en": "English", "ja": "英語", "ko": "영어", "es": "inglés", "de": "Englisch", "fr": "anglais", "ru": "английский", "th": "ภาษาอังกฤษ"},
+    "ja": {"zh": "日语", "en": "Japanese", "ja": "日本語", "ko": "일본어", "es": "japonés", "de": "Japanisch", "fr": "japonais", "ru": "японский", "th": "ภาษาญี่ปุ่น"},
+    "ko": {"zh": "韩语", "en": "Korean", "ja": "韓国語", "ko": "한국어", "es": "coreano", "de": "Koreanisch", "fr": "coréen", "ru": "корейский", "th": "ภาษาเกาหลี"},
+    "es": {"zh": "西班牙语", "en": "Spanish", "ja": "スペイン語", "ko": "스페인어", "es": "español", "de": "Spanisch", "fr": "espagnol", "ru": "испанский", "th": "ภาษาสเปน"},
+    "de": {"zh": "德语", "en": "German", "ja": "ドイツ語", "ko": "독일어", "es": "alemán", "de": "Deutsch", "fr": "allemand", "ru": "немецкий", "th": "ภาษาเยอรมัน"},
+    "yue": {"zh": "粤语", "en": "Cantonese", "ja": "広東語", "ko": "광둥어", "es": "cantonés", "de": "Kantonesisch", "fr": "cantonais", "ru": "кантонский", "th": "ภาษากวางตุ้ง"},
+    "fr": {"zh": "法语", "en": "French", "ja": "フランス語", "ko": "프랑스어", "es": "francés", "de": "Französisch", "fr": "français", "ru": "французский", "th": "ภาษาฝรั่งเศส"},
+    "ru": {"zh": "俄语", "en": "Russian", "ja": "ロシア語", "ko": "러시아어", "es": "ruso", "de": "Russisch", "fr": "russe", "ru": "русский", "th": "ภาษารัสเซีย"},
+    "th": {"zh": "泰语", "en": "Thai", "ja": "タイ語", "ko": "태국어", "es": "tailandés", "de": "Thailändisch", "fr": "thaï", "ru": "тайский", "th": "ภาษาไทย"},
+    "eo": {"zh": "世界语", "en": "Esperanto", "ja": "エスペラント語", "ko": "에스페란토어", "es": "esperanto", "de": "Esperanto", "fr": "espéranto", "ru": "эсперанто", "th": "ภาษาเอสเปรันโต"},
+    "ain": {"zh": "阿伊努语", "en": "Ainu", "ja": "アイヌ語", "ko": "아이누어", "es": "ainu", "de": "Ainu", "fr": "aïnou", "ru": "айнский", "th": "ภาษาอินู"},
+    "bo": {"zh": "藏语", "en": "Tibetan", "ja": "チベット語", "ko": "티베트어", "es": "tibetano", "de": "Tibetisch", "fr": "tibétain", "ru": "тибетский", "th": "ภาษาทิเบต"},
+    "mn": {"zh": "蒙古语", "en": "Mongolian", "ja": "モンゴル語", "ko": "몽골어", "es": "mongol", "de": "Mongolisch", "fr": "mongol", "ru": "монгольский", "th": "ภาษามองโกเลีย"},
+    "ug": {"zh": "维吾尔语", "en": "Uyghur", "ja": "ウイグル語", "ko": "위구르어", "es": "uigur", "de": "Uigurisch", "fr": "ouïghour", "ru": "уйгурский", "th": "ภาษาอุยกูร์"},
+    "ii": {"zh": "彝语", "en": "Nuosu Yi", "ja": "イ語", "ko": "이어", "es": "yi", "de": "Yi", "fr": "yi", "ru": "и", "th": "ภาษาอี๋"},
+    "khb": {"zh": "傣语", "en": "Tai Lue", "ja": "タイ・ルー語", "ko": "따이루어", "es": "tai lue", "de": "Tai Lü", "fr": "taï lü", "ru": "тай-лы", "th": "ภาษาไทลื้อ"},
+    "za": {"zh": "壮语", "en": "Zhuang", "ja": "チワン語", "ko": "좡어", "es": "zhuang", "de": "Zhuang", "fr": "zhuang", "ru": "чжуанский", "th": "ภาษาจ้วง"},
+    "hea": {"zh": "苗语（黔东）", "en": "Miao (Qiandong)", "ja": "ミャオ語（黔東）", "ko": "먀오어", "es": "miao", "de": "Miao", "fr": "miao", "ru": "мяо", "th": "ภาษาแม้ว"},
+    "kmc": {"zh": "侗语", "en": "Kam (Dong)", "ja": "トン語", "ko": "둥어", "es": "kam", "de": "Kam", "fr": "kam", "ru": "кам", "th": "ภาษาต้ง"},
+    "tji": {"zh": "土家语", "en": "Tujia", "ja": "トゥチャ語", "ko": "투자어", "es": "tujia", "de": "Tujia", "fr": "tujia", "ru": "туцзя", "th": "ภาษาตู่เจีย"},
+    "ta": {"zh": "泰米尔语", "en": "Tamil", "ja": "タミル語", "ko": "타밀어", "es": "tamil", "de": "Tamil", "fr": "tamoul", "ru": "тамильский", "th": "ภาษาทมิฬ"},
+    "bn": {"zh": "孟加拉语", "en": "Bengali", "ja": "ベンガル語", "ko": "벵골어", "es": "bengalí", "de": "Bengalisch", "fr": "bengali", "ru": "бенгальский", "th": "ภาษาเบงกาลี"},
+    "gu": {"zh": "古吉拉特语", "en": "Gujarati", "ja": "グジャラート語", "ko": "구자라트어", "es": "guyaratí", "de": "Gujarati", "fr": "gujarati", "ru": "гуджарати", "th": "ภาษาคุชราต"},
+    "mr": {"zh": "马拉地语", "en": "Marathi", "ja": "マラーティー語", "ko": "마라티어", "es": "maratí", "de": "Marathi", "fr": "marathi", "ru": "маратхи", "th": "ภาษามราฐี"},
+    "ur": {"zh": "乌尔都语", "en": "Urdu", "ja": "ウルドゥー語", "ko": "우르두어", "es": "urdu", "de": "Urdu", "fr": "ourdou", "ru": "урду", "th": "ภาษาอูรดู"},
+    "vi": {"zh": "越南语", "en": "Vietnamese", "ja": "ベトナム語", "ko": "베트남어", "es": "vietnamita", "de": "Vietnamesisch", "fr": "vietnamien", "ru": "вьетнамский", "th": "ภาษาเวียดนาม"},
+    "ar": {"zh": "阿拉伯语", "en": "Arabic", "ja": "アラビア語", "ko": "아랍어", "es": "árabe", "de": "Arabisch", "fr": "arabe", "ru": "арабский", "th": "ภาษาอาหรับ"},
+    "fa": {"zh": "波斯语", "en": "Persian", "ja": "ペルシア語", "ko": "페르시아어", "es": "persa", "de": "Persisch", "fr": "persan", "ru": "персидский", "th": "ภาษาเปอร์เซีย"},
+    "ha": {"zh": "豪萨语", "en": "Hausa", "ja": "ハウサ語", "ko": "하우사어", "es": "hausa", "de": "Hausa", "fr": "haoussa", "ru": "хауса", "th": "ภาษาฮัวซา"},
+    "ckb": {"zh": "库尔德语（索拉尼）", "en": "Kurdish (Sorani)", "ja": "クルド語（ソラニ）", "ko": "쿠르드어(소라니)", "es": "kurdo (soraní)", "de": "Kurdisch (Sorani)", "fr": "kurde (sorani)", "ru": "курдский (сорани)", "th": "ภาษาเคิร์ด (โซรานี)"},
+    "ps": {"zh": "普什图语", "en": "Pashto", "ja": "パシュトー語", "ko": "파슈토어", "es": "pastún", "de": "Paschtu", "fr": "pachto", "ru": "пушту", "th": "ภาษาปัชโต"},
+    "sw": {"zh": "斯瓦希里语", "en": "Swahili", "ja": "スワヒリ語", "ko": "스와힐리어", "es": "suajili", "de": "Suaheli", "fr": "swahili", "ru": "суахили", "th": "ภาษาสวาฮีลี"},
+    "yo": {"zh": "约鲁巴语", "en": "Yoruba", "ja": "ヨルバ語", "ko": "요루바어", "es": "yoruba", "de": "Yoruba", "fr": "yoruba", "ru": "йоруба", "th": "ภาษาโยรูบา"},
+    "ig": {"zh": "伊博语", "en": "Igbo", "ja": "イボ語", "ko": "이보어", "es": "igbo", "de": "Igbo", "fr": "igbo", "ru": "игбо", "th": "ภาษาอิกโบ"},
+    "am": {"zh": "阿姆哈拉语", "en": "Amharic", "ja": "アムハラ語", "ko": "암하라어", "es": "amárico", "de": "Amharisch", "fr": "amharique", "ru": "амхарский", "th": "ภาษาอัมฮารา"},
+    "gn": {"zh": "瓜拉尼语", "en": "Guarani", "ja": "グアラニー語", "ko": "과라니어", "es": "guaraní", "de": "Guaraní", "fr": "guarani", "ru": "гуарани", "th": "ภาษากัวรานี"},
+    "qu": {"zh": "克丘亚语", "en": "Quechua", "ja": "ケチュア語", "ko": "케추아어", "es": "quechua", "de": "Quechua", "fr": "quechua", "ru": "кечуа", "th": "ภาษาเกชัว"},
+    "id": {"zh": "印尼语", "en": "Indonesian", "ja": "インドネシア語", "ko": "인도네시아어", "es": "indonesio", "de": "Indonesisch", "fr": "indonésien", "ru": "индонезийский", "th": "ภาษาอินโดนีเซีย"},
+    "fil": {"zh": "他加禄语", "en": "Tagalog", "ja": "タガログ語", "ko": "타갈로그어", "es": "tagalo", "de": "Tagalog", "fr": "tagalog", "ru": "тагальский", "th": "ภาษาตากาล็อก"},
+    "jv": {"zh": "爪哇语", "en": "Javanese", "ja": "ジャワ語", "ko": "자와어", "es": "javanés", "de": "Javanisch", "fr": "javanais", "ru": "яванский", "th": "ภาษาชวา"},
+    "haw": {"zh": "夏威夷语", "en": "Hawaiian", "ja": "ハワイ語", "ko": "하와이어", "es": "hawaiano", "de": "Hawaiianisch", "fr": "hawaïen", "ru": "гавайский", "th": "ภาษาฮาวาย"},
+}

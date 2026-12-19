@@ -1,0 +1,12 @@
+{
+  "appId": "com.yuban.lingopal",
+  "appName": "语伴",
+  "webDir": "www",
+  "android": {
+    "allowMixedContent": false,
+    "webContentsDebuggingEnabled": false
+  },
+  "server": {
+    "androidScheme": "https"
+  }
+}

@@ -1,0 +1,67 @@
+# ===== 生成物（跑 build_app.py / gen_audio.py / make_fonts.py 就能再生成，不进仓库）=====
+language-learning.html
+language-learning-admin.html
+audio_data.json
+audio_cache/
+audio_small/
+preview/
+dist/
+dist-android/
+.tmp/
+build/
+*.spec
+
+# 字体切片（由 make_fonts.py 从 fonts/*.ttf 生成）
+fonts/slices/
+
+# ===== 安卓 =====
+mobile/android/build/
+mobile/android/.gradle/
+mobile/android/app/build/
+mobile/android/app/src/main/assets/public/
+mobile/android/capacitor-cordova-android-plugins/
+mobile/www/
+mobile/node_modules/
+mobile/local.properties
+mobile/android/local.properties
+mobile/build_release.log
+android-tools/
+
+# ===== iOS =====
+mobile/ios/App/Pods/
+mobile/ios/App/build/
+mobile/ios/App/App/public/
+
+# ===== 鸿蒙 =====
+harmony/entry/src/main/resources/rawfile/
+harmony/entry/build/
+harmony/entry/oh_modules/
+harmony/oh_modules/
+harmony/.hvigor/
+harmony/local.properties
+
+# ===== 绝不能进仓库 =====
+# 签名密钥：泄露就能冒名发布
+mobile/yuban-release.jks
+*.jks
+*.keystore
+# 打包出来的可执行文件（二进制太大，也不该走 git）
+*.exe
+*.apk
+*.aab
+*.idsig
+
+# ===== 本地交付物 / 个人资料 =====
+release/
+.workbuddy/
+*.miora
+
+# ===== 系统/编辑器杂物 =====
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+__pycache__/
+*.pyc
+*.log

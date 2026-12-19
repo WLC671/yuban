@@ -1,0 +1,18 @@
+{
+  "name": "yuban-lingopal",
+  "version": "1.0.0",
+  "private": true,
+  "description": "LingoPal / 语伴 - zero to fluent language learning",
+  "scripts": {
+    "sync": "cap sync android",
+    "build:apk": "cd android && gradlew assembleDebug"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.0.0",
+    "@capacitor/core": "^7.0.0",
+    "@capacitor/ios": "^7.6.11"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.0.0"
+  }
+}
