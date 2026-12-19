@@ -26,6 +26,23 @@
 - **外观与无障碍**：浅色 / 深色 / 跟随系统三档主题，5 套背景，多档字号，霞鹜文楷等 4 套中文字体子集 + 藏 / 彝 / 蒙 / 新傣仂 4 套少数字体。
 - **数据留在本地**：学习进度存 `localStorage`（桌面端落在独立的浏览器配置目录），支持导出 / 导入存档码跨设备迁移；安装、覆盖升级、卸载都不会碰到学习数据。
 
+## 📦 下载安装
+
+所有可执行产物都放在 [**Releases**](https://gitee.com/wlc_flies/yuban/releases)，不占用 Git 历史；完整更新内容见 [CHANGELOG.md](CHANGELOG.md)。
+
+| 版本 | 平台 | 下载入口 |
+| :--- | :--- | :--- |
+| **v2.2（当前最新）** | Windows 10/11 · Android 7.0+ | [前往 v2.2 下载](https://gitee.com/wlc_flies/yuban/releases/tag/v2.2) |
+| v2.1 | Windows 10/11 · Android 7.0+ | [前往 v2.1 下载](https://gitee.com/wlc_flies/yuban/releases/tag/v2.1) |
+| v2.0 | Android 7.0+ | [前往 v2.0 下载](https://gitee.com/wlc_flies/yuban/releases/tag/v2.0) |
+
+**怎么选**
+
+- **Windows 新手**：下载 `语伴-2.2-安装包.exe`，双击按向导安装（免管理员权限，可选创建桌面快捷方式）。
+- **Windows 免安装**：下载 `语伴-从零到会.exe`，放哪都能双击运行；`管理员版 / 管理员破解版` 是全解锁调试版，存档独立（`.yuban-admin`）。
+- **Android**：下载 `语伴-2.2.apk` 直接安装；与旧版同签名，覆盖安装自动保留进度（鸿蒙 4.x 及以下同样可装）。
+- 每个附件的 SHA-256 校验值都写在对应发行版的说明里。
+
 ## 🎬 宣传视频
 
 [![语伴 2.2 宣传片](docs/media/promo-cover.jpg)](docs/media/yuban-2.2-promo.mp4)
