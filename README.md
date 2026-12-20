@@ -12,6 +12,8 @@
 </div>
 
 > **语伴**是一款**离线优先**的多语言学习应用：课程、文案、发音与字体全部打包进一个可自包含运行的 HTML；Windows、Android、iOS、HarmonyOS 都只是它的「外壳」。
+>
+> 💬 **用过就来评论区说两句** → [写评价 / 看评价](https://gitee.com/wlc_flies/yuban/issues)
 
 ![语伴 2.2 课程地图](docs/media/desktop-map.jpg)
 
@@ -44,6 +46,18 @@
 - 每个附件的 SHA-256 校验值都写在对应发行版的说明里。
 
 > 更早的 v1.0 – v1.4 是最初一天的连续迭代（9 → 21 门语言、APK `versionCode 1–5`）。当时还没有 Windows 安装包（安装向导从 v2.1 才提供），只有免安装单文件 EXE 和 APK。v1.2 / v1.3 / v1.4 的 APK 已找回并归档，其 Windows EXE 与 v1.0 / v1.1 的产物未能找回；版本要点见 [CHANGELOG.md](CHANGELOG.md)、归档文件见各版本发行版。
+
+## 💬 用户反馈（评论区）
+
+用过语伴的话，欢迎留一句评价。**这个仓库的 Issue 就是评论区**：用 Gitee 账号（微信 / QQ 都能登录）就能发言，不用另外注册，也不用发邮件。
+
+| 想做什么 | 去哪 |
+| :--- | :--- |
+| ⭐ **写评价 / 打分 / 提建议** | [新建「使用体验 / 评价」](https://gitee.com/wlc_flies/yuban/issues/new?template=feedback.md)（模板会自动带上打分、版本、使用感受） |
+| 🐞 **报告问题（报错、闪退、翻译或发音不对）** | [新建「问题反馈」](https://gitee.com/wlc_flies/yuban/issues/new?template=bug.md) |
+| 📖 **看看别人怎么说** | [全部 Issue](https://gitee.com/wlc_flies/yuban/issues) —— 也可以在别人的帖子里直接回复补充 |
+
+> 反馈前建议先看 [CHANGELOG.md](CHANGELOG.md) 或在 [Releases](https://gitee.com/wlc_flies/yuban/releases) 确认自己用的是最新版，避免重复提到已经修好的问题。
 
 ## 🎬 宣传视频
 
