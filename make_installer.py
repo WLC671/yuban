@@ -17,7 +17,7 @@ import shutil
 import subprocess
 import sys
 
-VERSION = "2.2"
+VERSION = "3.1"
 ROOT = os.path.dirname(os.path.abspath(__file__))
 DIST = os.path.join(ROOT, "dist")
 STAGE = os.path.join(ROOT, ".tmp", "nsis_stage")

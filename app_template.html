@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>语伴 · 从零到会</title>
+<link rel="icon" id="appFavicon" type="image/png" href="__APP_ICON__">
+<link rel="apple-touch-icon" id="appTouchIcon" href="__APP_ICON__">
 <style>
 /* __FONT_FACES__ */
 :root{
@@ -63,7 +65,7 @@ body.has-bg .card-panel,body.has-bg .tool-card,body.has-bg .winmodal{backdrop-fi
 .center-screen{max-width:820px;margin:5vh auto;padding:0 18px;text-align:center;}
 .center-screen h1{font-size:2rem;margin:0 0 6px;}.center-screen p.sub{color:var(--muted);margin:0 0 26px;}
 .lang-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px;}
-.lang-card{background:var(--card);border:2px solid var(--border);border-radius:var(--radius);padding:18px;
+.lang-card{background:linear-gradient(160deg,var(--card),var(--soft));border:2px solid var(--border);border-radius:var(--radius);padding:18px;
   text-align:left;transition:.2s;display:flex;align-items:center;gap:12px;min-width:0;}
 .lang-card>div{min-width:0;}
 .lang-card .name,.lang-card .en{overflow-wrap:anywhere;}
@@ -113,6 +115,17 @@ body.has-bg .card-panel,body.has-bg .tool-card,body.has-bg .winmodal{backdrop-fi
 .badge.id,.brand .logo.id{background:linear-gradient(135deg,#dc2626,#f59e0b);}
 .badge.fil,.brand .logo.fil{background:linear-gradient(135deg,#1d4ed8,#ef4444);}
 .badge.jv,.brand .logo.jv{background:linear-gradient(135deg,#78350f,#d97706);}
+.badge.sh,.brand .logo.sh{background:linear-gradient(135deg,#0ea5e9,#22d3ee);}
+.badge.sc,.brand .logo.sc{background:linear-gradient(135deg,#ea580c,#f97316);}
+.badge.nan,.brand .logo.nan{background:linear-gradient(135deg,#059669,#34d399);}
+.badge.hak,.brand .logo.hak{background:linear-gradient(135deg,#16a34a,#84cc16);}
+.badge.teo,.brand .logo.teo{background:linear-gradient(135deg,#0891b2,#0ea5e9);}
+.badge.wz,.brand .logo.wz{background:linear-gradient(135deg,#7c3aed,#c084fc);}
+.badge.nt,.brand .logo.nt{background:linear-gradient(135deg,#475569,#94a3b8);}
+.badge.brl,.brand .logo.brl{background:linear-gradient(135deg,#1f2937,#64748b);}
+.badge.zh-CN,.brand .logo.zh-CN{background:linear-gradient(135deg,#f43f5e,#fb923c);}
+.badge.zh-TW,.brand .logo.zh-TW{background:linear-gradient(135deg,#8b5cf6,#ec4899);}
+.badge.zh-SG,.brand .logo.zh-SG{background:linear-gradient(135deg,#dc2626,#f59e0b);}
 /* —— 2.1 传统蒙古文竖排 —— */
 html[data-vert="1"] .flash .main,html[data-vert="1"] .q-prompt .big,html[data-vert="1"] .g-ex{
   writing-mode:vertical-lr;text-orientation:upright;font-family:"Yuban Mongolian",sans-serif;
@@ -182,6 +195,7 @@ html[data-vert="1"] .g-tok,html[data-vert="1"] .g-toks{font-family:"Yuban Mongol
 .card-tag.rev{background:var(--card2);color:var(--muted);border-color:var(--border);}
 .card-tag.tphrase{background:rgba(99,102,241,.13);color:var(--primary);border-color:rgba(99,102,241,.35);}
 .card-tag.tgram{background:rgba(245,158,11,.16);color:var(--amber);border-color:rgba(245,158,11,.4);}
+.card-tag.tpseudo{background:rgba(244,114,182,.14);color:var(--accent);border-color:rgba(244,114,182,.4);}
 .card-tag.tsent{background:rgba(244,63,94,.13);color:var(--accent);border-color:rgba(244,63,94,.35);}
 .tags{position:absolute;top:12px;right:14px;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;}
 /* —— 语法卡 —— */
@@ -404,6 +418,13 @@ html[data-vert="1"] .g-tok,html[data-vert="1"] .g-toks{font-family:"Yuban Mongol
   font-size:.72rem;font-weight:700;padding:14px 8px 5px;text-align:left;}
 .bg-opt.active{border-color:var(--primary);box-shadow:0 0 0 2px var(--soft);}
 .bg-opt.none{display:flex;align-items:center;justify-content:center;background:var(--card2);color:var(--muted);font-size:.82rem;font-weight:700;}
+/* 3.1：应用图标选择（语言主题色） */
+.icon-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:8px;margin-top:8px;max-height:200px;overflow-y:auto;padding:3px 2px;}
+.icon-opt{display:flex;flex-direction:column;align-items:center;gap:4px;border:2px solid transparent;background:transparent;border-radius:13px;padding:5px 2px;cursor:pointer;}
+.icon-opt img{width:42px;height:42px;border-radius:11px;display:block;box-shadow:0 2px 6px rgba(15,23,42,.16);}
+.icon-opt span{font-size:.66rem;color:var(--muted);line-height:1.1;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.icon-opt.active{border-color:var(--primary);background:var(--soft);}
+.icon-opt.active span{color:var(--text);font-weight:700;}
 /* 字号滑杆 */
 .fs-row{display:flex;align-items:center;gap:12px;margin-top:8px;flex-wrap:wrap;}
 .fs-row input[type=range]{flex:1;min-width:140px;accent-color:var(--primary);}
@@ -443,6 +464,28 @@ html[data-vert="1"] .g-tok,html[data-vert="1"] .g-toks{font-family:"Yuban Mongol
 .tr-note{margin-top:8px;font-size:.78rem;color:var(--warn,#b45309);}
 .tr-hint{margin-top:12px;font-size:.75rem;color:var(--muted);}
 .tr-key{width:100%;padding:10px 12px;border:1.5px solid var(--border);border-radius:11px;background:var(--card2);color:var(--text);font-size:.9rem;box-sizing:border-box;}
+.bd-fields{display:flex;gap:8px;flex-wrap:wrap;align-items:center;}
+.bd-fields .tr-key{flex:1 1 160px;width:auto;}
+/* 3.1：离线提示（翻译页顶部条 + 结果下方小字） */
+.tr-offbar{display:flex;align-items:center;gap:8px;padding:9px 12px;margin-bottom:12px;border:1px solid rgba(180,83,9,.28);
+  border-radius:10px;background:rgba(180,83,9,.09);color:var(--warn,#b45309);font-size:.82rem;font-weight:600;line-height:1.4;}
+.tr-offbar::before{content:'';width:7px;height:7px;border-radius:50%;background:currentColor;flex:none;opacity:.85;}
+.tr-offnote{display:flex;align-items:center;gap:6px;margin-top:8px;font-size:.78rem;color:var(--warn,#b45309);line-height:1.4;}
+.tr-offnote::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor;flex:none;opacity:.8;}
+/* 3.1：设置页开关（手机设置那种 0/1 拨动开关） */
+.switch{position:relative;display:inline-block;width:46px;height:27px;flex:0 0 auto;cursor:pointer;-webkit-tap-highlight-color:transparent;}
+.switch input{position:absolute;opacity:0;width:0;height:0;margin:0;}
+.switch .slider{position:absolute;inset:0;border-radius:27px;background:var(--border);transition:background .18s ease;}
+.switch .slider::before{content:'';position:absolute;left:3px;top:3px;width:21px;height:21px;border-radius:50%;background:#fff;
+  box-shadow:0 1px 3px rgba(15,23,42,.28);transition:transform .18s ease;}
+.switch input:checked + .slider{background:var(--primary);}
+.switch input:checked + .slider::before{transform:translateX(19px);}
+.switch input:focus-visible + .slider{box-shadow:0 0 0 3px var(--soft);}
+.tag-warn{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:20px;font-size:.68rem;font-weight:700;vertical-align:1px;
+  color:var(--warn,#b45309);background:rgba(180,83,9,.11);border:1px solid rgba(180,83,9,.22);}
+.api-block{display:flex;flex-direction:column;gap:9px;margin-top:4px;}
+.api-title{font-weight:700;font-size:.92rem;}
+.api-desc{font-size:.78rem;color:var(--muted);line-height:1.5;}
 .kana-grid{display:flex;flex-direction:column;gap:6px;overflow-x:auto;}
 .kana-row{display:grid;grid-template-columns:repeat(5,minmax(74px,1fr));gap:6px;}
 .kana-row .k-lbl{display:none;}
@@ -511,6 +554,8 @@ const AUDIO = __AUDIO__;
 const UI = __UI__;
 const UI_LANGS = __UI_LANGS__;
 const NATIVE_LANGS = __NATIVE_LANGS__;
+const NATIVE_META = __NATIVE_META__;   // 3.0：母语中文三份（简体/繁体/新加坡）的元数据
+const PSEUDO = __PSEUDO__;             // 3.0：伪发音语言（无本语言音色，用谐音朗读）
 const ADMIN = __ADMIN__;            // 管理员破解版：关卡全开、测验一律判及格
 const ACTIVITY_SOON = __SOON__;     // 之后陆续上线的活动语言
 const FONTS = __FONTS__;            // 内嵌可选字体
@@ -518,9 +563,12 @@ const BG = __BG__;                  // 内嵌背景图（data URI）
 const TOOLS = __TOOLS__;            // 工具页数据：五十音 / 拼音表 / 音标 / 字母表
 const DICT = __DICT__;              // 语伴翻译 · 离线词典（原文 -> 中英释义）
 const VERSION = "__VERSION__";
+const APP_ICON_DEFAULT = __APP_ICON__;     // 3.1：默认应用图标（原品牌图标，data URI）
+const ICON_COLORS = __ICON_COLORS__;        // 3.1：各语言徽章主题色 [起色, 止色]，构建时从 CSS 提取
 
 const DEFAULT={native:null,target:null,theme:'light',fontSize:'normal',font:'default',bg:'',autoSpeak:true,rate:'normal',goal:30,
-  streak:{count:0,last:''},daily:{date:'',cards:0},unit:0,data:{},trApiKey:''};
+  streak:{count:0,last:''},daily:{date:'',cards:0},unit:0,data:{},trBdAppId:'',trBdKey:'',
+  trOfflineFirst:false,trAzKey:'',trAzRegion:'',trLibreUrl:'',trLibreKey:'',appIcon:''};
 
 function ymd(d){const x=new Date(d);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');}
 
@@ -639,7 +687,8 @@ let toolsTab='kana';      // 工具页当前标签
 let alphaLang='en';       // 工具页字母表当前语言
 let trFromLang=null, trToLang=null;      // 翻译页源/目标语言（null 时取母语/当前目标语）
 let trInput='', trResult=null, trSource=null;  // 翻译输入 / 结果 / 来源标记
-let trApiKey='';          // 在线翻译 API Key（存 state.trApiKey）
+let trApiNote='';         // 联网服务未生效的原因（密钥不对/超额等），显示在结果下方
+let trOffNote='';         // 离线提示：'net'=无网络临时切离线；'pref'=用户开了离线优先
 let levelIdx=0;
 let cardIdx=0;
 let quiz=null;
@@ -665,6 +714,10 @@ function detectLang(){
   return 'zh';
 }
 function uiLang(){return state.native&&UI_LANGS.includes(state.native)?state.native:detectLang();}
+/* 3.0：中文母语三份（zh-CN/zh-TW/zh-SG）对应同一门中文课程 zh；方言/盲文不作为母语 */
+function nativeCourse(k){return (k==='zh-CN'||k==='zh-TW'||k==='zh-SG')?'zh':k;}
+function nativeMeta(k){return NATIVE_META[k]||LANGS[k]||{autonym:k,badge:'?',en:''};}
+function isPseudo(k){return PSEUDO.indexOf(k)>=0;}
 function t(key,vars){
   const lang=uiLang();
   let s=(UI[lang]&&UI[lang][key])||(UI['en']&&UI['en'][key])||(UI['zh']&&UI['zh'][key])||key;
@@ -749,7 +802,7 @@ function prog(){
   }
   while(d.st.length<stageCount(tgt))d.st.push({unlocked:0});
   /* 2.1：母语课程只开深研两档，光标落在「上帝」或之后 */
-  if(tgt===state.native){
+  if(tgt===nativeCourse(state.native)){
     const reg=regStages(tgt);
     if(d.stage!==undefined&&d.stage<reg)d.stage=reg;
   }
@@ -831,6 +884,41 @@ function applyLook(){
     document.body.removeAttribute('data-bg');
     document.body.style.removeProperty('--bg-img');
   }
+  applyAppIcon();
+}
+/* ===== 3.1：应用图标（个性化）=====
+   软件外部显示的图标（浏览器标签、桌面应用窗口/任务栏）跟随所选语言的主题色；
+   图标用 canvas 现画：主题色渐变圆角方块 + 该语言的徽章字，不占额外资源。 */
+const _iconCache={};
+function iconDataURL(code,size){
+  size=size||128;
+  if(!code)return APP_ICON_DEFAULT;
+  const ck=code+'@'+size;
+  if(_iconCache[ck])return _iconCache[ck];
+  const col=ICON_COLORS[code];
+  if(!col)return APP_ICON_DEFAULT;
+  const L=LANGS[code]||{};
+  const c=document.createElement('canvas');c.width=size;c.height=size;
+  const x=c.getContext('2d');
+  const g=x.createLinearGradient(0,0,size,size);g.addColorStop(0,col[0]);g.addColorStop(1,col[1]);
+  const r=size*0.235;
+  x.beginPath();
+  x.moveTo(r,0);x.arcTo(size,0,size,size,r);x.arcTo(size,size,0,size,r);x.arcTo(0,size,0,0,r);x.arcTo(0,0,size,0,r);
+  x.closePath();x.fillStyle=g;x.fill();
+  const sh=x.createLinearGradient(0,0,0,size);sh.addColorStop(0,'rgba(255,255,255,.20)');sh.addColorStop(.5,'rgba(255,255,255,0)');sh.addColorStop(1,'rgba(0,0,0,.16)');
+  x.fillStyle=sh;x.fill();
+  const bd=String(L.badge||'');
+  x.fillStyle='#fff';x.textAlign='center';x.textBaseline='middle';
+  x.font='800 '+(bd.length>1?size*0.4:size*0.5)+'px '+FONT_FALLBACK;
+  x.fillText(bd,size/2,size*0.53);
+  return(_iconCache[ck]=c.toDataURL('image/png'));
+}
+function applyAppIcon(){
+  const code=state.appIcon||'';
+  const l=document.getElementById('appFavicon');
+  if(l)l.setAttribute('href',iconDataURL(code,128));
+  const l2=document.getElementById('appTouchIcon');
+  if(l2)l2.setAttribute('href',iconDataURL(code,180));
 }
 function render(){
   const modal=document.querySelector('.modal');
@@ -874,7 +962,7 @@ function topbar(showMap){
 }
 /* 目标语言第二行：按当前界面语言（母语）显示名称；与原文写法相同时改用英文名，免得两行一模一样 */
 function langSub(k){
-  const L=LANGS[k]||{},ui=uiLang()==='yue'?'zh':uiLang();
+  const L=nativeMeta(k),ui=uiLang()==='yue'?'zh':uiLang();
   /* LOCAL_NAMES 结构：目标语言 → {界面语言: 名称}；没覆盖到的界面语言回退英文名 */
   const nm=(LOCAL_NAMES[k]&&LOCAL_NAMES[k][ui])||L.en||k;
   return nm===L.autonym?(L.en||nm):nm;
@@ -884,7 +972,7 @@ function courseRange(k){
   return t('stageRange',{s:c.totalStages||c.stages||5,u:(c.unitTopics||[]).length});
 }
 function langCard(k,sub){
-  const L=LANGS[k];
+  const L=nativeMeta(k);
   return '<button class="lang-card" data-action="pick" data-lang="'+k+'"><div class="badge '+k+'">'+esc(L.badge)+'</div><div><div class="name">'+esc(L.autonym)+'</div><div class="en">'+esc(langSub(k))+(sub?' · '+esc(sub):'')+'</div></div></button>';
 }
 function screenNative(){
@@ -897,7 +985,7 @@ function screenTarget(){
   const main=all.filter(k=>!COURSES[k].activity);
   const act=all.filter(k=>COURSES[k].activity);
   /* 2.1：母语本身也列在可选目标里，标「母语 · 仅深研」，进去只开上帝 / 上帝以上两档 */
-  const subOf=k=>k===state.native?t('nativeDeep'):courseRange(k);
+  const subOf=k=>k===nativeCourse(state.native)?t('nativeDeep'):courseRange(k);
   let actHtml='';
   if(act.length){
     actHtml='<div class="act-block"><div class="act-head"><span class="act-tag">'+esc(t('activityTag'))+'</span>'+
@@ -914,7 +1002,7 @@ function screenTarget(){
 function screenStage(){
   const lang=state.target,c=COURSES[lang],per=c.unitsPerStage,units=c.unitTopics.length;
   const d=state.data[lang]||{},chosen=(d.stage!==undefined),n=stageCount(lang),reg=regStages(lang);
-  const deepOnly=lang===state.native,from=deepOnly?reg:0;
+  const deepOnly=lang===nativeCourse(state.native),from=deepOnly?reg:0;
   let rows='';
   for(let s=from;s<n;s++){
     const R=stageSpan(lang,s),deep=s>=reg,master=!deep&&s===reg-1;
@@ -953,7 +1041,7 @@ function starHTML(d,i){
 function screenMap(){
   const lang=state.target,d=prog(),course=COURSES[lang];
   const reg=regStages(lang),per=course.unitsPerStage;
-  const s=d.stage!==undefined?d.stage:(lang===state.native?reg:0);
+  const s=d.stage!==undefined?d.stage:(lang===nativeCourse(state.native)?reg:0);
   const R=stageSpan(lang,s),stg=d.st[s];
   const deep=s>=reg,master=!deep&&s===reg-1,inUnits=!deep&&!master;
   const done=stagePassed(d,s),total=R.len;
@@ -1083,7 +1171,8 @@ function screenStudy(){
       '<div class="def">'+esc(defOf(it))+'</div>'+
       (aud?'<button class="speak-btn" data-action="speak-card" title="'+esc(t('listen'))+'">🔊</button>':'');
   }
-  const tags='<div class="tags"><span class="card-tag '+tagClass(it)+'">'+esc(t(kindKey(it)))+'</span>'+
+  const tags='<div class="tags">'+(isPseudo(state.target)?'<span class="card-tag tpseudo">'+esc(t('pseudoTag'))+'</span>':'')+
+    '<span class="card-tag '+tagClass(it)+'">'+esc(t(kindKey(it)))+'</span>'+
     '<span class="card-tag '+(isNew?'new':'rev')+'">'+esc(isNew?t('newWord'):t('reviewTag'))+'</span></div>';
   return '<div class="wrap">'+topbar(true)+
     '<div class="study-wrap"><div class="step-line"><span>'+esc(t('levelNum',{n:levelIdx+1}))+' · '+esc(lvTitle(lv))+(reviewMode?' · '+esc(t('reviewMode')):'')+'</span><span>'+esc(t('studyCards'))+'</span></div>'+
@@ -1223,12 +1312,12 @@ function courseStats(){
 function settingsHTML(){
   const tab=settingsTab;
   const nav=[['lang','🌐',t('setLang')],['look','🎨',t('setLook')],['study','🎓',t('setStudy')],
-             ['data','💾',t('setData')],['about','ℹ️',t('setAbout')]];
+             ['translate','🔤',t('setTranslate')],['data','💾',t('setData')],['about','ℹ️',t('setAbout')]];
   const navHTML=nav.map(function(it){return '<button class="'+(tab===it[0]?'active':'')+'" data-action="set-tab" data-tab="'+it[0]+'"><span class="ni">'+it[1]+'</span>'+esc(it[2])+'</button>';}).join('');
   const seg=function(action,cur,opts){return '<div class="segment">'+opts.map(function(o){return '<button class="'+(cur===o[0]?'active':'')+'" data-action="'+action+'" data-v="'+o[0]+'">'+esc(o[1])+'</button>';}).join('')+'</div>';};
   let body='';
   if(tab==='lang'){
-    const nOpts=NATIVE_LANGS.map(function(k){const L=LANGS[k]||{};
+    const nOpts=NATIVE_LANGS.map(function(k){const L=nativeMeta(k);
       return '<button class="native-opt '+(state.native===k?'active':'')+'" data-action="set-native" data-lang="'+k+'"><div class="badge '+k+'">'+esc(L.badge||'?')+'</div><div class="n-name">'+esc(L.autonym||k)+'</div><div class="n-en">'+esc(langSub(k))+'</div></button>';}).join('');
     let courseRow='',stageRow='';
     if(state.target){
@@ -1249,7 +1338,12 @@ function settingsHTML(){
     const bgs=bgOpts.map(function(o){const id=o[0];
       return '<button class="bg-opt '+(state.bg===id?'active':'')+(id?'':' none')+'" data-action="set-bg" data-id="'+id+'">'+
         (id?'<img src="'+BG[id]+'" alt="">':'')+'<span class="bl">'+esc(o[1])+'</span></button>';}).join('');
-    body='<h3>'+esc(t('setLook'))+'</h3><p class="win-sub">'+esc(t('appearance'))+' · '+esc(t('fontLabel'))+' · '+esc(t('fontSize'))+' · '+esc(t('bgLabel'))+'</p>'+
+    const iconCodes=[''].concat(Object.keys(LANGS).filter(function(k){return !!ICON_COLORS[k];}));
+    const icons=iconCodes.map(function(id){
+      const nm=id?((LANGS[id]||{}).autonym||id):t('iconDefault');
+      return '<button class="icon-opt '+(state.appIcon===id?'active':'')+'" data-action="set-app-icon" data-id="'+id+'" title="'+esc(nm)+'"><img src="'+iconDataURL(id,96)+'" alt=""><span>'+esc(id?((LANGS[id]||{}).badge||id):t('iconDefault'))+'</span></button>';
+    }).join('');
+    body='<h3>'+esc(t('setLook'))+'</h3><p class="win-sub">'+esc(t('appearance'))+' · '+esc(t('fontLabel'))+' · '+esc(t('fontSize'))+' · '+esc(t('bgLabel'))+' · '+esc(t('iconLabel'))+'</p>'+
       '<div class="set-row"><div><div class="label">'+esc(t('appearance'))+'</div><div class="desc">'+esc(t('appearanceDesc'))+'</div></div>'+
         seg('theme',state.theme,[['light',t('themeLight')],['dark',t('themeDark')],['system',t('themeSystem')]])+'</div>'+
       '<div class="set-row"><div><div class="label">'+esc(t('fontSize'))+'</div><div class="desc">'+esc(t('fontSizeDesc'))+'</div></div>'+
@@ -1257,7 +1351,9 @@ function settingsHTML(){
       '<div class="set-row" style="flex-direction:column;align-items:stretch"><div><div class="label">'+esc(t('fontLabel'))+'</div><div class="desc">'+esc(t('fontDesc'))+'</div></div>'+
         '<div class="font-grid">'+fg+'</div></div>'+
       '<div class="set-row" style="flex-direction:column;align-items:stretch"><div><div class="label">'+esc(t('bgLabel'))+'</div><div class="desc">'+esc(t('bgDesc'))+'</div></div>'+
-        '<div class="bg-grid">'+bgs+'</div></div>';
+        '<div class="bg-grid">'+bgs+'</div></div>'+
+      '<div class="set-row" style="flex-direction:column;align-items:stretch"><div><div class="label">'+esc(t('iconLabel'))+'</div><div class="desc">'+esc(t('iconDesc'))+'</div></div>'+
+        '<div class="icon-grid">'+icons+'</div></div>';
   }else if(tab==='study'){
     body='<h3>'+esc(t('setStudy'))+'</h3><p class="win-sub">'+esc(t('speakMode'))+' · '+esc(t('rate'))+' · '+esc(t('dailyGoal'))+'</p>'+
       '<div class="set-row"><div><div class="label">'+esc(t('speakMode'))+'</div><div class="desc">'+esc(t('speakDesc'))+'</div></div>'+
@@ -1266,6 +1362,31 @@ function settingsHTML(){
         seg('rate',state.rate,[['normal',t('rateNormal')],['slow',t('rateSlow')]])+'</div>'+
       '<div class="set-row"><div><div class="label">'+esc(t('dailyGoal'))+'</div><div class="desc">'+esc(t('goalDesc'))+'</div></div>'+
         seg('goal',String(state.goal),[['10','10'],['20','20'],['30','30'],['50','50'],['100','100'],['200','200']])+'</div>';
+  }else if(tab==='translate'){
+    const sw='<label class="switch"><input type="checkbox" data-action="tr-offline-first"'+(state.trOfflineFirst?' checked':'')+' aria-label="'+esc(t('trOfflineLabel'))+'"><span class="slider"></span></label>';
+    const prov=function(label,desc,fields){
+      return '<div class="set-row" style="flex-direction:column;align-items:stretch"><div><div class="label">'+esc(label)+'</div><div class="desc">'+esc(desc)+'</div></div>'+fields+'</div>';
+    };
+    const bdF='<div class="bd-fields">'+
+        '<input type="text" class="tr-key" data-action="bd-appid" placeholder="AppID" spellcheck="false" autocomplete="off" value="'+esc(state.trBdAppId||'')+'">'+
+        '<input type="password" id="bdKeyInput" class="tr-key" data-action="bd-key" placeholder="'+esc(t('bdKey'))+'" spellcheck="false" autocomplete="off" value="'+esc(state.trBdKey||'')+'">'+
+        '<button class="btn sm" data-action="bd-test">'+esc(t('bdTest'))+'</button></div>';
+    const azF='<div class="bd-fields">'+
+        '<input type="password" id="azKeyInput" class="tr-key" data-action="az-key" placeholder="'+esc(t('azKey'))+'" spellcheck="false" autocomplete="off" value="'+esc(state.trAzKey||'')+'">'+
+        '<input type="text" class="tr-key" data-action="az-region" placeholder="'+esc(t('azRegion'))+'" spellcheck="false" autocomplete="off" value="'+esc(state.trAzRegion||'')+'">'+
+        '<button class="btn sm" data-action="az-test">'+esc(t('bdTest'))+'</button></div>';
+    const lbF='<div class="bd-fields">'+
+        '<input type="text" class="tr-key" data-action="libre-url" placeholder="'+esc(t('libreUrl'))+'" spellcheck="false" autocomplete="off" value="'+esc(state.trLibreUrl||'')+'">'+
+        '<input type="password" id="libreKeyInput" class="tr-key" data-action="libre-key" placeholder="'+esc(t('libreKey'))+'" spellcheck="false" autocomplete="off" value="'+esc(state.trLibreKey||'')+'">'+
+        '<button class="btn sm" data-action="libre-test">'+esc(t('bdTest'))+'</button></div>';
+    body='<h3>'+esc(t('setTranslate'))+'</h3><p class="win-sub">'+esc(t('translateSub'))+'</p>'+
+      '<div class="set-row"><div><div class="label">'+esc(t('trOfflineLabel'))+'<span class="tag-warn">'+esc(t('trNotRec'))+'</span></div><div class="desc">'+esc(t('trOfflineDesc'))+'</div></div>'+sw+'</div>'+
+      '<div class="set-row" style="flex-direction:column;align-items:stretch"><div><div class="label">'+esc(t('trServices'))+'</div><div class="desc">'+esc(t('trServicesDesc'))+'</div></div></div>'+
+      prov(t('bdLabel'),t('bdDesc'),bdF)+
+      prov(t('azLabel'),t('azDesc'),azF)+
+      prov(t('libreLabel'),t('libreDesc'),lbF)+
+      prov(t('myLabel'),t('myDesc'),'')+
+      '<div class="note">'+esc(t('saveNote'))+'</div>';
   }else if(tab==='data'){
     let resetSection='';
     if(state.target){
@@ -1273,8 +1394,6 @@ function settingsHTML(){
       resetSection='<div class="set-row"><div><div class="label">'+esc(t('resetStage',{stage:stageName(sg)}))+'</div><div class="desc">'+esc(t('resetStageDesc'))+'</div></div><button class="btn sm danger" data-action="reset-progress">'+esc(t('reset'))+'</button></div>';
     }
     body='<h3>'+esc(t('setData'))+'</h3><p class="win-sub">'+esc(t('dataSection'))+'</p>'+
-      '<div class="set-row" style="flex-direction:column;align-items:stretch"><div><div class="label">'+esc(t('apiKeyLabel'))+'</div><div class="desc">'+esc(t('apiKeyDesc'))+'</div></div>'+
-        '<input type="text" class="tr-key" data-action="tr-key" placeholder="'+esc(t('translateInput'))+'" value="'+esc(state.trApiKey||'')+'"></div>'+
       '<div class="set-row"><div><div class="label">'+esc(t('exportSave'))+'</div><div class="desc">'+esc(t('exportSaveDesc'))+'</div></div><button class="btn sm" data-action="open-export">'+esc(t('exportSave'))+'</button></div>'+
       '<div class="set-row"><div><div class="label">'+esc(t('importSave'))+'</div><div class="desc">'+esc(t('importSaveDesc'))+'</div></div><button class="btn sm" data-action="open-import">'+esc(t('importSave'))+'</button></div>'+
       resetSection+
@@ -1302,7 +1421,7 @@ function ipaTable(rows){
 /* ===== 语伴翻译（机翻）=====
    双向互译，任意两门上架语言之间都可互译（如 日语→德语、泰米尔→阿拉伯），
    不限于母语↔目标语。数据源：内置离线词典（课程语料），未命中时走联网翻译 API。 */
-function trDefaultFrom(){return state.native||'zh';}
+function trDefaultFrom(){return nativeCourse(state.native||'zh');}
 function trDefaultTo(){return state.target||'en';}
 function trFrom(){return trFromLang||trDefaultFrom();}
 function trTo(){return trToLang||trDefaultTo();}
@@ -1327,28 +1446,256 @@ function trDictLookup(src, text){
   if(!q)return null;
   let loose=null;
   for(const e of d.entries){
-    const f=e[0], zh=e[1], en=e[2], k=e[3];
-    if(trNorm(f)===q)return {f:f,zh:zh,en:en,k:k};
-    if(!loose&&qc&&trClean(f)===qc)loose={f:f,zh:zh,en:en,k:k};
+    const f=e[0], senses=e[1]||[], k=e[2];
+    if(trNorm(f)===q)return {f:f,senses:senses,k:k};
+    if(!loose&&qc&&trClean(f)===qc)loose={f:f,senses:senses,k:k};
   }
   return loose;
 }
 /* 词典结果 -> 目标语言释义：词典的 zh/en 就是中文释义/英文释义。
    目标=中文 -> 中文释义；目标=英语 -> 英文释义；其他语言 -> 按界面母语优先中/英 */
-function trRenderMeaning(hit, toLang){
-  if(toLang==='zh')return hit.zh||hit.en||'';
-  if(toLang==='en')return hit.en||hit.zh||'';
-  return (uiLang()==='zh'?(hit.zh||hit.en):(hit.en||hit.zh))||'';
+/* 3.0：一词多义 —— 义项集合。toLang 决定取中/英哪一路释义 */
+function trSenses(hit, toLang){
+  const ss=(hit&&hit.senses)||[];
+  return ss.map(function(p){const zh=p[0],en=p[1];
+    return toLang==='zh'?(zh||en):toLang==='en'?(en||zh):(uiLang()==='zh'?(zh||en):(en||zh));
+  }).filter(Boolean);
 }
-/* 联网翻译：百度翻译通用 REST（appid+q / 仅需 key 的简化模式）。
-   这里用「腾讯云/百度」的免费通用接口不现实（需签名），改用 MyMemory 免费匿名接口
-   作为兜底在线翻译；若用户填了 key 则优先走可扩展的百度接口占位。 */
+/* 依上下文在多个义项里挑最匹配的一个：义项关键字与上下文做重叠打分，无上下文则全列出 */
+function trPickSense(hit, toLang, context){
+  const ss=trSenses(hit,toLang);
+  if(!ss.length)return '';
+  if(ss.length===1||!context)return ss.join('；');
+  const ctx=String(context||'').toLowerCase();
+  let best=null,bestScore=0;
+  for(let i=0;i<ss.length;i++){
+    let score=0;
+    const words=ss[i].split(/[\s，,、;；·\/（）()]+/);
+    for(const w of words){ if(w&&w.length>1&&ctx.indexOf(w.toLowerCase())>=0)score++; }
+    if(score>bestScore){bestScore=score;best=ss[i];}
+  }
+  return bestScore>0?best:ss.join('；');
+}
+function trRenderMeaning(hit, toLang){
+  return trSenses(hit,toLang).join('；');
+}
+/* ===== 3.1：百度翻译开放平台「通用翻译 API」（可选：用户自带 AppID + 密钥）=====
+   文档 https://fanyi-api.baidu.com/doc/21 ，标准版免费额度每月 5 万字、QPS=1。
+   签名 sign = md5(appid + q + salt + 密钥)，中文按 UTF-8 参与签名。
+   该接口不返回 Access-Control-Allow-Origin，fetch 会被浏览器拦；但它支持 callback 参数，
+   所以这里走 JSONP（<script> 不受 CORS 限制），单文件离线版也能直接调。 */
+function md5(str){
+  const S=[7,12,17,22,7,12,17,22,7,12,17,22,7,12,17,22,
+           5,9,14,20,5,9,14,20,5,9,14,20,5,9,14,20,
+           4,11,16,23,4,11,16,23,4,11,16,23,4,11,16,23,
+           6,10,15,21,6,10,15,21,6,10,15,21,6,10,15,21];
+  const K=[];for(let i=0;i<64;i++)K[i]=Math.floor(Math.abs(Math.sin(i+1))*4294967296)|0;
+  const s=unescape(encodeURIComponent(String(str)));
+  const bytes=[];for(let i=0;i<s.length;i++)bytes.push(s.charCodeAt(i));
+  const bitLen=bytes.length*8;
+  bytes.push(0x80);
+  while(bytes.length%64!==56)bytes.push(0);
+  const lo=bitLen>>>0,hi=Math.floor(bitLen/4294967296)>>>0;
+  bytes.push(lo&255,(lo>>>8)&255,(lo>>>16)&255,(lo>>>24)&255,hi&255,(hi>>>8)&255,(hi>>>16)&255,(hi>>>24)&255);
+  let a0=0x67452301,b0=0xefcdab89|0,c0=0x98badcfe|0,d0=0x10325476;
+  const M=new Array(16);
+  for(let off=0;off<bytes.length;off+=64){
+    for(let i=0;i<16;i++)M[i]=bytes[off+i*4]|(bytes[off+i*4+1]<<8)|(bytes[off+i*4+2]<<16)|(bytes[off+i*4+3]<<24);
+    let A=a0,B=b0,C=c0,D=d0;
+    for(let i=0;i<64;i++){
+      let F,g;
+      if(i<16){F=(B&C)|(~B&D);g=i;}
+      else if(i<32){F=(D&B)|(~D&C);g=(5*i+1)%16;}
+      else if(i<48){F=B^C^D;g=(3*i+5)%16;}
+      else{F=C^(B|~D);g=(7*i)%16;}
+      F=(F+A+K[i]+M[g])|0;
+      A=D;D=C;C=B;
+      B=(B+((F<<S[i])|(F>>>(32-S[i]))))|0;
+    }
+    a0=(a0+A)|0;b0=(b0+B)|0;c0=(c0+C)|0;d0=(d0+D)|0;
+  }
+  function hex(n){let r='';for(let i=0;i<4;i++)r+=((n>>>(i*8))&255).toString(16).padStart(2,'0');return r;}
+  return hex(a0)+hex(b0)+hex(c0)+hex(d0);
+}
+/* 语伴语言码 → 百度语言码（按百度开放平台语种表逐条核对）；没列出的语言（藏语、维吾尔语等）跳过百度，交给后面的服务 */
+const BD_LANGS={zh:'zh',yue:'yue',en:'en',ja:'jp',ko:'kor',es:'spa',fr:'fra',de:'de',ru:'ru',th:'th',ar:'ara',
+  vi:'vie',id:'id',eo:'epo',ta:'tam',bn:'ben',gu:'guj',ur:'urd',fa:'per',ckb:'kur',fil:'tgl',am:'amh',sw:'swa',
+  /* 方言沿用中文码；阿伊努语按日语、盲文按英语 */
+  nan:'zh',hak:'zh',wz:'zh',nt:'zh',sh:'zh',sc:'zh',teo:'zh',kmc:'zh',tji:'zh',hea:'zh',ain:'jp',brl:'en'};
+/* 语伴语言码 → 微软 Azure AI Translator 语言码（130+ 语言；方言归简体中文） */
+const AZ_LANGS={zh:'zh-Hans',yue:'yue',en:'en',ja:'ja',ko:'ko',es:'es',fr:'fr',de:'de',ru:'ru',th:'th',ar:'ar',
+  bo:'bo',mn:'mn-Mong',ug:'ug',ta:'ta',bn:'bn',gu:'gu',mr:'mr',ur:'ur',vi:'vi',fa:'fa',ha:'ha',sw:'sw',yo:'yo',
+  ig:'ig',am:'am',ps:'ps',id:'id',fil:'fil',jv:'jv',haw:'haw',
+  nan:'zh-Hans',hak:'zh-Hans',wz:'zh-Hans',nt:'zh-Hans',sh:'zh-Hans',sc:'zh-Hans',teo:'zh-Hans',kmc:'zh-Hans',tji:'zh-Hans',hea:'zh-Hans',ain:'ja',brl:'en'};
+/* 语伴语言码 → LibreTranslate 语言码（自建实例，基本沿用 ISO 639-1；方言归中文） */
+const LB_LANGS={zh:'zh',yue:'yue',en:'en',ja:'ja',ko:'ko',es:'es',fr:'fr',de:'de',ru:'ru',th:'th',ar:'ar',
+  vi:'vi',id:'id',eo:'eo',ta:'ta',bn:'bn',gu:'gu',ur:'ur',fa:'fa',sw:'sw',am:'am',mn:'mn',ug:'ug',bo:'bo',
+  nan:'zh',hak:'zh',wz:'zh',nt:'zh',sh:'zh',sc:'zh',teo:'zh',kmc:'zh',tji:'zh',hea:'zh',ain:'ja',brl:'en'};
+const BD_ERR={
+  net:['网络不可用或超时','network unavailable or timeout'],
+  empty:['没有返回结果','empty response'],
+  52001:['请求超时，请重试','request timeout'],
+  52002:['百度服务系统错误','Baidu system error'],
+  52003:['AppID 或密钥不对','unauthorized: wrong AppID or key'],
+  54000:['必填参数为空：请先把 AppID 和密钥都填上','missing parameter'],
+  54001:['签名错误：AppID 与密钥不匹配','signature error: AppID and key do not match'],
+  54003:['访问频率受限：标准版每秒只能 1 次，或本月免费额度已用完','rate limited: QPS=1 or monthly quota used up'],
+  54004:['账户余额不足','insufficient balance'],
+  54005:['长文本请求太频繁，请稍后再试','long queries too frequent'],
+  58000:['客户端 IP 非法（百度后台可能设了 IP 白名单）','client IP not allowed'],
+  58001:['该语言方向百度不支持','language pair not supported by Baidu'],
+  58002:['百度翻译服务已关闭','Baidu service disabled'],
+  90107:['认证未通过或尚未生效（新开通账号需等几分钟）','auth failed or not yet effective']
+};
+function uiIsZh(){return String(uiLang()).indexOf('zh')===0;}
+/* 语言方向不支持（58001）对备用链路属于“正常跳过”，不当作错误提示 */
+function bdErrText(code){
+  if(String(code)==='58001')return '';
+  const k=String(code),e=BD_ERR[k];
+  if(!e)return 'Error '+k;
+  return uiIsZh()?(e[0]+'（'+k+'）'):('Error '+k+': '+e[1]);
+}
+let bdSeq=0;
+function bdJsonp(url){
+  return new Promise((resolve,reject)=>{
+    const cb='__bdCb'+(++bdSeq);
+    const el=document.createElement('script');
+    let tm=null;
+    const done=(v,err)=>{
+      if(tm)clearTimeout(tm);
+      try{delete window[cb];}catch(e){window[cb]=undefined;}
+      if(el.parentNode)el.parentNode.removeChild(el);
+      err?reject(err):resolve(v);
+    };
+    tm=setTimeout(()=>done(null,new Error('timeout')),10000);
+    window[cb]=d=>done(d);
+    el.charset='utf-8';
+    el.onerror=()=>done(null,new Error('network'));
+    el.src=url+'&callback='+cb;
+    document.head.appendChild(el);
+  });
+}
+/* 百度翻译：返回 {text} 成功 / {err:错误码} 失败 / null 未配置或语言不支持 */
+async function trBaidu(text,from,to){
+  const appid=String(state.trBdAppId||'').trim(),key=String(state.trBdKey||'').trim();
+  if(!appid||!key)return null;
+  const f=BD_LANGS[from],tc=BD_LANGS[to];
+  if(!f||!tc)return null;
+  const salt=String(Date.now())+String(Math.floor(Math.random()*900+100));
+  const sign=md5(appid+text+salt+key);
+  const u='https://fanyi-api.baidu.com/api/trans/vip/translate?from='+encodeURIComponent(f)+'&to='+encodeURIComponent(tc)+
+    '&q='+encodeURIComponent(text)+'&appid='+encodeURIComponent(appid)+'&salt='+encodeURIComponent(salt)+'&sign='+encodeURIComponent(sign);
+  try{
+    const j=await bdJsonp(u);
+    if(!j)return {err:'empty'};
+    const ec=j.error_code?String(j.error_code):'';
+    if(ec&&ec!=='52000')return {err:ec};
+    const out=(j.trans_result||[]).map(r=>r&&r.dst).filter(Boolean).join('\n');
+    return out?{text:out}:{err:'empty'};
+  }catch(e){return {err:'net'};}
+}
+/* 设置页「测试连接」按钮：用「你好 → Hello」试一次 */
+async function bdTestKey(){
+  if(!String(state.trBdAppId||'').trim()||!String(state.trBdKey||'').trim())
+    return {ok:false,err:uiIsZh()?'请先填写 AppID 和密钥':'fill in AppID and key first'};
+  const r=await trBaidu('你好','zh','en');
+  if(r&&r.text)return {ok:true,text:r.text};
+  const code=(r&&r.err)||'empty';
+  return {ok:false,err:bdErrText(code)||('Error '+code)};
+}
+/* ===== 3.1：微软 Azure AI Translator（可选：用户自带密钥 + 区域）=====
+   文档 https://learn.microsoft.com/azure/ai-services/translator/ ，F0 免费层每月 200 万字符。
+   该接口会返回 Access-Control-Allow-Origin: *，单文件页面可直接 fetch。 */
+const AZ_ERR={
+  net:['网络不可用或超时','network unavailable or timeout'],
+  empty:['没有返回结果','empty response'],
+  '400001':['参数不对','invalid parameter'],
+  '400036':['该语言方向微软不支持','language pair not supported'],
+  '400077':['请求内容过大','request too large'],
+  '401000':['密钥或区域不对','unauthorized: wrong key or region'],
+  '401001':['密钥格式不对','malformed key'],
+  '401002':['请求来源被拒绝','request origin rejected'],
+  '403000':['密钥没有翻译服务的权限','key lacks permission'],
+  '403001':['密钥没有翻译服务的权限','key lacks permission'],
+  '429001':['请求太频繁，请稍后再试','too many requests'],
+  '429002':['本月免费额度已用完','monthly quota used up']
+};
+function azErrText(code){
+  if(String(code)==='400036')return '';
+  const k=String(code),e=AZ_ERR[k];
+  if(!e)return 'Error '+k;
+  return uiIsZh()?(e[0]+'（'+k+'）'):('Error '+k+': '+e[1]);
+}
+async function trAzure(text,from,to){
+  const key=String(state.trAzKey||'').trim(),region=String(state.trAzRegion||'').trim();
+  if(!key)return null;
+  const f=AZ_LANGS[from],tc=AZ_LANGS[to];
+  if(!f||!tc)return null;
+  try{
+    const headers={'Content-Type':'application/json','Ocp-Apim-Subscription-Key':key};
+    if(region)headers['Ocp-Apim-Subscription-Region']=region;
+    const u='https://api.cognitive.microsofttranslator.com/translate?api-version=3.0&from='+encodeURIComponent(f)+'&to='+encodeURIComponent(tc);
+    const r=await fetch(u,{method:'POST',headers:headers,body:JSON.stringify([{Text:text}])});
+    let j=null;try{j=await r.json();}catch(e){}
+    if(!r.ok){
+      const code=j&&j.error&&j.error.code;
+      return {err:code?code:('http '+r.status)};
+    }
+    const out=((j&&j[0]&&j[0].translations)||[]).map(x=>x&&x.text).filter(Boolean).join('\n');
+    return out?{text:out}:{err:'empty'};
+  }catch(e){return {err:'net'};}
+}
+async function azTestKey(){
+  if(!String(state.trAzKey||'').trim())
+    return {ok:false,err:uiIsZh()?'请先填写密钥':'fill in the key first'};
+  const r=await trAzure('你好','zh','en');
+  if(r&&r.text)return {ok:true,text:r.text};
+  const code=(r&&r.err)||'empty';
+  return {ok:false,err:azErrText(code)||('Error '+code)};
+}
+/* ===== 3.1：LibreTranslate（可选：自建实例，用户填服务器地址）=====
+   文档 https://libretranslate.com/docs/ ，开源、可完全离线部署在局域网。
+   请求发到 <地址>/translate，JSON：{q, source, target, format}，可选 api_key。 */
+function libreErrText(code){
+  const k=String(code||'');
+  if(k==='net')return uiIsZh()?'网络不可用或超时':'network unavailable or timeout';
+  if(k==='empty')return uiIsZh()?'没有返回结果':'empty response';
+  if(k==='http 403')return uiIsZh()?'服务器拒绝访问（可能需要 API Key）':'forbidden (API key may be required)';
+  if(k==='http 404')return uiIsZh()?'地址不对（没找到 /translate）':'not found (no /translate endpoint)';
+  if(k==='http 429')return uiIsZh()?'请求太频繁，请稍后再试':'too many requests';
+  return k;
+}
+async function trLibre(text,from,to){
+  const url=String(state.trLibreUrl||'').trim().replace(/\/+$/,'');
+  if(!url)return null;
+  const f=LB_LANGS[from],tc=LB_LANGS[to];
+  if(!f||!tc)return null;
+  const body={q:text,source:f,target:tc,format:'text'};
+  const lk=String(state.trLibreKey||'').trim();
+  if(lk)body.api_key=lk;
+  try{
+    const r=await fetch(url+'/translate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+    let j=null;try{j=await r.json();}catch(e){}
+    if(!r.ok)return {err:(j&&typeof j.error==='string'&&j.error)?j.error:('http '+r.status)};
+    const out=j&&j.translatedText;
+    return out?{text:String(out)}:{err:'empty'};
+  }catch(e){return {err:'net'};}
+}
+async function libreTest(){
+  if(!String(state.trLibreUrl||'').trim())
+    return {ok:false,err:uiIsZh()?'请先填写服务器地址':'fill in the server URL first'};
+  const r=await trLibre('你好','zh','en');
+  if(r&&r.text)return {ok:true,text:r.text};
+  return {ok:false,err:libreErrText((r&&r.err)||'empty')};
+}
+/* 联网翻译：MyMemory 免费匿名接口（无需 Key），百度未配置或失败时的兜底 */
 async function trOnline(text, from, to){
   /* MyMemory 免费接口：支持大量语言对，匿名 5000 字/天，足够机翻兜底 */
   const map={'zh':'zh-CN','yue':'zh-CN','en':'en','ja':'ja','ko':'ko','es':'es','de':'de','fr':'fr','ru':'ru',
     'th':'th','eo':'eo','ar':'ar','fa':'fa','ur':'ur','vi':'vi','id':'id','ta':'ta','bn':'bn','gu':'gu','mr':'mr',
     'sw':'sw','ha':'ha','ig':'ig','yo':'yo','am':'am','ps':'ps','ckb':'ckb','fil':'tl','jv':'jv','gn':'gn','qu':'qu',
-    'mn':'mn','bo':'bo','ug':'ug','za':'za','ii':'ii','khb':'khb','ain':'ja','hea':'zh-CN','kmc':'zh-CN','tji':'zh-CN'};
+    'mn':'mn','bo':'bo','ug':'ug','za':'za','ii':'ii','khb':'khb','ain':'ja','hea':'zh-CN','kmc':'zh-CN','tji':'zh-CN',
+    'sh':'zh-CN','sc':'zh-CN','nan':'zh-CN','hak':'zh-CN','teo':'zh-CN','wz':'zh-CN','nt':'zh-CN','brl':'en'};
   const fc=map[from]||from, tc=map[to]||to;
   try{
     const u='https://api.mymemory.translated.net/get?q='+encodeURIComponent(text)+'&langpair='+fc+'|'+tc;
@@ -1380,28 +1727,65 @@ async function trOnline(text, from, to){
 async function trDo(){
   const src=trFrom(), dst=trTo();
   const text=trInput.trim();
+  trApiNote='';trOffNote='';
   if(!text){trResult=null;trSource=null;return;}
   /* 1) 离线词典：词典只存了中文 / 英文两路释义，所以只有目标语是 zh/en 才能直接出译文；
         目标是德/日等其它语言时跳过词典，走在线翻译，避免把中/英释义错当译文。 */
   const hit=trDictLookup(src,text);
-  const direct=(dst==='zh'&&hit&&hit.zh)?hit.zh:(dst==='en'&&hit&&hit.en)?hit.en:'';
+  const direct=(dst==='zh'&&hit&&trSenses(hit,'zh').length)?trPickSense(hit,'zh',text):(dst==='en'&&hit&&trSenses(hit,'en').length)?trPickSense(hit,'en',text):'';
   if(direct){trResult=direct;trSource='dict';return;}
   /* 2) 反向词典：输入其实是「目标语」里的词（如 中文→英文 时输入了中文），回译成源语言 */
   const hit2=trDictLookup(dst,text);
-  const back=(src==='zh'&&hit2&&hit2.zh)?hit2.zh:(src==='en'&&hit2&&hit2.en)?hit2.en:'';
+  const back=(src==='zh'&&hit2&&trSenses(hit2,'zh').length)?trPickSense(hit2,'zh',text):(src==='en'&&hit2&&trSenses(hit2,'en').length)?trPickSense(hit2,'en',text):'';
   if(back){trResult=back;trSource='dict';return;}
-  /* 3) 在线翻译兜底（任意语言对） */
+  /* 词典释义兜底：一词多义全列出（总比空白强） */
+  const useMeaning=()=>{
+    if(hit&&trSenses(hit,dst).length){trResult=trRenderMeaning(hit,dst);trSource='dict';return true;}
+    if(hit2&&trSenses(hit2,src).length){trResult=trRenderMeaning(hit2,src);trSource='dict';return true;}
+    return false;
+  };
+  /* 3) 离线优先开关：只查词典，不发起任何网络请求 */
+  if(state.trOfflineFirst){trOffNote='pref';if(useMeaning())return;trResult=null;trSource='none';return;}
+  /* 4) 浏览器报告没网络：直接临时切到离线词典 */
+  if(typeof navigator!=='undefined'&&navigator.onLine===false){trOffNote='net';if(useMeaning())return;trResult=null;trSource='none';return;}
+  /* 5) 联网翻译：按 百度 → 微软 Azure → LibreTranslate → MyMemory 顺序尝试；
+        未配置或该语言不支持的直接跳过，报错的记一条提示后继续下一个 */
   trSource='api';
-  const online=await trOnline(text,src,dst);
-  if(online){trResult=online;return;}
-  /* 4) 在线不可用：词典若有中/英释义，退回显示释义（总比空白强） */
-  if(hit&&(hit.zh||hit.en)){trResult=trRenderMeaning(hit,dst);trSource='dict';return;}
-  if(hit2&&(hit2.zh||hit2.en)){trResult=trRenderMeaning(hit2,src);trSource='dict';return;}
+  let firstErr='',netFail=0,anyTried=false;
+  const step=async(fn,name,fmt)=>{
+    const r=await fn(text,src,dst);
+    if(r===null)return null;
+    anyTried=true;
+    if(r&&r.text)return r.text;
+    const code=String((r&&r.err)||'empty');
+    if(code==='net'){netFail++;return null;}
+    const et=fmt(code);
+    if(et&&!firstErr)firstErr=t('trBad',{n:name,e:et});
+    return null;
+  };
+  let out=await step(trBaidu,t('bdName'),bdErrText);
+  if(out){if(firstErr)trApiNote=firstErr;trResult=out;return;}
+  out=await step(trAzure,t('azName'),azErrText);
+  if(out){if(firstErr)trApiNote=firstErr;trResult=out;return;}
+  out=await step(trLibre,'LibreTranslate',libreErrText);
+  if(out){if(firstErr)trApiNote=firstErr;trResult=out;return;}
+  /* 6) 免费兜底：MyMemory（无需任何配置） */
+  const mm=await trOnline(text,src,dst);
+  if(mm){if(firstErr)trApiNote=firstErr;trResult=mm;return;}
+  /* 7) 全部失败：有配置项报错先提示；网络类失败按“临时离线”提示；再退词典释义 */
+  if(firstErr)trApiNote=firstErr;
+  if(netFail>0||(!anyTried&&typeof navigator!=='undefined'&&navigator.onLine===false))trOffNote='net';
+  if(useMeaning())return;
   trResult=null;trSource='none';
+}
+function trNotesHtml(){
+  return (trOffNote?('<div class="tr-offnote">'+esc(t(trOffNote==='pref'?'trOffPref':'trOffNet'))+'</div>'):'')+
+    (trApiNote?('<div class="tr-note">'+esc(trApiNote)+'</div>'):'');
 }
 function screenTranslate(){
   const src=trFrom(), dst=trTo();
   const srcL=LANGS[src]||{}, dstL=LANGS[dst]||{};
+  const offline=(typeof navigator!=='undefined'&&navigator.onLine===false);
   let resultHtml='';
   if(trResult){
     const tag=(trSource==='dict')?t('dictSource'):(trSource==='api')?t('apiSource'):'';
@@ -1409,15 +1793,20 @@ function screenTranslate(){
       '<div class="tr-result-head"><span class="tr-tag '+(trSource||'')+'">'+esc(tag||'')+'</span>'+
       '<span class="tr-result-label">'+esc(t('translateResult'))+'</span></div>'+
       '<div class="tr-result-text" dir="auto">'+esc(trResult)+'</div>'+
-      (trSource==='none'?'<div class="tr-note">'+esc(t('translateApiOff'))+'</div>':'')+
+      trNotesHtml()+
       '</div>';
   }else{
+    const empty=trOffNote?t(trOffNote==='pref'?'trOffPref':'trOffNet'):trApiNote?t('translateApiOff'):t('translateEmpty');
     resultHtml='<div class="tr-result tr-empty"><div class="tr-result-label">'+esc(t('translateResult'))+'</div>'+
-      '<div class="tr-result-text muted">'+esc(t('translateEmpty'))+'</div></div>';
+      '<div class="tr-result-text muted">'+esc(empty)+'</div>'+
+      (trApiNote&&trOffNote?'<div class="tr-note">'+esc(trApiNote)+'</div>':'')+
+      '</div>';
   }
+  const offbar=offline?('<div class="tr-offbar">'+esc(t('trOffNet'))+'</div>'):'';
   return '<div class="wrap">'+topbar(true)+
     '<div class="tools-head"><div><h1>'+esc(t('translateTitle'))+'</h1><p>'+esc(t('translateSub'))+'</p></div></div>'+
     '<div class="tool-card tr-card">'+
+      offbar+
       '<div class="tr-langs">'+
         '<div class="tr-lang"><label>'+esc(t('fromLang'))+'</label>'+
           '<select data-action="tr-from">'+trLangOptions(src)+'</select></div>'+
@@ -1723,7 +2112,7 @@ app.addEventListener('click',e=>{
     case 'pick-stage':{
       const dd=prog(),ns=+el.dataset.s;
       /* 母语课程只开深研两档：常规阶段一律拦下 */
-      if(state.target===state.native&&ns<regStages(state.target))break;
+      if(state.target===nativeCourse(state.native)&&ns<regStages(state.target))break;
       dd.stage=ns;
       const R=stageSpan(state.target,dd.stage);
       levelIdx=R.start+(dd.st[dd.stage].unlocked||0);
@@ -1802,7 +2191,18 @@ app.addEventListener('click',e=>{
     case 'open-tools':view='tools';render();window.scrollTo(0,0);break;
     case 'tool-tab':toolsTab=el.dataset.tab||'kana';render();break;
     case 'open-translate':view='translate';render();window.scrollTo(0,0);break;
-    case 'tr-swap':{const a=trFrom(),b=trTo();trFromLang=b;trToLang=a;trResult=null;trSource=null;render();break;}
+    case 'tr-swap':{const a=trFrom(),b=trTo();trFromLang=b;trToLang=a;trResult=null;trSource=null;trApiNote='';trOffNote='';render();break;}
+    case 'bd-test':case 'az-test':case 'libre-test':{
+      if(el.dataset.busy)break;
+      const tester=a==='bd-test'?bdTestKey:(a==='az-test'?azTestKey:libreTest);
+      el.dataset.busy='1';const oldLabel=el.textContent;el.disabled=true;el.textContent=t('bdTesting');
+      tester().then(r=>{
+        toast(r.ok?t('bdTestOk',{r:r.text}):t('bdTestFail',{e:r.err}));
+      }).catch(()=>toast(t('bdTestFail',{e:'Error'}))).then(()=>{
+        el.disabled=false;el.textContent=oldLabel;delete el.dataset.busy;
+      });
+      break;
+    }
     case 'tr-do':{
       trDo().then(()=>{render();});
       break;
@@ -1813,6 +2213,7 @@ app.addEventListener('click',e=>{
       if(g)g.scrollIntoView({behavior:'smooth',block:'start'});break;
     }
     case 'set-font':state.font=el.dataset.id||'default';save();render();break;
+    case 'set-app-icon':state.appIcon=el.dataset.id||'';save();applyAppIcon();render();break;
     case 'set-bg':state.bg=el.dataset.id||'';save();render();break;
     case 'close-settings':settingsOpen=false;render();break;
     case 'open-export':saveModal='export';render();break;
@@ -1845,14 +2246,14 @@ app.addEventListener('click',e=>{
       const k=el.dataset.lang;if(k===state.native)break;
       const prev=state.target;
       state.native=k;state.unit=0;settingsOpen=false;
-      if(prev&&prev===k){
-        /* 新母语正好是原目标语：不清进度，只让他另选一门 */
+      if(prev&&nativeCourse(prev)===nativeCourse(k)){
+        /* 新母语正好是原目标语（含中文三份 ↔ 中文课程）：不清进度，只让他另选一门 */
         state.target=null;view='target';save();render();
-        toast(t('toastNativeConflict',{lang:LANGS[k].autonym}));break;
+        toast(t('toastNativeConflict',{lang:nativeMeta(k).autonym}));break;
       }
       /* 普通换母语：保留当前课程与全部进度，只切界面语言 */
       view=prev?'map':'target';save();render();
-      toast(t('toastNativeKeep',{lang:LANGS[k].autonym}));break;
+      toast(t('toastNativeKeep',{lang:nativeMeta(k).autonym}));break;
     }
     case 'change-target':settingsOpen=false;view='target';render();break;
     case 'reset-progress':{
@@ -1905,17 +2306,26 @@ app.addEventListener('input',e=>{
   const el=e.target.closest&&e.target.closest('[data-action]');
   if(!el)return;
   const a=el.dataset.action;
-  if(a==='tr-input'){trInput=el.value;trResult=null;trSource=null;}
-  else if(a==='tr-key'){state.trApiKey=el.value||'';save();}
+  if(a==='tr-input'){trInput=el.value;trResult=null;trSource=null;trApiNote='';trOffNote='';}
+  else if(a==='bd-appid'){state.trBdAppId=el.value||'';save();}
+  else if(a==='bd-key'){state.trBdKey=el.value||'';save();}
+  else if(a==='az-key'){state.trAzKey=el.value||'';save();}
+  else if(a==='az-region'){state.trAzRegion=el.value||'';save();}
+  else if(a==='libre-url'){state.trLibreUrl=el.value||'';save();}
+  else if(a==='libre-key'){state.trLibreKey=el.value||'';save();}
 });
 /* 翻译页语言选择器用 change 事件（select 选择新项触发的是 change，不是 click） */
 app.addEventListener('change',e=>{
   const el=e.target.closest&&e.target.closest('[data-action]');
   if(!el)return;
   const a=el.dataset.action;
-  if(a==='tr-from'){trFromLang=el.value;trResult=null;trSource=null;render();}
-  else if(a==='tr-to'){trToLang=el.value;trResult=null;trSource=null;render();}
+  if(a==='tr-from'){trFromLang=el.value;trResult=null;trSource=null;trApiNote='';trOffNote='';render();}
+  else if(a==='tr-to'){trToLang=el.value;trResult=null;trSource=null;trApiNote='';trOffNote='';render();}
+  else if(a==='tr-offline-first'){state.trOfflineFirst=!!el.checked;save();if(view==='translate'){trResult=null;trSource=null;trApiNote='';trOffNote='';}render();}
 });
+/* 网络状态变化：翻译页 / 设置页重新渲染，离线提示条随之出现或消失 */
+window.addEventListener('online',()=>{if(view==='translate')render();});
+window.addEventListener('offline',()=>{if(view==='translate')render();});
 document.addEventListener('keydown',e=>{
   if(settingsOpen)return;
   if(view==='study'){

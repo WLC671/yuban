@@ -217,6 +217,12 @@ SYMBOLS.update(WORLD_SYMBOLS)
 SIDE_UNITS.update(WORLD_UNITS)
 ACT_EXTRA_UNITS["haw"] = HAW_EXTRA
 
+# ===== 3.0 新增：7 门汉语方言（正式语言）+ 盲文（活动语言）=====
+from v3_langs import V3_LANGS, V3_META, V3_SYMBOLS, V3_UNITS
+LANGS.update(V3_LANGS)
+SYMBOLS.update(V3_SYMBOLS)
+SIDE_UNITS.update(V3_UNITS)
+
 # ===== 每单元的"词组 + 语法 + 句子"扩展内容 =====
 # 单元 3-20：九门语言通用；21-30：只有英语课程会用到
 try:
@@ -626,6 +632,7 @@ COURSE_META = {
 COURSE_META.update(NEW_META)
 COURSE_META.update(ACT_META)
 COURSE_META.update(WORLD_META)
+COURSE_META.update(V3_META)
 
 
 def _unit_pool(lang, u, n_units):
@@ -633,7 +640,7 @@ def _unit_pool(lang, u, n_units):
 
     单元 1-2 只发文字与发音，没有词组和句子；活动语言的单元表自带词条。
     """
-    if u <= 2:
+    if u <= 2 and lang in SYMBOLS:
         raw = SYMBOLS[lang]["u1" if u == 1 else "u2"]
         base = 0 if u == 1 else len(SYMBOLS[lang]["u1"])
         return [_symbol_card(s, lang, base + i) for i, s in enumerate(raw)], [], []
@@ -839,10 +846,14 @@ def _plan_lessons(new_by_lesson, history, offset):
 
     复习池 = 跨单元累积的词库 + 本单元前面几关刚教过的内容；语法卡只做阅读卡，
     不进复习池（复习时不该再考一遍说明文）。
+
+    复习采用"间隔重复"：优先取最久没复习的词，避免同一批词在相邻关卡反复出现，
+    让课程一步一步往上爬、而不是原地打转。
     """
     plans, learned, taught = [], list(history), []
     known = {c["f"] for c in learned if c["f"]}
     seen_in_unit = set()          # 本单元已经露过面的写法（提前借用的，后面就不算"新"）
+    last_seen = {}                # 写法 -> 最近一次复习所在的关卡号（间隔重复用）
     for l, new in enumerate(new_by_lesson):
         cards, used = [], set()
         for c in new:
@@ -855,31 +866,33 @@ def _plan_lessons(new_by_lesson, history, offset):
 
         pool = [c for c in learned if c.get("k") != KIND_GRAMMAR and c["f"]]
         pool += [c for c in taught if c.get("k") != KIND_GRAMMAR and c["f"]]
-        m = len(pool)
-        if m:
-            stride = max(1, m // LESSONS_PER_UNIT)
-            start = (offset + l * stride) % m
-            for i in range(m):
-                if len(cards) >= CARDS_PER_LESSON:
-                    break
-                cand = pool[(start + i) % m]
-                if cand["f"] in used:
-                    continue
-                used.add(cand["f"])
-                cards.append(dict(cand, nw=False))
+        # 间隔重复：把"最久没复习"的排到前面，先复习它们；刚复习过的词排到后面
+        pool.sort(key=lambda c: (last_seen.get(c["f"], -1), c["f"]))
+        for cand in pool:
+            if len(cards) >= CARDS_PER_LESSON:
+                break
+            if cand["f"] in used:
+                continue
+            used.add(cand["f"])
+            cards.append(dict(cand, nw=False))
+            last_seen[cand["f"]] = l
 
-        # 开头几关词库太薄：从后面的新内容里先借几张（借来的仍算新词）
+        # 开头几关词库太薄：从后面的新内容里先借几张（借来的仍算新词）。
+        # 每关最多借 2 张——别把后面掏空，否则第一关学完整个单元、后面全是重复复习，
+        # 学习者会"原地打转"而不是一步一步往上爬。
         if len(cards) < CARDS_PER_LESSON:
+            borrowed = 0
             for later in new_by_lesson[l + 1:]:
-                if len(cards) >= CARDS_PER_LESSON:
+                if len(cards) >= CARDS_PER_LESSON or borrowed >= 2:
                     break
                 for cand in later:
-                    if len(cards) >= CARDS_PER_LESSON:
+                    if len(cards) >= CARDS_PER_LESSON or borrowed >= 2:
                         break
                     if cand.get("k") == KIND_GRAMMAR or cand["f"] in used:
                         continue
                     used.add(cand["f"])
                     cards.append(dict(cand, nw=True))
+                    borrowed += 1
 
         # 兜底：仍不足 8 张就重复本关已有卡片（只在极小学员词表里发生）
         j = 0
@@ -989,7 +1002,8 @@ def build():
             stage = min(n_stages - 1, (u - 1) // per)
             topic = topics[u - 1]
             words, phrases, sentences = _unit_pool(lang, u, n_units)
-            if u > 2 and seen_f:
+            script_unit = (u <= 2 and lang in SYMBOLS)   # 只有注册了"文字/字母"的语言，前两单元才是文字单元
+            if not script_unit and seen_f:
                 # 同一个写法不该在两个单元里都当新词教：已在前面单元出现过的略过
                 fresh = [c for c in words if c["f"] not in seen_f]
                 if len(fresh) >= 6:
@@ -1012,7 +1026,8 @@ def build():
                 levels.append({"title": " · ".join(pick), "topic": topic,
                                "stage": stage, "items": cards})
             # 文字与发音单元（1-2）不进复习池：复习字母没意义，还会把标题挤成 "G · H"
-            if u > 2:
+            # 方言没有文字单元，实用词照常进池（一步一步累积）
+            if not script_unit:
                 for c in words + phrases + sentences:
                     if c["f"] and c["f"] not in seen_f:
                         seen_f.add(c["f"])

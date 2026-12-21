@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""语伴翻译 · 离线词典数据。
+"""语伴翻译 · 离线词典数据（v3.0：一词多义全保留）。
 
 从课程语料里抽取每门语言的「原文 -> 释义」对照表，供翻译页离线查词/短语/句子用。
 语料来源：curriculum.COURSES[lang].levels[*].items[*]，每条卡片带
@@ -9,7 +9,8 @@
   {
     "<lang>": {
       "zh": "<中文名>", "en": "<英文名>", "autonym": "<自名>",
-      "entries": [ [f, zh, en, k], ... ]   # f 归一化后去重；zh/en 可能为空
+      "entries": [ [f, [[zh, en], [zh2, en2], ...], k], ... ]
+      # 同一写法（归一化后相同）的多个义项全部保留，供「一词多义」与「成句选义」使用
     }, ...
   }
 
@@ -29,8 +30,7 @@ def build_dict():
     out = {}
     for lang, course in COURSES.items():
         meta = LANGS.get(lang, {})
-        seen = set()
-        entries = []
+        by_f = {}
         for lv in course.get("levels", []):
             for it in lv.get("items", []):
                 f = (it.get("f") or "").strip()
@@ -40,12 +40,16 @@ def build_dict():
                 d = it.get("d") or {}
                 zh = (d.get("zh") or "").strip()
                 en = (d.get("en") or "").strip()
-                key = (f, k)
-                # 同一原文多种词性/卡片：保留一条（优先有中英释义的）
-                if key in seen:
+                if not zh and not en:
                     continue
-                seen.add(key)
-                entries.append([f, zh, en, k])
+                key = _norm(f)
+                rec = by_f.setdefault(key, {"f": f, "k": k, "senses": []})
+                pair = [zh, en]
+                if pair not in rec["senses"]:
+                    rec["senses"].append(pair)
+        entries = [[rec["f"], rec["senses"], rec["k"]] for rec in by_f.values()]
+        # 稳定排序：按原文
+        entries.sort(key=lambda e: e[0])
         out[lang] = {
             "zh": meta.get("names", {}).get("zh") or meta.get("zh") or "",
             "en": meta.get("en", ""),
@@ -58,7 +62,8 @@ def build_dict():
 def main():
     d = build_dict()
     total = sum(len(v["entries"]) for v in d.values())
-    print("语言数", len(d), "词典条目总数", total)
+    senses = sum(len(e[1]) for v in d.values() for e in v["entries"])
+    print("语言数", len(d), "词典条目总数", total, "义项总数", senses)
     with open("dict_data.json", "w", encoding="utf-8") as f:
         json.dump(d, f, ensure_ascii=False, separators=(",", ":"))
     print("已写入 dict_data.json, %.2f MB" % (os.path.getsize("dict_data.json") / 1048576))

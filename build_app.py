@@ -14,7 +14,7 @@ from i18n_more import MORE
 from lang_names import LOCAL_NAMES
 from translate_data import build_dict as _build_dict
 
-VERSION = "2.2"
+VERSION = "3.1"
 
 # 之后陆续上线的活动语言（只显示名字，做一门加一门）；夏威夷语已在 2.1 正式上线
 ACTIVITY_SOON = ["Te Reo Māori", "Diné Bizaad", "Gàidhlig", "Kernewek"]
@@ -33,6 +33,9 @@ LOGOS = {
     "ps": "یوبان", "sw": "yuban", "yo": "yuban", "ig": "yuban", "am": "ዩባን",
     "gn": "yuban", "qu": "yuban", "id": "yuban", "fil": "yuban", "jv": "yuban",
     "haw": "yuban",
+    # 3.0 新增：方言与盲文
+    "sh": "语伴", "sc": "语伴", "nan": "语伴", "hak": "语伴",
+    "teo": "语伴", "wz": "语伴", "nt": "语伴", "brl": "⠽⠥⠃⠁⠝",
 }
 
 # 新增文案：key -> [zh, en, ja, ko, es, de]（fr/ru 见 i18n_fr_ru）
@@ -285,10 +288,32 @@ for _lang, _rows in V21.items():
     if _lang in UI_BY_LANG:
         UI_BY_LANG[_lang].update(_rows)
 
-# 2.0：母语候选 = 全部课程语言。没有专门翻译的语言整份回退英文（粤语叠在中文上），
-# 这样界面上永远不会冒出生造的小语种文案；往后在 i18n_more.py 补键即可覆盖。
-NATIVE_LANGS = list(COURSES.keys())
+# 3.0：母语把中文拆成 简体/繁体/新加坡 三份；方言与盲文不得作为母语。
+from v3_langs import V3_NON_NATIVE
+
+ZH_VARIANTS = ["zh-CN", "zh-TW", "zh-SG"]
+NATIVE_META = {
+    "zh-CN": {"autonym": "简体中文", "en": "Simplified Chinese", "badge": "中"},
+    "zh-TW": {"autonym": "繁體中文", "en": "Traditional Chinese", "badge": "繁"},
+    "zh-SG": {"autonym": "新加坡华语", "en": "Singaporean Mandarin", "badge": "新"},
+}
+# 中文三份共用同一门中文课程；方言 / 盲文不可作母语
+NATIVE_LANGS = ZH_VARIANTS + [c for c in COURSES if c != "zh" and c not in V3_NON_NATIVE]
 UI_LANGS = list(NATIVE_LANGS)
+
+# 中文三份的界面文案：简体=zh，繁体=简→繁转换（无转换库时回退简体），新加坡=简体
+_zh_ui = dict(UI_BY_LANG["zh"])
+UI_BY_LANG["zh-CN"] = _zh_ui
+UI_BY_LANG["zh-SG"] = dict(_zh_ui)
+try:
+    import zhconv
+    UI_BY_LANG["zh-TW"] = {k: (zhconv.convert(v, "zh-tw") if isinstance(v, str) else v)
+                           for k, v in _zh_ui.items()}
+    print("繁体中文界面：已用 zhconv 转换")
+except Exception:
+    UI_BY_LANG["zh-TW"] = dict(_zh_ui)
+    print("警告：未安装 zhconv，繁体界面暂回退简体（pip install zhconv 后重新生成即可）")
+
 for _lang in NATIVE_LANGS:
     if _lang in UI_BY_LANG:
         if _lang in MORE:
@@ -298,6 +323,14 @@ for _lang in NATIVE_LANGS:
     _d = dict(UI_BY_LANG[_base])
     _d.update(MORE.get(_lang, {}))
     UI_BY_LANG[_lang] = _d
+
+# 3.0：伪发音标记（卡片上「伪音」）。各语言给个短标签，未覆盖的回退英文。
+_PSEUDO_TAG = {"zh": "伪音", "zh-CN": "伪音", "zh-TW": "偽音", "zh-SG": "伪音",
+               "en": "Approx.", "ja": "近似音", "ko": "근사음", "es": "Aprox.",
+               "de": "Näherung", "fr": "Approx.", "ru": "Прибл.", "th": "ประมาณ",
+               "eo": "Proks."}
+for _lg in list(UI_LANGS) + ["zh"]:
+    UI_BY_LANG[_lg]["pseudoTag"] = _PSEUDO_TAG.get(_lg, "Approx.")
 
 # —— 完整性守卫：任何语言缺任何 key 立刻报错，避免界面上冒出 key 名 ——
 all_keys = set(UI_BY_LANG["zh"])
@@ -423,6 +456,14 @@ def _parse_ranges(text):
     return out
 
 
+# 伪发音语言：没有本语言音色，用普通话谐音朗读（前端标「伪音」）
+PSEUDO = [k for k in LANGS if LANGS[k].get("pseudo")]
+
+# 3.1：从模板 CSS 抽取各语言徽章的主题色（应用图标选择用），并内嵌默认品牌图标
+import re as _re
+_ICON_COLORS = {m.group(1): [m.group(2), m.group(3)] for m in _re.finditer(
+    r"\.badge\.([a-z]+),\.brand \.logo\.\1\{background:linear-gradient\(135deg,(#[0-9a-fA-F]+),(#[0-9a-fA-F]+)\);\}", tpl)}
+_APP_ICON = "data:image/png;base64," + base64.b64encode(open("icon256.png", "rb").read()).decode()
 # 先替换数据占位符，再按"实际用到的字符"筛字体切片（整套四套字体 11MB，
 # 只内嵌用得到的切片，体积小很多）
 for _ph, _val in (("__COURSES__", json.dumps(COURSES, ensure_ascii=False)),
@@ -433,11 +474,15 @@ for _ph, _val in (("__COURSES__", json.dumps(COURSES, ensure_ascii=False)),
                   ("__UI__", json.dumps(UI_BY_LANG, ensure_ascii=False)),
                   ("__UI_LANGS__", json.dumps(UI_LANGS, ensure_ascii=False)),
                   ("__NATIVE_LANGS__", json.dumps(NATIVE_LANGS, ensure_ascii=False)),
+                  ("__NATIVE_META__", json.dumps(NATIVE_META, ensure_ascii=False)),
+                  ("__PSEUDO__", json.dumps(PSEUDO, ensure_ascii=False)),
                   ("__ADMIN__", "true" if ADMIN else "false"),
                   ("__SOON__", json.dumps(ACTIVITY_SOON, ensure_ascii=False)),
                   ("__TOOLS__", json.dumps(TOOLS, ensure_ascii=False, separators=(",", ":"))),
                   ("__DICT__", json.dumps(DICT, ensure_ascii=False, separators=(",", ":"))),
                   ("__BG__", json.dumps(BG, ensure_ascii=False, separators=(",", ":"))),
+                  ("__ICON_COLORS__", json.dumps(_ICON_COLORS, ensure_ascii=False, separators=(",", ":"))),
+                  ("__APP_ICON__", json.dumps(_APP_ICON)),
                   ("__VERSION__", VERSION)):
     tpl = tpl.replace(_ph, _val)
 
