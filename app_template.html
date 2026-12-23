@@ -10,7 +10,7 @@
 /* __FONT_FACES__ */
 :root{
   --bg:#f4f6fb;--bg2:#eef1f8;--card:#fff;--card2:#f8fafc;--text:#1e293b;--muted:#64748b;
-  --border:#e2e8f0;--primary:#6366f1;--primary2:#818cf8;--soft:#eef2ff;--accent:#f43f5e;
+  --border:#e2e8f0;--primary:#6366f1;--primary2:#818cf8;--soft:#eef2ff;--grad2:#a855f7;--accent:#f43f5e;
   --green:#10b981;--red:#ef4444;--amber:#f59e0b;--shadow:0 10px 30px rgba(15,23,42,.08);
   --radius:18px;
   --font-ui:"PingFang SC","Microsoft YaHei","Hiragino Sans","Malgun Gothic","Segoe UI",system-ui,sans-serif;
@@ -48,7 +48,7 @@ body.has-bg .card-panel,body.has-bg .tool-card,body.has-bg .winmodal{backdrop-fi
 .topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:24px;flex-wrap:wrap;}
 .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.2rem;}
 .brand .logo{display:inline-flex;align-items:center;justify-content:center;min-width:38px;height:38px;padding:0 7px;border-radius:12px;
-  background:linear-gradient(135deg,var(--primary),#a855f7);color:#fff;font-size:1.05rem;font-weight:800;white-space:nowrap;line-height:1;}
+  background:linear-gradient(135deg,var(--primary),var(--grad2));color:#fff;font-size:1.05rem;font-weight:800;white-space:nowrap;line-height:1;}
 .brand .logo.one{padding:0;font-size:1.05rem;}
 .brand .logo.two{font-size:.8rem;letter-spacing:-.2px;}
 .brand .logo.many{font-size:.58rem;letter-spacing:-.3px;padding:0 5px;}
@@ -65,10 +65,15 @@ body.has-bg .card-panel,body.has-bg .tool-card,body.has-bg .winmodal{backdrop-fi
 .center-screen{max-width:820px;margin:5vh auto;padding:0 18px;text-align:center;}
 .center-screen h1{font-size:2rem;margin:0 0 6px;}.center-screen p.sub{color:var(--muted);margin:0 0 26px;}
 .lang-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px;}
-.lang-card{background:linear-gradient(160deg,var(--card),var(--soft));border:2px solid var(--border);border-radius:var(--radius);padding:18px;
-  text-align:left;transition:.2s;display:flex;align-items:center;gap:12px;min-width:0;}
+.lang-card{background:linear-gradient(160deg,var(--card),var(--soft));border:2px solid var(--border);border-radius:var(--radius);padding:15px 14px;
+  text-align:left;transition:.2s;display:flex;align-items:center;gap:10px;min-width:0;}
 .lang-card>div{min-width:0;}
+.lang-card .lc-body{min-width:0;flex:1;}
+.lang-card .name-row{display:flex;align-items:center;gap:6px;min-width:0;}
+.new-tag{flex:none;font-size:.62rem;font-weight:800;line-height:1.6;padding:0 5px;border-radius:6px;color:#c2410c;background:#ffedd5;}
+body[data-theme="dark"] .new-tag{color:#fdba74;background:rgba(234,88,12,.22);}
 .lang-card .name,.lang-card .en{overflow-wrap:anywhere;}
+.lang-card .en{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .lang-card:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:var(--primary);}
 .badge{width:46px;height:46px;border-radius:13px;display:flex;align-items:center;justify-content:center;
   color:#fff;font-weight:800;font-size:.95rem;flex:none;}
@@ -126,6 +131,37 @@ body.has-bg .card-panel,body.has-bg .tool-card,body.has-bg .winmodal{backdrop-fi
 .badge.zh-CN,.brand .logo.zh-CN{background:linear-gradient(135deg,#f43f5e,#fb923c);}
 .badge.zh-TW,.brand .logo.zh-TW{background:linear-gradient(135deg,#8b5cf6,#ec4899);}
 .badge.zh-SG,.brand .logo.zh-SG{background:linear-gradient(135deg,#dc2626,#f59e0b);}
+/* 3.1 追加语言徽章主题色 */
+.badge.is,.brand .logo.is{background:linear-gradient(135deg,#334155,#0ea5e9);}
+.badge.fo,.brand .logo.fo{background:linear-gradient(135deg,#0891b2,#0ea5e9);}
+.badge.cy,.brand .logo.cy{background:linear-gradient(135deg,#b91c1c,#f97316);}
+.badge.ga,.brand .logo.ga{background:linear-gradient(135deg,#059669,#34d399);}
+.badge.gd,.brand .logo.gd{background:linear-gradient(135deg,#0e7490,#fb923c);}
+.badge.eu,.brand .logo.eu{background:linear-gradient(135deg,#ea580c,#fbbf24);}
+.badge.ca,.brand .logo.ca{background:linear-gradient(135deg,#f59e0b,#ef4444);}
+.badge.gl,.brand .logo.gl{background:linear-gradient(135deg,#2563eb,#38bdf8);}
+.badge.sl,.brand .logo.sl{background:linear-gradient(135deg,#1d4ed8,#06b6d4);}
+.badge.lt,.brand .logo.lt{background:linear-gradient(135deg,#15803d,#84cc16);}
+.badge.lv,.brand .logo.lv{background:linear-gradient(135deg,#7c3aed,#c084fc);}
+.badge.et,.brand .logo.et{background:linear-gradient(135deg,#0284c7,#22c55e);}
+.badge.fi,.brand .logo.fi{background:linear-gradient(135deg,#14b8a6,#22d3ee);}
+.badge.hu,.brand .logo.hu{background:linear-gradient(135deg,#16a34a,#eab308);}
+.badge.mt,.brand .logo.mt{background:linear-gradient(135deg,#dc2626,#f59e0b);}
+.badge.kk,.brand .logo.kk{background:linear-gradient(135deg,#0f766e,#2dd4bf);}
+.badge.ky,.brand .logo.ky{background:linear-gradient(135deg,#7f1d1d,#dc2626);}
+.badge.tg,.brand .logo.tg{background:linear-gradient(135deg,#d97706,#fbbf24);}
+.badge.lo,.brand .logo.lo{background:linear-gradient(135deg,#ea580c,#f97316);}
+.badge.km,.brand .logo.km{background:linear-gradient(135deg,#0d9488,#22c55e);}
+.badge.my,.brand .logo.my{background:linear-gradient(135deg,#f97316,#dc2626);}
+.badge.si,.brand .logo.si{background:linear-gradient(135deg,#f43f5e,#fb923c);}
+.badge.ne,.brand .logo.ne{background:linear-gradient(135deg,#15803d,#ef4444);}
+.badge.dz,.brand .logo.dz{background:linear-gradient(135deg,#b91c1c,#f59e0b);}
+.badge.so,.brand .logo.so{background:linear-gradient(135deg,#166534,#4ade80);}
+.badge.zu,.brand .logo.zu{background:linear-gradient(135deg,#15803d,#facc15);}
+.badge.xh,.brand .logo.xh{background:linear-gradient(135deg,#15803d,#fb923c);}
+.badge.nv,.brand .logo.nv{background:linear-gradient(135deg,#78350f,#d97706);}
+.badge.ay,.brand .logo.ay{background:linear-gradient(135deg,#7c3aed,#f59e0b);}
+.badge.mi,.brand .logo.mi{background:linear-gradient(135deg,#0f766e,#38bdf8);}
 /* —— 2.1 传统蒙古文竖排 —— */
 html[data-vert="1"] .flash .main,html[data-vert="1"] .q-prompt .big,html[data-vert="1"] .g-ex{
   writing-mode:vertical-lr;text-orientation:upright;font-family:"Yuban Mongolian",sans-serif;
@@ -136,7 +172,7 @@ html[data-vert="1"] .g-ex{font-size:1.5rem;height:180px;}
 html[data-vert="1"] .opt{writing-mode:vertical-lr;text-orientation:upright;font-family:"Yuban Mongolian",sans-serif;min-height:120px;max-height:210px;}
 html[data-vert="1"] .tok{writing-mode:vertical-lr;text-orientation:upright;font-family:"Yuban Mongolian",sans-serif;min-height:90px;}
 html[data-vert="1"] .g-tok,html[data-vert="1"] .g-toks{font-family:"Yuban Mongolian",sans-serif;}
-.lang-card .name{font-size:1.1rem;font-weight:700;}.lang-card .en{font-size:.78rem;color:var(--muted);}
+.lang-card .name{font-size:1.1rem;font-weight:700;}.lang-card .en{font-size:.72rem;color:var(--muted);}
 /* 活动语言区块：和正课视觉上区分开 */
 .act-block{margin-top:30px;padding:16px 16px 14px;border:1.5px dashed var(--border);border-radius:var(--radius);
   background:var(--soft);text-align:left;}
@@ -152,7 +188,7 @@ html[data-vert="1"] .g-tok,html[data-vert="1"] .g-toks{font-family:"Yuban Mongol
 .step-dots{display:flex;justify-content:center;gap:8px;margin-bottom:18px;}
 .step-dots i{width:9px;height:9px;border-radius:50%;background:var(--border);}
 .step-dots i.on{background:var(--primary);}
-.hero{background:linear-gradient(135deg,var(--primary),#a855f7);color:#fff;border-radius:var(--radius);
+.hero{background:linear-gradient(135deg,var(--primary),var(--grad2));color:#fff;border-radius:var(--radius);
   padding:22px 26px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;}
 .hero h1{margin:0 0 3px;font-size:1.4rem;}.hero p{margin:0;opacity:.9;font-size:.9rem;}
 .hero .big{font-size:2rem;font-weight:800;}
@@ -288,7 +324,7 @@ html[data-vert="1"] .g-tok,html[data-vert="1"] .g-toks{font-family:"Yuban Mongol
 .stage-card:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-color:var(--primary);}
 .stage-card.active{border-color:var(--primary);background:var(--soft);}
 .stage-card .lv{flex:none;width:58px;display:flex;flex-direction:column;align-items:center;gap:5px;}
-.stage-card .lv .n{font-weight:800;font-size:.92rem;color:#fff;background:linear-gradient(135deg,var(--primary),#a855f7);
+.stage-card .lv .n{font-weight:800;font-size:.92rem;color:#fff;background:linear-gradient(135deg,var(--primary),var(--grad2));
   border-radius:11px;padding:7px 3px;line-height:1.2;width:100%;text-align:center;}
 .stage-card .lv .cefr{font-size:.66rem;color:var(--muted);font-weight:800;letter-spacing:1px;}
 .stage-card .body{min-width:0;flex:1;}
@@ -335,6 +371,10 @@ html[data-vert="1"] .g-tok,html[data-vert="1"] .g-toks{font-family:"Yuban Mongol
   .lang-card .badge{width:34px;height:34px;font-size:.74rem;border-radius:10px;}
   .lang-card .name{font-size:.9rem;}
   .lang-card .en{font-size:.68rem;}
+  .icon-pv{padding:10px 11px;gap:11px;border-radius:14px;}
+  .icon-pv img{width:52px;height:52px;border-radius:13px;}
+  .icon-pv-c{font-size:.84rem;}
+  .icon-pv-n{font-size:.68rem;}
   .hero{padding:15px;gap:12px;border-radius:16px;}
   .hero h1{font-size:1.15rem;}
   .hero p{font-size:.82rem;}
@@ -425,6 +465,16 @@ html[data-vert="1"] .g-tok,html[data-vert="1"] .g-toks{font-family:"Yuban Mongol
 .icon-opt span{font-size:.66rem;color:var(--muted);line-height:1.1;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
 .icon-opt.active{border-color:var(--primary);background:var(--soft);}
 .icon-opt.active span{color:var(--text);font-weight:700;}
+/* 3.1 修订：外部图标预览卡（设计稿 frame 01/02/04） */
+.icon-pv{display:flex;align-items:center;gap:14px;margin-top:10px;padding:12px 14px;border-radius:16px;background:var(--soft);border:1px solid var(--border);}
+.icon-pv img{width:64px;height:64px;border-radius:16px;flex:none;display:block;box-shadow:0 4px 12px rgba(15,23,42,.14);}
+.icon-pv-info{min-width:0;display:flex;flex-direction:column;gap:3px;}
+.icon-pv-t{font-size:.72rem;font-weight:700;color:var(--muted);}
+.icon-pv-c{font-size:.92rem;font-weight:800;color:var(--text);overflow-wrap:anywhere;}
+.icon-pv-n{font-size:.74rem;color:var(--muted);line-height:1.45;}
+.icon-sub{font-weight:800;font-size:.86rem;margin:12px 0 0;display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
+.icon-sub small{font-weight:500;color:var(--muted);font-size:.74rem;}
+.icon-grid.colors{max-height:228px;}
 /* 字号滑杆 */
 .fs-row{display:flex;align-items:center;gap:12px;margin-top:8px;flex-wrap:wrap;}
 .fs-row input[type=range]{flex:1;min-width:140px;accent-color:var(--primary);}
@@ -565,10 +615,14 @@ const DICT = __DICT__;              // 语伴翻译 · 离线词典（原文 -> 
 const VERSION = "__VERSION__";
 const APP_ICON_DEFAULT = __APP_ICON__;     // 3.1：默认应用图标（原品牌图标，data URI）
 const ICON_COLORS = __ICON_COLORS__;        // 3.1：各语言徽章主题色 [起色, 止色]，构建时从 CSS 提取
+const ICON_TEXTS = ['','en','ja','ko','ru','ar','th','ta','bn','bo','am'];  // 图标文字（母语）候选：空=「语伴」
+/* 3.1 追加的 30 门语言：语言列表卡片上打「新」标记，方便老用户发现 */
+const NEW_LANGS = ['is','fo','cy','ga','gd','eu','ca','gl','sl','lt','lv','et','fi','hu','mt','kk','ky','tg','lo','km','my','si','ne','dz','so','zu','xh','nv','ay','mi'];
+const ICON_DEFAULT_COLORS = ['#6366f1','#a855f7'];                           // 默认品牌紫
 
 const DEFAULT={native:null,target:null,theme:'light',fontSize:'normal',font:'default',bg:'',autoSpeak:true,rate:'normal',goal:30,
   streak:{count:0,last:''},daily:{date:'',cards:0},unit:0,data:{},trBdAppId:'',trBdKey:'',
-  trOfflineFirst:false,trAzKey:'',trAzRegion:'',trLibreUrl:'',trLibreKey:'',appIcon:''};
+  trOfflineFirst:false,trAzKey:'',trAzRegion:'',trLibreUrl:'',trLibreKey:'',iconLang:'',iconColor:''};
 
 function ymd(d){const x=new Date(d);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');}
 
@@ -603,6 +657,10 @@ function normalize(raw){
   if(!['small','normal','large','xlarge'].includes(s.fontSize))s.fontSize='normal';
   if(s.font!=='default'&&!FONTS[s.font])s.font='default';
   if(s.bg&&!BG[s.bg])s.bg='';
+  /* 3.1 修订：外部图标拆成「图标文字（母语）」与「主题色」两个独立选项；旧存档的 appIcon 迁到 iconColor */
+  if(s.appIcon&&!s.iconColor&&ICON_COLORS[s.appIcon])s.iconColor=s.appIcon;
+  if(s.iconLang==null||ICON_TEXTS.indexOf(s.iconLang)<0)s.iconLang='';
+  if(s.iconColor&&!ICON_COLORS[s.iconColor])s.iconColor='';
   return s;
 }
 function load(){
@@ -884,20 +942,58 @@ function applyLook(){
     document.body.removeAttribute('data-bg');
     document.body.style.removeProperty('--bg-img');
   }
+  applyAccent();
   applyAppIcon();
 }
-/* ===== 3.1：应用图标（个性化）=====
-   软件外部显示的图标（浏览器标签、桌面应用窗口/任务栏）跟随所选语言的主题色；
-   图标用 canvas 现画：主题色渐变圆角方块 + 该语言的徽章字，不占额外资源。 */
+/* ===== 3.1 修订：应用图标（个性化）=====
+   软件外部显示的应用图标由两个独立选项决定：
+     ① 图标文字（母语）：默认「语伴」，或换成其他语言写法的品牌名（LOGOS）
+     ② 主题色：默认品牌紫，或任选一门语言的主题色 —— 图标底色与应用内主色一起变
+   图标用 canvas 现画：渐变圆角方块 + 白色文字（文字不随主题色变化）。
+   桌面端写 <link rel="icon">；Android 通过原生桥 window.YubanIcon.setIcon(lang,color)
+   切换启动器图标别名（activity-alias）。 */
+function _hex2rgb(h){h=String(h||'').replace('#','');if(h.length===3)h=h[0]+h[0]+h[1]+h[1]+h[2]+h[2];
+  return [parseInt(h.slice(0,2),16)||0,parseInt(h.slice(2,4),16)||0,parseInt(h.slice(4,6),16)||0];}
+function _mixHex(a,b,t){const A=_hex2rgb(a),B=_hex2rgb(b);
+  return '#'+[0,1,2].map(function(i){return Math.round(A[i]+(B[i]-A[i])*t).toString(16).padStart(2,'0');}).join('');}
+function _hexA(h,al){const A=_hex2rgb(h);return 'rgba('+A[0]+','+A[1]+','+A[2]+','+al+')';}
+function iconTextOf(code){return code?((LOGOS&&LOGOS[code])||'语伴'):'语伴';}
+function iconColorOf(code){return (code&&ICON_COLORS[code])?ICON_COLORS[code]:ICON_DEFAULT_COLORS;}
+/* 主题色去重：同一种渐变只列第一个语言，避免 80 门语言刷屏 */
+function iconColorList(){
+  const seen={},out=[];
+  Object.keys(LANGS).forEach(function(k){
+    if(k==='zh-CN'||k==='zh-TW'||k==='zh-SG')return;
+    const c=ICON_COLORS[k];if(!c)return;
+    const key=c[0]+c[1];if(seen[key])return;seen[key]=1;out.push(k);
+  });
+  return out;
+}
+/* 应用内主色随「图标主题色」联动：--primary / --primary2 / --grad2 / --soft 全部跟着换 */
+function applyAccent(){
+  const b=document.body.style, code=state.iconColor||'';
+  if(code&&ICON_COLORS[code]){
+    const c=ICON_COLORS[code];
+    const dark=document.body.getAttribute('data-theme')==='dark';
+    const c1=dark?_mixHex(c[0],'#ffffff',.22):c[0];
+    const c2=dark?_mixHex(c[1],'#ffffff',.18):c[1];
+    b.setProperty('--primary',c1);
+    b.setProperty('--primary2',c2);
+    b.setProperty('--grad2',c2);
+    b.setProperty('--soft',_hexA(c[0],dark?.26:.12));
+  }else{
+    b.removeProperty('--primary');b.removeProperty('--primary2');
+    b.removeProperty('--grad2');b.removeProperty('--soft');
+  }
+}
 const _iconCache={};
-function iconDataURL(code,size){
+function iconDataURL(lang,color,size){
   size=size||128;
-  if(!code)return APP_ICON_DEFAULT;
-  const ck=code+'@'+size;
+  lang=lang||'';color=color||'';
+  if(!lang&&!color)return APP_ICON_DEFAULT;
+  const ck=lang+'/'+color+'@'+size;
   if(_iconCache[ck])return _iconCache[ck];
-  const col=ICON_COLORS[code];
-  if(!col)return APP_ICON_DEFAULT;
-  const L=LANGS[code]||{};
+  const col=iconColorOf(color), txt=iconTextOf(lang);
   const c=document.createElement('canvas');c.width=size;c.height=size;
   const x=c.getContext('2d');
   const g=x.createLinearGradient(0,0,size,size);g.addColorStop(0,col[0]);g.addColorStop(1,col[1]);
@@ -907,18 +1003,41 @@ function iconDataURL(code,size){
   x.closePath();x.fillStyle=g;x.fill();
   const sh=x.createLinearGradient(0,0,0,size);sh.addColorStop(0,'rgba(255,255,255,.20)');sh.addColorStop(.5,'rgba(255,255,255,0)');sh.addColorStop(1,'rgba(0,0,0,.16)');
   x.fillStyle=sh;x.fill();
-  const bd=String(L.badge||'');
   x.fillStyle='#fff';x.textAlign='center';x.textBaseline='middle';
-  x.font='800 '+(bd.length>1?size*0.4:size*0.5)+'px '+FONT_FALLBACK;
-  x.fillText(bd,size/2,size*0.53);
+  const fam='"Yuban Yi","Yuban Tai Lue","Yuban Tibetan",'+FONT_FALLBACK;
+  let fs=size*0.48;
+  x.font='800 '+fs+'px '+fam;
+  const maxW=size*0.76;
+  for(let i=0;i<8;i++){
+    const w=x.measureText(txt).width;
+    if(w<=maxW||w<=0)break;
+    fs=Math.max(size*0.14,fs*maxW/w);
+    x.font='800 '+fs+'px '+fam;
+  }
+  x.fillText(txt,size/2,size*0.54);
   return(_iconCache[ck]=c.toDataURL('image/png'));
 }
 function applyAppIcon(){
-  const code=state.appIcon||'';
+  const lang=state.iconLang||'', color=state.iconColor||'';
   const l=document.getElementById('appFavicon');
-  if(l)l.setAttribute('href',iconDataURL(code,128));
+  if(l)l.setAttribute('href',iconDataURL(lang,color,128));
   const l2=document.getElementById('appTouchIcon');
-  if(l2)l2.setAttribute('href',iconDataURL(code,180));
+  if(l2)l2.setAttribute('href',iconDataURL(lang,color,180));
+  /* Android 原生桥：切换桌面启动器图标（浏览器 / 桌面版没有该对象，自动跳过） */
+  try{
+    if(window.YubanIcon&&typeof window.YubanIcon.setIcon==='function'){
+      window.YubanIcon.setIcon(lang,color);
+    }else if(!window._yubanIconRetry){
+      /* 原生桥是在页面开始加载后才注入的，首次渲染可能还没挂上：延迟补一次 */
+      window._yubanIconRetry=setTimeout(function(){
+        window._yubanIconRetry=0;
+        try{
+          if(window.YubanIcon&&typeof window.YubanIcon.setIcon==='function')
+            window.YubanIcon.setIcon(state.iconLang||'',state.iconColor||'');
+        }catch(e){}
+      },900);
+    }
+  }catch(e){}
 }
 function render(){
   const modal=document.querySelector('.modal');
@@ -973,7 +1092,8 @@ function courseRange(k){
 }
 function langCard(k,sub){
   const L=nativeMeta(k);
-  return '<button class="lang-card" data-action="pick" data-lang="'+k+'"><div class="badge '+k+'">'+esc(L.badge)+'</div><div><div class="name">'+esc(L.autonym)+'</div><div class="en">'+esc(langSub(k))+(sub?' · '+esc(sub):'')+'</div></div></button>';
+  const isNew=NEW_LANGS.indexOf(k)>=0;
+  return '<button class="lang-card" data-action="pick" data-lang="'+k+'"><div class="badge '+k+'">'+esc(L.badge)+'</div><div class="lc-body"><div class="name-row"><div class="name">'+esc(L.autonym)+'</div>'+(isNew?'<span class="new-tag">'+esc(t('newTag'))+'</span>':'')+'</div><div class="en">'+esc(langSub(k))+(sub?' · '+esc(sub):'')+'</div></div></button>';
 }
 function screenNative(){
   return '<div class="wrap"><div class="center-screen"><div class="step-dots"><i class="on"></i><i></i><i></i></div>'+
@@ -1338,11 +1458,21 @@ function settingsHTML(){
     const bgs=bgOpts.map(function(o){const id=o[0];
       return '<button class="bg-opt '+(state.bg===id?'active':'')+(id?'':' none')+'" data-action="set-bg" data-id="'+id+'">'+
         (id?'<img src="'+BG[id]+'" alt="">':'')+'<span class="bl">'+esc(o[1])+'</span></button>';}).join('');
-    const iconCodes=[''].concat(Object.keys(LANGS).filter(function(k){return !!ICON_COLORS[k];}));
-    const icons=iconCodes.map(function(id){
+    const curLang=state.iconLang||'' , curColor=state.iconColor||'';
+    const textOpts=ICON_TEXTS.map(function(id){
       const nm=id?((LANGS[id]||{}).autonym||id):t('iconDefault');
-      return '<button class="icon-opt '+(state.appIcon===id?'active':'')+'" data-action="set-app-icon" data-id="'+id+'" title="'+esc(nm)+'"><img src="'+iconDataURL(id,96)+'" alt=""><span>'+esc(id?((LANGS[id]||{}).badge||id):t('iconDefault'))+'</span></button>';
+      const lb=id?iconTextOf(id):t('iconDefault');
+      return '<button class="icon-opt '+(curLang===id?'active':'')+'" data-action="set-icon-lang" data-id="'+id+'" title="'+esc(nm)+'"><img src="'+iconDataURL(id,curColor,96)+'" alt=""><span>'+esc(lb)+'</span></button>';
     }).join('');
+    const colorOpts=[''].concat(iconColorList()).map(function(id){
+      const nm=id?((LANGS[id]||{}).autonym||id):t('iconColorDefault');
+      return '<button class="icon-opt '+(curColor===id?'active':'')+'" data-action="set-icon-color" data-id="'+id+'" title="'+esc(nm)+'"><img src="'+iconDataURL(curLang,id,96)+'" alt=""><span>'+esc(id?((LANGS[id]||{}).badge||id):t('iconColorDefault'))+'</span></button>';
+    }).join('');
+    const curColorNm=curColor?((LANGS[curColor]||{}).badge||curColor):t('iconColorDefault');
+    const iconPv='<div class="icon-pv"><img src="'+iconDataURL(curLang,curColor,128)+'" alt=""><div class="icon-pv-info">'+
+      '<div class="icon-pv-t">'+esc(t('iconPreview'))+'</div>'+
+      '<div class="icon-pv-c">'+esc(t('iconTextLabel'))+'：'+esc(curLang?iconTextOf(curLang):t('iconDefault'))+'　·　'+esc(t('iconColorLabel'))+'：'+esc(curColorNm)+'</div>'+
+      '<div class="icon-pv-n">'+esc(t('iconPreviewNote'))+'</div></div></div>';
     body='<h3>'+esc(t('setLook'))+'</h3><p class="win-sub">'+esc(t('appearance'))+' · '+esc(t('fontLabel'))+' · '+esc(t('fontSize'))+' · '+esc(t('bgLabel'))+' · '+esc(t('iconLabel'))+'</p>'+
       '<div class="set-row"><div><div class="label">'+esc(t('appearance'))+'</div><div class="desc">'+esc(t('appearanceDesc'))+'</div></div>'+
         seg('theme',state.theme,[['light',t('themeLight')],['dark',t('themeDark')],['system',t('themeSystem')]])+'</div>'+
@@ -1352,8 +1482,11 @@ function settingsHTML(){
         '<div class="font-grid">'+fg+'</div></div>'+
       '<div class="set-row" style="flex-direction:column;align-items:stretch"><div><div class="label">'+esc(t('bgLabel'))+'</div><div class="desc">'+esc(t('bgDesc'))+'</div></div>'+
         '<div class="bg-grid">'+bgs+'</div></div>'+
-      '<div class="set-row" style="flex-direction:column;align-items:stretch"><div><div class="label">'+esc(t('iconLabel'))+'</div><div class="desc">'+esc(t('iconDesc'))+'</div></div>'+
-        '<div class="icon-grid">'+icons+'</div></div>';
+      '<div class="set-row" style="flex-direction:column;align-items:stretch"><div><div class="label">'+esc(t('iconLabel'))+'</div><div class="desc">'+esc(t('iconDesc'))+'</div></div>'+iconPv+
+        '<div class="icon-sub">'+esc(t('iconTextLabel'))+' <small>'+esc(t('iconTextDesc'))+'</small></div>'+
+        '<div class="icon-grid texts">'+textOpts+'</div>'+
+        '<div class="icon-sub">'+esc(t('iconColorLabel'))+' <small>'+esc(t('iconColorDesc'))+'</small></div>'+
+        '<div class="icon-grid colors">'+colorOpts+'</div></div>';
   }else if(tab==='study'){
     body='<h3>'+esc(t('setStudy'))+'</h3><p class="win-sub">'+esc(t('speakMode'))+' · '+esc(t('rate'))+' · '+esc(t('dailyGoal'))+'</p>'+
       '<div class="set-row"><div><div class="label">'+esc(t('speakMode'))+'</div><div class="desc">'+esc(t('speakDesc'))+'</div></div>'+
@@ -2213,7 +2346,8 @@ app.addEventListener('click',e=>{
       if(g)g.scrollIntoView({behavior:'smooth',block:'start'});break;
     }
     case 'set-font':state.font=el.dataset.id||'default';save();render();break;
-    case 'set-app-icon':state.appIcon=el.dataset.id||'';save();applyAppIcon();render();break;
+    case 'set-icon-lang':state.iconLang=el.dataset.id||'';save();render();break;
+    case 'set-icon-color':state.iconColor=el.dataset.id||'';save();render();break;
     case 'set-bg':state.bg=el.dataset.id||'';save();render();break;
     case 'close-settings':settingsOpen=false;render();break;
     case 'open-export':saveModal='export';render();break;
@@ -2326,6 +2460,8 @@ app.addEventListener('change',e=>{
 /* 网络状态变化：翻译页 / 设置页重新渲染，离线提示条随之出现或消失 */
 window.addEventListener('online',()=>{if(view==='translate')render();});
 window.addEventListener('offline',()=>{if(view==='translate')render();});
+/* 从后台回到前台时顺手再同步一次外部图标（Android 原生桥 / 浏览器 favicon） */
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)applyAppIcon();});
 document.addEventListener('keydown',e=>{
   if(settingsOpen)return;
   if(view==='study'){

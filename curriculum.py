@@ -223,6 +223,12 @@ LANGS.update(V3_LANGS)
 SYMBOLS.update(V3_SYMBOLS)
 SIDE_UNITS.update(V3_UNITS)
 
+# ===== 3.1 追加：30 门欧洲 / 中亚 / 东南亚 / 原住民语言（6 单元，无内嵌音色）=====
+from v31_langs import V31_LANGS, V31_META, V31_SYMBOLS, V31_UNITS
+LANGS.update(V31_LANGS)
+SYMBOLS.update(V31_SYMBOLS)
+SIDE_UNITS.update(V31_UNITS)
+
 # ===== 每单元的"词组 + 语法 + 句子"扩展内容 =====
 # 单元 3-20：九门语言通用；21-30：只有英语课程会用到
 try:
@@ -633,6 +639,7 @@ COURSE_META.update(NEW_META)
 COURSE_META.update(ACT_META)
 COURSE_META.update(WORLD_META)
 COURSE_META.update(V3_META)
+COURSE_META.update(V31_META)
 
 
 def _unit_pool(lang, u, n_units):

@@ -417,6 +417,13 @@ LADDER["ain"] += [
 from world_langs import WORLD_LADDERS
 LADDER.update(WORLD_LADDERS)
 
+# 3.1 追加的 30 门语言语法阶梯
+try:
+    from v31_langs import V31_LADDERS
+    LADDER.update(V31_LADDERS)
+except ImportError:
+    pass
+
 def ladder(lang):
     return LADDER.get(lang) or LADDER["en"]
 

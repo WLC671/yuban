@@ -1,0 +1,248 @@
+# -*- coding: utf-8 -*-
+"""3.1 追加语言 C 组（10 门）：缅甸语、僧伽罗语、尼泊尔语、宗卡语（不丹语）、
+索马里语、祖鲁语、科萨语、纳瓦霍语、艾马拉语、毛利语。"""
+
+SPECS_C = [
+    ("my", "မြန်မာ", "Burmese", "缅甸语", "မ", "my-MM"),
+    ("si", "සිංහල", "Sinhala", "僧伽罗语", "සි", "si-LK"),
+    ("ne", "नेपाली", "Nepali", "尼泊尔语", "न", "ne-NP"),
+    ("dz", "རྫོང་ཁ", "Dzongkha", "宗卡语（不丹语）", "ཛ", "dz-BT"),
+    ("so", "Soomaali", "Somali", "索马里语", "S", "so-SO"),
+    ("zu", "isiZulu", "Zulu", "祖鲁语", "Z", "zu-ZA"),
+    ("xh", "isiXhosa", "Xhosa", "科萨语", "X", "xh-ZA"),
+    ("nv", "Diné bizaad", "Navajo", "纳瓦霍语", "D", "nv-US"),
+    ("ay", "Aymar aru", "Aymara", "艾马拉语", "A", "ay-BO"),
+    ("mi", "Te Reo Māori", "Māori", "毛利语", "M", "mi-NZ"),
+]
+
+DATA_C = {}
+
+DATA_C["my"] = {
+    "u1": "က|k; ခ|kh; ဂ|g; ဃ|g; င|ng; စ|s; ဆ|hs; ဇ|z; ဈ|z; ည|ny; ဋ|t; ဌ|ht; ဍ|d",
+    "u2": "ဎ|d; ဏ|n; တ|t; ထ|ht; ဒ|d; ဓ|d; န|n; ပ|p; ဖ|hp; ဗ|b; ဘ|b; မ|m; ယ|y",
+    "u3": "တစ်|tit|一|one; နှစ်|hnit|二|two; သုံး|thone|三|three; လေး|lay|四|four; ငါး|nga|五|five; ခြောက်|chauk|六|six; ခုနစ်|khun hnit|七|seven; ရှစ်|shit|八|eight; ကိုး|ko|九|nine; ဆယ်|hse|十|ten",
+    "u4": "မင်္ဂလာပါ|mingalaba|你好|hello; မင်္ဂလာနံနက်ခင်းပါ|mingala nanet khin ba|早上好|good morning; ကျေးဇူးတင်ပါတယ်|kyay zu tin ba de|谢谢|thank you; ဟုတ်ကဲ့|hote ke|是|yes; မဟုတ်ဘူး|ma hote bu|不|no; တောင်းပန်ပါတယ်|taung pan ba de|对不起|sorry; သွားတော့မယ်|thwa daw me|再见|goodbye; နေကောင်းလား|ne kaung la|你好吗？|how are you?",
+    "u5": "အမေ|ame|妈妈|mother; အဖေ|aphay|爸爸|father; အကို|ako|哥哥|brother; အစ်မ|acma|姐姐|sister; သား|tha|儿子|son; သမီး|thami|女儿|daughter; ကလေး|kalay|孩子|child; သူငယ်ချင်း|thu gale chin|朋友|friend; မိသားစု|mit tha su|家庭|family",
+    "u6": "ရေ|yay|水|water; ထမင်း|hka min|米饭|rice; နို့|no|牛奶|milk; လက်ဖက်ရည်|lut hpak yay|茶|tea; သစ်သီး|thit thee|水果|fruit; အသား|a tha|肉|meat; ငါး|nga|鱼|fish; ကြက်ဥ|kyet oo|鸡蛋|egg; ပေါင်မုန့်|paung mont|面包|bread",
+    "ladder": [
+        ("缅甸语基本语序是「主语＋宾语＋动词」，没有词形变化：ကျွန်ုပ် ထမင်း စားတယ်. 我吃饭。",
+         "Burmese order is subject + object + verb, with no inflection: ကျွန်ုပ် ထမင်း စားတယ်."),
+        ("形容词放在名词后：အိမ်ကြီး 大房子；所属在名词后：ကျွန်ုပ်အိမ် 我的房子。",
+         "Adjectives follow the noun: အိမ်ကြီး; possession follows too: ကျွန်ုပ်အိမ်."),
+        ("否定在动词前加 မ：ကျွန်ုပ် မစားဘူး. 我不吃。",
+         "Negate with မ before the verb: ကျွန်ုပ် မစားဘူး."),
+        ("疑问句在句末加 လား 或疑问词，语序不变：စားသလား? 你吃了吗？",
+         "Questions add လား at the end or use a question word without changing order."),
+        ("时态句尾助词：တယ် 现在/一般、ပြီ 已完成、မယ် 将来。",
+         "Final particles mark tense: တယ် (present), ပြီ (completed), မယ် (future)."),
+        ("量词随名词变化：နှစ်ယောက် 两个人；礼貌语尾加 ပါ：မင်္ဂလာပါ。",
+         "Classifiers follow numbers and polite speech adds ပါ: မင်္ဂလာပါ."),
+    ],
+}
+
+DATA_C["si"] = {
+    "u1": "අ|a; ආ|ā; ඇ|æ; ඈ|ǣ; ඉ|i; ඊ|ī; උ|u; ඌ|ū; එ|e; ඒ|ē; ඔ|o; ඕ|ō; ක|ka",
+    "u2": "ග|ga; ච|cha; ජ|ja; ට|ṭa; ඩ|ḍa; ත|tha; ද|da; න|na; ප|pa; බ|ba; ම|ma; ය|ya; ර|ra",
+    "u3": "එක|eka|一|one; දෙක|deka|二|two; තුන|thuna|三|three; හතර|hathara|四|four; පහ|paha|五|five; හය|haya|六|six; හත|hatha|七|seven; අට|aṭa|八|eight; නවය|navaya|九|nine; දහය|dahaya|十|ten",
+    "u4": "ආයුබෝවන්|āyubōvan|你好|hello; සුබ උදෑසනක්|suba udǣsanak|早上好|good morning; ස්තූතියි|stūthiyi|谢谢|thank you; ඔව්|ov|是|yes; නැහැ|næhæ|不|no; සමාවන්න|samāvanna|对不起|sorry; ආයුබෝවන්|āyubōvan|再见|goodbye; කොහොමද?|kohomada|你好吗？|how are you?",
+    "u5": "අම්මා|ammā|妈妈|mother; තාත්තා|thāttā|爸爸|father; අයියා|ayiyā|哥哥|brother; අක්කා|akkā|姐姐|sister; පුතා|puthā|儿子|son; දුව|duva|女儿|daughter; ළමයා|lamayā|孩子|child; යාළුවා|yāḷuvā|朋友|friend; පවුල|pavula|家庭|family",
+    "u6": "වතුර|vathura|水|water; බත්|bath|米饭|rice; කිරි|kiri|牛奶|milk; තේ|thē|茶|tea; පළතුරු|paḷathuru|水果|fruit; මස්|mas|肉|meat; මාළු|māḷu|鱼|fish; බිත්තර|biththara|鸡蛋|egg; පාන්|pān|面包|bread",
+    "ladder": [
+        ("僧伽罗语基本语序是「主语＋宾语＋动词」：මම වතුර බොනවා. 我喝水。",
+         "Sinhala order is subject + object + verb: මම වතුර බොනවා."),
+        ("主语与动词在性、数、人称上一致；animate 主语常用 -ා 结尾：මම / අපි（我们）。",
+         "Subjects and verbs agree in person, number and gender; අපි is 'we'."),
+        ("否定在动词前加 නැ: මම කෝපි බොන්නේ නෑ. 我不喝咖啡。",
+         "Negation uses නැ / නෑ with the verb: මම කෝපි බොන්නේ නෑ."),
+        ("疑问句在句末加 ද / ද? 或疑问词：ඔබ වතුර බොනවාද? 你喝水吗？",
+         "Questions add ද at the end or use a question word: ඔබ වතුර බොනවාද?"),
+        ("形容词放在名词前并跟名词一致：ලොකු ගෙය 大房子。",
+         "Adjectives precede the noun and agree with it: ලොකු ගෙය."),
+        ("时态靠动词词尾：-නවා 现在、-ුවා 过去、-නවා? / යි；尊称用 ඔබ / ඔයා。",
+         "Tense is marked by verb endings; ඔබ is polite 'you'."),
+    ],
+}
+
+DATA_C["ne"] = {
+    "u1": "अ|a; आ|ā; इ|i; ई|ī; उ|u; ऊ|ū; ए|e; ऐ|ai; ओ|o; औ|au; क|ka; ख|kha; ग|ga",
+    "u2": "घ|gha; च|cha; छ|chha; ज|ja; झ|jha; ट|ṭa; ठ|ṭha; ड|ḍa; त|ta; थ|tha; द|da; न|na; प|pa",
+    "u3": "एक|ek|一|one; दुई|duī|二|two; तीन|tīn|三|three; चार|chār|四|four; पाँच|pāñch|五|five; छ|chha|六|six; सात|sāt|七|seven; आठ|āṭh|八|eight; नौ|nau|九|nine; दश|daś|十|ten",
+    "u4": "नमस्ते|namaste|你好|hello; शुभ प्रभात|śubha prabhāt|早上好|good morning; धन्यवाद|dhanyavād|谢谢|thank you; हो|ho|是|yes; होइन|hoina|不|no; माफ गर्नुहोस्|māph garnuhos|对不起|sorry; बिदा|bidā|再见|goodbye; कस्तो छ?|kasto chha|你好吗？|how are you?",
+    "u5": "आमा|āmā|妈妈|mother; बुबा|bubā|爸爸|father; दाइ|dāi|哥哥|brother; दिदी|didī|姐姐|sister; छोरा|chorā|儿子|son; छोरी|chorī|女儿|daughter; बच्चा|bacchā|孩子|child; साथी|sāthī|朋友|friend; परिवार|parivār|家庭|family",
+    "u6": "पानी|pānī|水|water; भात|bhāt|米饭|rice; दूध|dūdh|牛奶|milk; चिया|chiyā|茶|tea; फलफूल|phalphūl|水果|fruit; मासु|māsu|肉|meat; माछा|māchhā|鱼|fish; अण्डा|aṇḍā|鸡蛋|egg; रोटी|roṭī|面包|bread",
+    "ladder": [
+        ("尼泊尔语是印地语支语言，基本语序是「主语＋宾语＋动词」：म पानी पिउँछु. 我喝水。",
+         "Nepali is an Indo-Aryan language with subject + object + verb order: म पानी पिउँछु."),
+        ("名词有性、数，但形容词一般不变化；复数加 -हरू：किताबहरू 书（复数）。",
+         "Nouns have gender and number; plurals add -हरू: किताबहरू."),
+        ("否定在动词前加否定词：म चिया पिउँदिनँ. 我不喝茶。",
+         "Negation marks the verb: म चिया पिउँदिनँ."),
+        ("疑问句在句末加 हो? 或疑问词：तपाईं पानी पिउनुहुन्छ? 您喝水吗？",
+         "Questions add हो? at the end or a question word: तपाईं पानी पिउनुहुन्छ?"),
+        ("后置词表示格关系：को 属格、लाई 与格、बाट 从、मा 在：किताबको 书的。",
+         "Postpositions mark case: को (genitive), लाई (dative), बाट (from), मा (in)."),
+        ("动词随主语的人称和尊称变化：तपाईं（您）用 -नुहुन्छ，म（我）用 -छु。",
+         "Verbs agree with the subject's person and honorific level: तपाईं पिउनुहुन्छ, म पिउँछु."),
+    ],
+}
+
+DATA_C["dz"] = {
+    "u1": "ཀ|ka; ཁ|kha; ག|ga; ང|nga; ཅ|ca; ཆ|cha; ཇ|ja; ཉ|nya; ཏ|ta; ཐ|tha; ད|da; ན|na; པ|pa",
+    "u2": "ཕ|pha; བ|ba; མ|ma; ཙ|tsa; ཚ|tsha; ཛ|dza; ཝ|wa; ཞ|zha; ཟ|za; འ|'a; ཡ|ya; ར|ra; ལ|la",
+    "u3": "གཅིག|chi|一|one; གཉིས|nyi|二|two; གསུམ|sum|三|three; བཞི|zhi|四|four; ལྔ|nga|五|five; དྲུག|dru|六|six; བདུན|dün|七|seven; བརྒྱད|gyä|八|eight; དགུ|gu|九|nine; བཅུ|chu|十|ten",
+    "u4": "ཁམས་བཟང་|khamsang|你好|hello; སྔ་དྲོ་བདེ་ལེགས་|ngadro deleg|早上好|good morning; བཀའ་དྲིན་ཆེ་|kadrinche|谢谢|thank you; ཨིན|in|是|yes; མིན|min|不|no; དགོངས་དག་|gongdag|对不起|sorry; ཞོགས་ཕྱིས་ཇོག|zhok chi jo|再见|goodbye; ག་དེ་སྦེ་ཡོད?|gade be yö|你好吗？|how are you?",
+    "u5": "ཨ་མ་|ama|妈妈|mother; ཨ་ཕ་|apha|爸爸|father; ཇོ་ཇོ་|jojo|哥哥|brother; ཨ་ཅེ་|ache|姐姐|sister; བུ་|bu|儿子|son; བུ་མོ་|bumo|女儿|daughter; བྱིས་པ་|bisa|孩子|child; རོགས་པ་|rokpa|朋友|friend; ཁྱིམ་ཚང་|khimtshang|家庭|family",
+    "u6": "ཆུ་|chu|水|water; འབྲས་|dre|米饭|rice; འོ་མ་|oma|牛奶|milk; ཇ་|ja|茶|tea; ཤིང་ཏོག་|shingto|水果|fruit; ཤ་|sha|肉|meat; ཉ་|nya|鱼|fish; སྒོང་ང་|gongnga|鸡蛋|egg; བག་ལེབ་|bagleb|面包|bread",
+    "ladder": [
+        ("宗卡语是藏语支语言，使用藏文书写；基本语序是「主语＋宾语＋动词」：ང་ ཆུ་ འཐུང་. 我喝水。",
+         "Dzongkha is a Tibetic language written in Tibetan script; order is subject + object + verb."),
+        ("动词不用人称变位，时态靠句尾助词和上下文：འཐུང་ 喝、ཟ་ 吃。",
+         "Verbs do not change for person; tense comes from final particles and context."),
+        ("否定加 མི / མིན：ང་ ཇ་ མི་འཐུང་. 我不喝茶。",
+         "Negate with མི / མིན: ང་ ཇ་ མི་འཐུང་."),
+        ("疑问句在句末加 ཨིན་ན? / མིན་ན? 或用疑问词：ཁོང་ སློབ་ཕྲུག་ ཨིན་ན? 他是学生吗？",
+         "Questions end in ཨིན་ན? / མིན་ན? or use a question word."),
+        ("形容词放在名词后；所属用 གི / གྱི 连接：ང་གི་ཁྱིམ་ 我的家。",
+         "Adjectives follow the noun; possession is linked by གི/གྱི: ང་གི་ཁྱིམ་."),
+        ("敬语很重要：对长辈用 ཁོང་（他/您）、ལགས་ 等敬称；日常问候用 ཁམས་བཟང་。",
+         "Honorifics matter: use ཁོང་ and ལགས་ for elders; greet with ཁམས་བཟང་."),
+    ],
+}
+
+DATA_C["so"] = {
+    "u1": "a|a; b|b; c|c; d|d; dh|dh; e|e; f|f; g|g; h|h; i|i; j|j; k|k; kh|kh",
+    "u2": "l|l; m|m; n|n; o|o; q|q; r|r; s|s; sh|sh; t|t; u|u; w|w; x|x; y|y",
+    "u3": "kow|kow|一|one; laba|laba|二|two; saddex|saddex|三|three; afar|afar|四|four; shan|shan|五|five; lix|lix|六|six; toddoba|toddoba|七|seven; siddeed|siddeed|八|eight; sagaal|sagaal|九|nine; toban|toban|十|ten",
+    "u4": "salaan|salaan|你好|hello; subax wanaagsan|subax wanaagsan|早上好|good morning; mahadsanid|mahadsanid|谢谢|thank you; haa|haa|是|yes; maya|maya|不|no; waan ka xumahay|waan ka xumahay|对不起|sorry; nabadgelyo|nabadgelyo|再见|goodbye; sidee tahay?|sidee tahay|你好吗？|how are you?",
+    "u5": "hooyo|hooyo|妈妈|mother; aabbe|aabbe|爸爸|father; walaal|walaal|哥哥/弟弟|brother; walaashay|walaashay|姐姐/妹妹|sister; wiil|wiil|儿子|son; gabadh|gabadh|女儿|daughter; ilmo|ilmo|孩子|child; saaxiib|saaxiib|朋友|friend; qoys|qoys|家庭|family",
+    "u6": "biyo|biyo|水|water; bariis|bariis|米饭|rice; caano|caano|牛奶|milk; shaah|shaah|茶|tea; miro|miro|水果|fruit; hilib|hilib|肉|meat; kalluun|kalluun|鱼|fish; ukun|ukun|鸡蛋|egg; rooti|rooti|面包|bread",
+    "ladder": [
+        ("索马里语基本语序是「主语＋动词＋宾语」，动词随主语人称变位：Waan cabbaa biyo. 我喝水。",
+         "Somali word order is subject + verb + object; verbs agree with the subject: Waan cabbaa biyo."),
+        ("名词分阳、阴性，并有主格/绝对格等词形：nín（男人，主格） / nínka（这男人）。",
+         "Nouns have masculine and feminine gender and case forms: nín, nínka."),
+        ("否定在动词周围加 ma / aan …: Ma cabbo biyo. 我不喝水。",
+         "Negation uses ma or aan around the verb: Ma cabbo biyo."),
+        ("疑问句用 ma 开头或疑问词：Ma cabtaa biyo? 你喝水吗？",
+         "Questions start with ma or a question word: Ma cabtaa biyo?"),
+        ("形容词放在名词后并跟名词一致：guri weyn 大房子。",
+         "Adjectives follow the noun and agree with it: guri weyn."),
+        ("时态靠动词词尾和助词：waan cabbayaa（正在喝） / waan cabbay（喝过了）。",
+         "Tense is shown by verb endings and particles: waan cabbayaa, waan cabbay."),
+    ],
+}
+
+DATA_C["zu"] = {
+    "u1": "a|a; b|b; c|c; d|d; e|e; f|f; g|g; h|h; i|i; j|j; k|k; l|l; m|m",
+    "u2": "n|n; o|o; p|p; q|q; r|r; s|s; t|t; u|u; v|v; w|w; x|x; y|y; z|z",
+    "u3": "kunye|kunye|一|one; kubili|kubili|二|two; kuthathu|kuthathu|三|three; kune|kune|四|four; kuhlanu|kuhlanu|五|five; isithupha|isithupha|六|six; isikhombisa|isikhombisa|七|seven; isishiyagalombili|isishiyagalombili|八|eight; isishiyagalolunye|isishiyagalolunye|九|nine; ishumi|ishumi|十|ten",
+    "u4": "sawubona|sawubona|你好|hello; sanibonani|sanibonani|你们好|hello (plural); ngiyabonga|ngiyabonga|谢谢|thank you; yebo|yebo|是|yes; cha|cha|不|no; ngiyaxolisa|ngiyaxolisa|对不起|sorry; sala kahle|sala kahle|再见|goodbye; unjani?|unjani|你好吗？|how are you?",
+    "u5": "umama|umama|妈妈|mother; ubaba|ubaba|爸爸|father; umfowethu|umfowethu|哥哥/弟弟|brother; udadewethu|udadewethu|姐姐/妹妹|sister; indodana|indodana|儿子|son; indodakazi|indodakazi|女儿|daughter; ingane|ingane|孩子|child; umngane|umngane|朋友|friend; umndeni|umndeni|家庭|family",
+    "u6": "amanzi|amanzi|水|water; ilayisi|ilayisi|米饭|rice; ubisi|ubisi|牛奶|milk; itiye|itiye|茶|tea; isithelo|isithelo|水果|fruit; inyama|inyama|肉|meat; inhlanzi|inhlanzi|鱼|fish; iqanda|iqanda|鸡蛋|egg; isinkwa|isinkwa|面包|bread",
+    "ladder": [
+        ("祖鲁语是班图语，基本语序是「主语＋动词＋宾语」，主语靠动词前缀体现：Ngiphuza amanzi. 我喝水。",
+         "Zulu is a Bantu language; the subject is marked by a verb prefix: Ngiphuza amanzi."),
+        ("名词按前缀分成多个类别（如 umu- / aba- / isi- / ama-），量词与动词都要跟类别一致。",
+         "Nouns fall into classes (umu-, aba-, isi-, ama-) and agreement follows the class."),
+        ("否定用前缀 a- + 否定词尾 -i：Angiphuza amanzi. 我不喝水。",
+         "Negate with a- and the ending -i: Angiphuza amanzi."),
+        ("疑问句靠语调或加 yini / na?：Uyaphuza amanzi? 你喝水吗？",
+         "Questions rely on intonation or add yini / na? — Uyaphuza amanzi?"),
+        ("形容词和所有格都靠类别前缀连接：umntwana wami 我的孩子。",
+         "Adjectives and possessives agree by class prefix: umntwana wami."),
+        ("时态靠动词前后缀：-ya- 现在、-a 过去、-zo- 将来：Ngizophuza. 我将喝。",
+         "Tense uses affixes: -ya- (present), -a (past), -zo- (future): Ngizophuza."),
+    ],
+}
+
+DATA_C["xh"] = {
+    "u1": "a|a; b|b; c|c; d|d; e|e; f|f; g|g; h|h; i|i; j|j; k|k; l|l; m|m",
+    "u2": "n|n; o|o; p|p; q|q; r|r; s|s; t|t; u|u; v|v; w|w; x|x; y|y; z|z",
+    "u3": "nye|nye|一|one; zimbini|zimbini|二|two; zintathu|zintathu|三|three; zine|zine|四|four; zintlanu|zintlanu|五|five; zintandathu|zintandathu|六|six; isixhenxe|isixhenxe|七|seven; isibhozo|isibhozo|八|eight; ithoba|ithoba|九|nine; ishumi|ishumi|十|ten",
+    "u4": "molo|molo|你好|hello; molweni|molweni|你们好|hello (plural); enkosi|enkosi|谢谢|thank you; ewe|ewe|是|yes; hayi|hayi|不|no; uxolo|uxolo|对不起|sorry; sala kakuhle|sala kakuhle|再见|goodbye; unjani?|unjani|你好吗？|how are you?",
+    "u5": "umama|umama|妈妈|mother; utata|utata|爸爸|father; ubhuti|ubhuti|哥哥|brother; usisi|usisi|姐姐|sister; unyana|unyana|儿子|son; intombi|intombi|女儿|daughter; umntwana|umntwana|孩子|child; umhlobo|umhlobo|朋友|friend; usapho|usapho|家庭|family",
+    "u6": "amanzi|amanzi|水|water; irayisi|irayisi|米饭|rice; ubisi|ubisi|牛奶|milk; iti|iti|茶|tea; isiqhamo|isiqhamo|水果|fruit; inyama|inyama|肉|meat; intlanzi|intlanzi|鱼|fish; iqanda|iqanda|鸡蛋|egg; isonka|isonka|面包|bread",
+    "ladder": [
+        ("科萨语与祖鲁语同属恩古尼语支，基本语序是「主语＋动词＋宾语」：Ndisela amanzi. 我喝水。",
+         "Xhosa is a Nguni language with subject + verb + object order: Ndisela amanzi."),
+        ("名词按前缀分类（umu- / aba- / isi- / ama-），形容词、所有格都要跟类别一致。",
+         "Nouns are grouped in classes (umu-, aba-, isi-, ama-) with agreeing modifiers."),
+        ("否定用 a- 前缀加词尾 -i：Andiseli amanzi. 我不喝水。",
+         "Negation uses the prefix a- and ending -i: Andiseli amanzi."),
+        ("疑问句靠语调或疑问词：Uyasela amanzi? 你喝水吗？",
+         "Questions rely on intonation or a question word: Uyasela amanzi?"),
+        ("所有格用类别一致的前缀：umntwana wam 我的孩子。",
+         "Possessives agree by class: umntwana wam."),
+        ("时态靠动词词缀：-ya- 现在、-a 过去、-za- 将来：Ndizasela. 我将喝。",
+         "Tense uses affixes: -ya- (present), -a (past), -za- (future): Ndizasela."),
+    ],
+}
+
+DATA_C["nv"] = {
+    "u1": "a|a; á|á; b|b; ch|ch; chʼ|ch'; d|d; dl|dl; dz|dz; e|e; é|é; g|g; gh|gh; h|h",
+    "u2": "i|i; í|í; j|j; k|k; l|l; ł|ł; m|m; n|n; o|o; ó|ó; s|s; sh|sh; t|t",
+    "u3": "tʼááłáʼí|t'ááłá'í|一|one; naaki|naaki|二|two; tááʼ|táá'|三|three; dį́į́ʼ|dį́į́'|四|four; ashdlaʼ|ashdla'|五|five; hastą́ą́|hastą́ą́|六|six; tsostsʼid|tsosts'id|七|seven; tseebíí|tseebíí|八|eight; náhástʼéí|náhást'éí|九|nine; neeznáá|neeznáá|十|ten",
+    "u4": "yáʼátʼééh|yá'át'ééh|你好|hello; yáʼátʼééh abíní|yá'át'ééh abíní|早上好|good morning; ahéheeʼ|ahéhee'|谢谢|thank you; aooʼ|aoo'|是|yes; dooda|dooda|不|no; doo baa dahózhǫ́ǫ́góó|doo baa dahózhǫ́ǫ́góó|对不起|sorry; hágoóneeʼ|hágoónee'|再见|goodbye; ąąʼ haʼíí baa naniná?|ąą' ha'íí baa naniná|你好吗？|how are you?",
+    "u5": "amá|amá|妈妈|mother; azhéʼé|azhé'é|爸爸|father; akʼis|ak'is|兄弟|brother; adeezhí|adeezhí|妹妹|younger sister; biyáázh|biyáázh|儿子|son; bitsiʼ|bitsi'|女儿|daughter; áłchíní|áłchíní|孩子|child; akʼéí|ak'éí|朋友/亲人|friend/relative; hooghan|hooghan|家/住房|home",
+    "u6": "tó|tó|水|water; alóós|alóós|米饭|rice; abeʼ|abe'|牛奶|milk; tééh|tééh|茶|tea; naadą́ą́ʼ|naadą́ą́'|玉米|corn; atsįʼ|atsį'|肉|meat; łóóʼ|łóó'|鱼|fish; ayęęzhii|ayęęzhii|鸡蛋|egg; bááh|bááh|面包|bread",
+    "ladder": [
+        ("纳瓦霍语是阿萨巴斯卡语系语言，基本语序是「主语＋宾语＋动词」，动词携带大量信息：Tó shį́į́ ńdíłdlaad. 我喝水。",
+         "Navajo is an Athabaskan language with subject + object + verb order; verbs carry much of the meaning."),
+        ("动词词干随动作类型变化：-tʼééh 走、-yé 吃、-dlįįh 喝，要按主语形状、数量选对词干。",
+         "Verb stems change with the type of action and the shape or number of the subject or object."),
+        ("否定用 doo … da 包住动词：Doo tó shį́į́ ńdíłdlaad da. 我不喝水。",
+         "Negation wraps the verb with doo … da: Doo tó shį́į́ ńdíłdlaad da."),
+        ("疑问句在句末加 -ish / da：Tó ńdíłdlaad? 你喝水吗？",
+         "Questions add -ish or da at the end: Tó ńdíłdlaad?"),
+        ("名词没有格变化，靠词序和动词前缀表达关系；所有格用前缀：shimá 我妈妈。",
+         "Nouns do not take case endings; word order and verb prefixes show relations; possessives use prefixes: shimá."),
+        ("没有定冠词，也没有性；形容词可直接放在名词前后，动词通常仍放句末。",
+         "There are no articles or gender; adjectives sit near the noun, and the verb usually stays last."),
+    ],
+}
+
+DATA_C["ay"] = {
+    "u1": "a|a; ch|ch; chʼ|ch'; i|i; j|j; k|k; kʼ|k'; l|l; ll|ll; m|m; n|n; ñ|ñ; p|p",
+    "u2": "pʼ|p'; q|q; qʼ|q'; r|r; s|s; t|t; tʼ|t'; u|u; w|w; x|x; y|y; ä|ä; ï|ï",
+    "u3": "maya|maya|一|one; paya|paya|二|two; kimsa|kimsa|三|three; pusi|pusi|四|four; phisqa|phisqa|五|five; suxta|suxta|六|six; paqallqu|paqallqu|七|seven; kimsaqallqu|kimsaqallqu|八|eight; llätunka|llätunka|九|nine; tunka|tunka|十|ten",
+    "u4": "kamisaraki|kamisaraki|你好|hello; allin qhantati|allin qhantati|早上好|good morning; yuspajara|yuspajara|谢谢|thank you; jisa|jisa|是|yes; janï|janï|不|no; pampachayita|pampachayita|对不起|sorry; jikisiñkama|jikisiñkama|再见|goodbye; waliksta?|waliksta|你好吗？|how are you?",
+    "u5": "mama|mama|妈妈|mother; tata|tata|爸爸|father; jila|jila|哥哥|brother; kullaka|kullaka|姐姐|sister; wawa|wawa|孩子|child; yuqalla|yuqalla|男孩|boy; imilla|imilla|女孩|girl; masi|masi|朋友|friend; familia|familia|家庭|family",
+    "u6": "uma|uma|水|water; arusa|arusa|米饭|rice; tʼantʼa|t'ant'a|面包|bread; aycha|aycha|肉|meat; challwa|challwa|鱼|fish; chʼuqi|ch'uqi|土豆|potato; tunqu|tunqu|玉米|corn; kʼumara|k'umara|红薯|sweet potato",
+    "ladder": [
+        ("艾马拉语基本语序是「主语＋宾语＋动词」，动词随主语和时态加后缀：Naya uma umtwa. 我喝水。",
+         "Aymara order is subject + object + verb; suffixes mark person and tense: Naya uma umtwa."),
+        ("名词没有性，复数加 -naka：wawa-naka 孩子们。",
+         "Nouns have no gender; plurals add -naka: wawanaka."),
+        ("否定在动词后加 -ti：Janï umtwa-ti? 不喝。疑问用疑问词或句末 -ti：Umtwa-ti? 你喝吗？",
+         "Negation uses -ti after the verb; questions use a question word or -ti."),
+        ("所属用「人称词 + 名词 + 后缀」：naya uta-ja 我的家。",
+         "Possession adds a person suffix to the noun: naya utaja."),
+        ("形容词放在名词前：jacha uta 大房子。",
+         "Adjectives precede the noun: jacha uta."),
+        ("时态后缀：-twa 现在、-ta 过去、-twa 将来靠语境与时间词；省略主语也常见。",
+         "Tense suffixes mark present and past; subjects are often dropped."),
+    ],
+}
+
+DATA_C["mi"] = {
+    "u1": "a|a; e|e; h|h; i|i; k|k; m|m; n|n; o|o; p|p; r|r; t|t; u|u; w|w",
+    "u2": "wh|wh; ng|ng; ā|ā; ē|ē; ī|ī; ō|ō; ū|ū",
+    "u3": "tahi|tahi|一|one; rua|rua|二|two; toru|toru|三|three; whā|whā|四|four; rima|rima|五|five; ono|ono|六|six; whitu|whitu|七|seven; waru|waru|八|eight; iwa|iwa|九|nine; tekau|tekau|十|ten",
+    "u4": "kia ora|kia ora|你好|hello; mōrena|mōrena|早上好|good morning; ngā mihi|ngā mihi|谢谢|thank you; āe|āe|是|yes; kāo|kāo|不|no; whakapāha mai|whakapāha mai|对不起|sorry; ka kite anō|ka kite anō|再见|goodbye; kei te pēhea koe?|kei te pēhea koe|你好吗？|how are you?",
+    "u5": "whaea|whaea|妈妈|mother; matua|matua|爸爸|father; tuakana|tuakana|哥哥/姐姐|elder sibling; tēina|tēina|弟弟/妹妹|younger sibling; tama|tama|儿子|son; kōtiro|kōtiro|女儿/女孩|daughter/girl; tamaiti|tamaiti|孩子|child; hoa|hoa|朋友|friend; whānau|whānau|家庭|family",
+    "u6": "wai|wai|水|water; raihi|raihi|米饭|rice; miraka|miraka|牛奶|milk; tī|tī|茶|tea; huarākau|huarākau|水果|fruit; mīti|mīti|肉|meat; ika|ika|鱼|fish; hēki|hēki|鸡蛋|egg; parāoa|parāoa|面包|bread",
+    "ladder": [
+        ("毛利语基本语序是「动词＋主语＋宾语」，动词多用进行体：Kei te inu au i te wai. 我喝水。",
+         "Māori order is verb + subject + object, usually in the progressive: Kei te inu au i te wai."),
+        ("「Kei te + 动词」表示正在，过去是「I + 动词」，将来是「Ka + 动词」。",
+         "Kei te + verb marks present, I + verb marks past, Ka + verb marks future."),
+        ("否定用 kāore / ehara：Kāore au e inu wai. 我不喝水。",
+         "Negate with kāore or ehara: Kāore au e inu wai."),
+        ("疑问句用「Kei te pēhea…?」或句末 e?：He wai tēnei? 这是水吗？",
+         "Questions use Kei te pēhea…? or a final e?: He wai tēnei?"),
+        ("定冠词 te（单数）、ngā（复数），不定冠词 he：te wai 那水、he wai 一些水。",
+         "Articles: te (singular), ngā (plural), he (indefinite): te wai, he wai."),
+        ("形容词放在名词后：whare nui 大房子；所属用 o / a：taku whare 我的房子。",
+         "Adjectives follow the noun: whare nui; possession uses o / a: taku whare."),
+    ],
+}

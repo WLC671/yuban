@@ -1,0 +1,248 @@
+# -*- coding: utf-8 -*-
+"""3.1 追加语言 B 组（10 门）：拉脱维亚语、爱沙尼亚语、芬兰语、匈牙利语、马耳他语、
+哈萨克语、吉尔吉斯语、塔吉克语、老挝语、高棉语（柬埔寨语）。"""
+
+SPECS_B = [
+    ("lv", "Latviešu", "Latvian", "拉脱维亚语", "L", "lv-LV"),
+    ("et", "Eesti", "Estonian", "爱沙尼亚语", "E", "et-EE"),
+    ("fi", "Suomi", "Finnish", "芬兰语", "S", "fi-FI"),
+    ("hu", "Magyar", "Hungarian", "匈牙利语", "M", "hu-HU"),
+    ("mt", "Malti", "Maltese", "马耳他语", "M", "mt-MT"),
+    ("kk", "Қазақша", "Kazakh", "哈萨克语", "Қ", "kk-KZ"),
+    ("ky", "Кыргызча", "Kyrgyz", "吉尔吉斯语", "К", "ky-KG"),
+    ("tg", "Тоҷикӣ", "Tajik", "塔吉克语", "Т", "tg-TJ"),
+    ("lo", "ລາວ", "Lao", "老挝语", "ລ", "lo-LA"),
+    ("km", "ខ្មែរ", "Khmer", "高棉语（柬埔寨语）", "ខ", "km-KH"),
+]
+
+DATA_B = {}
+
+DATA_B["lv"] = {
+    "u1": "a|a; ā|ā; b|b; c|c; č|č; d|d; e|e; ē|ē; f|f; g|g; ģ|ģ; h|h; i|i",
+    "u2": "ī|ī; j|j; k|k; ķ|ķ; l|l; ļ|ļ; m|m; n|n; ņ|ņ; o|o; p|p; r|r; s|s",
+    "u3": "viens|viens|一|one; divi|divi|二|two; trīs|trīs|三|three; četri|četri|四|four; pieci|pieci|五|five; seši|seši|六|six; septiņi|septiņi|七|seven; astoņi|astoņi|八|eight; deviņi|deviņi|九|nine; desmit|desmit|十|ten",
+    "u4": "sveiki|sveiki|你好|hello; labrīt|labrīt|早上好|good morning; paldies|paldies|谢谢|thank you; jā|jā|是|yes; nē|nē|不|no; atvainojiet|atvainojiet|对不起|sorry; uz redzēšanos|uz redzēšanos|再见|goodbye; kā tev iet?|kā tev iet|你好吗？|how are you?",
+    "u5": "māte|māte|妈妈|mother; tēvs|tēvs|爸爸|father; brālis|brālis|哥哥/弟弟|brother; māsa|māsa|姐姐/妹妹|sister; dēls|dēls|儿子|son; meita|meita|女儿|daughter; bērns|bērns|孩子|child; draugs|draugs|朋友|friend; ģimene|ģimene|家庭|family",
+    "u6": "ūdens|ūdens|水|water; rīsi|rīsi|米饭|rice; piens|piens|牛奶|milk; tēja|tēja|茶|tea; auglis|auglis|水果|fruit; gaļa|gaļa|肉|meat; zivs|zivs|鱼|fish; ola|ola|鸡蛋|egg; maize|maize|面包|bread",
+    "ladder": [
+        ("拉脱维亚语基本语序是「主语＋动词＋宾语」，动词随人称变位：Es dzeru ūdeni. 我喝水。",
+         "Latvian word order is subject + verb + object; verbs conjugate for person: Es dzeru ūdeni."),
+        ("名词分阴、阳性，有七种格：māja（主格） / mājas（属格） / mājai（与格） / māju（宾格）。",
+         "Nouns have two genders and seven cases: māja, mājas, mājai, māju."),
+        ("否定在动词前加 ne：Es nedzeru kafiju. 我不喝咖啡。",
+         "Negate with ne before the verb: Es nedzeru kafiju."),
+        ("疑问句一般把动词提前或靠语调：Vai tu dzer ūdeni? 你喝水吗？",
+         "Questions front the verb or use vai: Vai tu dzer ūdeni?"),
+        ("形容词要与名词在性、数、格上一致：liela māja 大房子。",
+         "Adjectives agree with the noun in gender, number and case."),
+        ("过去时是去掉 -t 的动词词干加过去时词尾：Es dzēru. 我喝过。",
+         "The past tense is formed from the verb stem with past endings: Es dzēru."),
+    ],
+}
+
+DATA_B["et"] = {
+    "u1": "a|a; b|b; d|d; e|e; f|f; g|g; h|h; i|i; j|j; k|k; l|l; m|m; n|n",
+    "u2": "o|o; p|p; r|r; s|s; š|š; t|t; u|u; v|v; õ|õ; ä|ä; ö|ö; ü|ü; ž|ž",
+    "u3": "üks|üks|一|one; kaks|kaks|二|two; kolm|kolm|三|three; neli|neli|四|four; viis|viis|五|five; kuus|kuus|六|six; seitse|seitse|七|seven; kaheksa|kaheksa|八|eight; üheksa|üheksa|九|nine; kümme|kümme|十|ten",
+    "u4": "tere|tere|你好|hello; tere hommikust|tere hommikust|早上好|good morning; aitäh|aitäh|谢谢|thank you; jah|jah|是|yes; ei|ei|不|no; vabandust|vabandust|对不起|sorry; head aega|head aega|再见|goodbye; kuidas läheb?|kuidas läheb|你好吗？|how are you?",
+    "u5": "ema|ema|妈妈|mother; isa|isa|爸爸|father; vend|vend|哥哥/弟弟|brother; õde|õde|姐姐/妹妹|sister; poeg|poeg|儿子|son; tütar|tütar|女儿|daughter; laps|laps|孩子|child; sõber|sõber|朋友|friend; pere|pere|家庭|family",
+    "u6": "vesi|vesi|水|water; riis|riis|米饭|rice; piim|piim|牛奶|milk; tee|tee|茶|tea; puuvili|puuvili|水果|fruit; liha|liha|肉|meat; kala|kala|鱼|fish; muna|muna|鸡蛋|egg; leib|leib|面包|bread",
+    "ladder": [
+        ("爱沙尼亚语基本语序是「主语＋动词＋宾语」，没有人称变位：Mina joon vett. 我喝水。",
+         "Estonian word order is subject + verb + object; verbs do not change for person: Mina joon vett."),
+        ("名词用格词尾表示语法关系：-s 起点、-l 方位、-t 部分/宾格：kohv (主格) / kohvi (部分格)。",
+         "Nouns mark cases with endings: -s (from), -l (at), -t (partitive): kohv, kohvi."),
+        ("否定用 ei + 动词原形：Ma ei joo kohvi. 我不喝咖啡。",
+         "Negate with ei + the verb stem: Ma ei joo kohvi."),
+        ("疑问句在句末加 kas 或靠语序：Kas sa joon vett? 你喝水吗？",
+         "Questions use kas at the start or rely on word order: Kas sa joon vett?"),
+        ("形容词要跟名词在数、格上一致：suur maja 大房子。",
+         "Adjectives agree with the noun in number and case: suur maja."),
+        ("没有冠词，也没有将来时；过去时加词尾 -s：Ma jõin. 我喝过。",
+         "There are no articles and no future tense; the past adds -s: Ma jõin."),
+    ],
+}
+
+DATA_B["fi"] = {
+    "u1": "a|a; b|b; c|c; d|d; e|e; f|f; g|g; h|h; i|i; j|j; k|k; l|l; m|m",
+    "u2": "n|n; o|o; p|p; q|q; r|r; s|s; t|t; u|u; v|v; w|w; x|x; y|y; z|z",
+    "u3": "yksi|yksi|一|one; kaksi|kaksi|二|two; kolme|kolme|三|three; neljä|neljä|四|four; viisi|viisi|五|five; kuusi|kuusi|六|six; seitsemän|seitsemän|七|seven; kahdeksan|kahdeksan|八|eight; yhdeksän|yhdeksän|九|nine; kymmenen|kymmenen|十|ten",
+    "u4": "hei|hei|你好|hello; hyvää huomenta|hyvää huomenta|早上好|good morning; kiitos|kiitos|谢谢|thank you; kyllä|kyllä|是|yes; ei|ei|不|no; anteeksi|anteeksi|对不起|sorry; näkemiin|näkemiin|再见|goodbye; mitä kuuluu?|mitä kuuluu|你好吗？|how are you?",
+    "u5": "äiti|äiti|妈妈|mother; isä|isä|爸爸|father; veli|veli|哥哥/弟弟|brother; sisko|sisko|姐姐/妹妹|sister; poika|poika|儿子|son; tytär|tytär|女儿|daughter; lapsi|lapsi|孩子|child; ystävä|ystävä|朋友|friend; perhe|perhe|家庭|family",
+    "u6": "vesi|vesi|水|water; riisi|riisi|米饭|rice; maito|maito|牛奶|milk; tee|tee|茶|tea; hedelmä|hedelmä|水果|fruit; liha|liha|肉|meat; kala|kala|鱼|fish; muna|muna|鸡蛋|egg; leipä|leipä|面包|bread",
+    "ladder": [
+        ("芬兰语基本语序是「主语＋动词＋宾语」，动词随人称变位：Minä juon vettä. 我喝水。",
+         "Finnish word order is subject + verb + object; verbs conjugate for person: Minä juon vettä."),
+        ("没有介词，方位与关系靠格词尾：talossa 在屋里、talosta 从屋里、taloon 到屋里。",
+         "There are no prepositions: cases mark location and relation (talossa, talosta, taloon)."),
+        ("部分格 -a/-ä 表示不确定数量或进行中的动作：Juon vettä. 我喝（一些）水。",
+         "The partitive (-a/-ä) marks indefinite quantity or ongoing action: Juon vettä."),
+        ("否定用动词 ei 的变位 + 动词词干：Minä en juo kahvia. 我不喝咖啡。",
+         "Negate with a form of ei + the verb stem: Minä en juo kahvia."),
+        ("疑问句在句末加 -ko/-kö：Puhutko suomea? 你说芬兰语吗？",
+         "Yes-no questions add -ko/-kö to the verb: Puhutko suomea?"),
+        ("形容词要与名词在数、格上一致：iso talo 大房子。",
+         "Adjectives agree with the noun in number and case: iso talo."),
+    ],
+}
+
+DATA_B["hu"] = {
+    "u1": "a|a; á|á; b|b; c|c; cs|cs; d|d; e|e; é|é; f|f; g|g; gy|gy; h|h; i|i",
+    "u2": "í|í; j|j; k|k; l|l; ly|ly; m|m; n|n; ny|ny; o|o; ó|ó; ö|ö; ő|ő; p|p",
+    "u3": "egy|egy|一|one; kettő|kettő|二|two; három|három|三|three; négy|négy|四|four; öt|öt|五|five; hat|hat|六|six; hét|hét|七|seven; nyolc|nyolc|八|eight; kilenc|kilenc|九|nine; tíz|tíz|十|ten",
+    "u4": "szia|szia|你好|hello; jó reggelt|jó reggelt|早上好|good morning; köszönöm|köszönöm|谢谢|thank you; igen|igen|是|yes; nem|nem|不|no; bocsánat|bocsánat|对不起|sorry; viszlát|viszlát|再见|goodbye; hogy vagy?|hogy vagy|你好吗？|how are you?",
+    "u5": "anya|anya|妈妈|mother; apa|apa|爸爸|father; báty|báty|哥哥|brother; nővér|nővér|姐姐|sister; fia|fia|儿子|son; lánya|lánya|女儿|daughter; gyerek|gyerek|孩子|child; barát|barát|朋友|friend; család|család|家庭|family",
+    "u6": "víz|víz|水|water; rizs|rizs|米饭|rice; tej|tej|牛奶|milk; tea|tea|茶|tea; gyümölcs|gyümölcs|水果|fruit; hús|hús|肉|meat; hal|hal|鱼|fish; tojás|tojás|鸡蛋|egg; kenyér|kenyér|面包|bread",
+    "ladder": [
+        ("匈牙利语基本语序是「主语＋动词＋宾语」，但也常用「话题＋焦点＋动词」：Én vizet iszom. 我喝水。",
+         "Hungarian is subject + verb + object, with topic and focus before the verb: Én vizet iszom."),
+        ("名词没有性，复数加 -k；方位用格词尾：házban 屋里、házba 到屋里、házból 从屋里。",
+         "Nouns have no gender; plurals add -k; cases mark location: házban, házba, házból."),
+        ("否定用 nem / ne 放在动词前：Nem iszom kávét. 我不喝咖啡。",
+         "Negate with nem or ne before the verb: Nem iszom kávét."),
+        ("疑问句靠语调或疑问词：Iszol vizet? 你喝水吗？",
+         "Questions rely on intonation or a question word: Iszol vizet?"),
+        ("形容词放在名词前，但作表语时不带词尾：nagy ház 大房子。",
+         "Adjectives precede the noun and stay unchanged as predicates: nagy ház."),
+        ("过去时加 -t 词尾并按元音和谐选前后元音：Ittam. 我喝过。完成体常用 meg- 前缀。",
+         "The past adds -t with vowel harmony: Ittam. The perfective often uses the prefix meg-."),
+    ],
+}
+
+DATA_B["mt"] = {
+    "u1": "a|a; b|b; ċ|ċ; d|d; e|e; f|f; ġ|ġ; g|g; għ|għ; h|h; ħ|ħ; i|i; ie|ie",
+    "u2": "j|j; k|k; l|l; m|m; n|n; o|o; p|p; q|q; r|r; s|s; t|t; u|u; x|x",
+    "u3": "wieħed|wieħed|一|one; tnejn|tnejn|二|two; tlieta|tlieta|三|three; erbgħa|erbgħa|四|four; ħamsa|ħamsa|五|five; sitta|sitta|六|six; sebgħa|sebgħa|七|seven; tmienja|tmienja|八|eight; disgħa|disgħa|九|nine; għaxra|għaxra|十|ten",
+    "u4": "bonġu|bonġu|你好|hello; il-lejl it-tajjeb|il-lejl it-tajjeb|晚上好|good evening; grazzi|grazzi|谢谢|thank you; iva|iva|是|yes; le|le|不|no; skużani|skużani|对不起|sorry; saħħa|saħħa|再见|goodbye; kif int?|kif int|你好吗？|how are you?",
+    "u5": "omm|omm|妈妈|mother; missier|missier|爸爸|father; ħu|ħu|哥哥/弟弟|brother; oħt|oħt|姐姐/妹妹|sister; iben|iben|儿子|son; bint|bint|女儿|daughter; tifel|tifel|孩子|child; ħabib|ħabib|朋友|friend; familja|familja|家庭|family",
+    "u6": "ilma|ilma|水|water; ross|ross|米饭|rice; ħalib|ħalib|牛奶|milk; te|te|茶|tea; frott|frott|水果|fruit; laħam|laħam|肉|meat; ħuta|ħuta|鱼|fish; bajda|bajda|鸡蛋|egg; ħobż|ħobż|面包|bread",
+    "ladder": [
+        ("马耳他语源自阿拉伯语，但用拉丁字母书写；基本语序是「主语＋动词＋宾语」：Jien nixrob ilma. 我喝水。",
+         "Maltese derives from Arabic but uses the Latin alphabet; order is subject + verb + object: Jien nixrob ilma."),
+        ("动词按人称变位，否定在动词前后用 ma … -x：Ma nixrobx kafè. 我不喝咖啡。",
+         "Verbs conjugate for person; negation wraps the verb with ma … -x: Ma nixrobx kafè."),
+        ("定冠词是 il-，会随辅音同化：ix-xemx 太阳、is-sajf 夏天、ir-raġel 男人。",
+         "The definite article il- assimilates to the following consonant: ix-xemx, is-sajf, ir-raġel."),
+        ("疑问句靠语调或疑问词：Tixrob ilma? 你喝水吗？",
+         "Questions rely on intonation or a question word: Tixrob ilma?"),
+        ("形容词一般放在名词后并保持一致：dar kbira 大房子。",
+         "Adjectives typically follow the noun and agree with it: dar kbira."),
+        ("常见称呼「x'inhu ismek?」你叫什么名字、感谢用「grazzi」——日常问候靠这些短句起步。",
+         "Everyday openers like x'inhu ismek? and grazzi cover most first conversations."),
+    ],
+}
+
+DATA_B["kk"] = {
+    "u1": "а|a; ә|ä; б|b; в|v; г|g; ғ|ğ; д|d; е|e; ё|yo; ж|j; з|z; и|i; й|y",
+    "u2": "к|k; қ|q; л|l; м|m; н|n; ң|ñ; о|o; ө|ö; п|p; р|r; с|s; т|t; ұ|u",
+    "u3": "бір|bir|一|one; екі|eki|二|two; үш|üş|三|three; төрт|tört|四|four; бес|bes|五|five; алты|altı|六|six; жеті|jeti|七|seven; сегіз|segiz|八|eight; тоғыз|toğız|九|nine; он|on|十|ten",
+    "u4": "сәлем|sälem|你好|hello; қайырлы таң|qayırlı tañ|早上好|good morning; рақмет|raqmet|谢谢|thank you; иә|ïä|是|yes; жоқ|joq|不|no; кешіріңіз|keşiriñiz|对不起|sorry; сау болыңыз|saw bolıñız|再见|goodbye; қалайсыз?|qalaysız|你好吗？|how are you?",
+    "u5": "ана|ana|妈妈|mother; әке|äke|爸爸|father; аға|ağa|哥哥|brother; апа|apa|姐姐|sister; ұл|ul|儿子|son; қыз|qız|女儿|daughter; бала|bala|孩子|child; дос|dos|朋友|friend; отбасы|otbası|家庭|family",
+    "u6": "су|suw|水|water; күріш|küriş|米饭|rice; сүт|süt|牛奶|milk; шай|şay|茶|tea; жеміс|jemis|水果|fruit; ет|et|肉|meat; балық|balıq|鱼|fish; жұмыртқа|jumırtqa|鸡蛋|egg; нан|nan|面包|bread",
+    "ladder": [
+        ("哈萨克语属于突厥语族，基本语序是「主语＋宾语＋动词」：Мен су ішемін. 我喝水。",
+         "Kazakh is a Turkic language with subject + object + verb order: Мен су ішемін."),
+        ("名词没有性；复数加 -лар/-лер/-дар/-дер（按元音和谐和辅音同化选形）。",
+         "Nouns have no gender; plurals add -лар/-лер/-дар/-дер according to vowel harmony."),
+        ("格词尾表示语法关系：-ды/-ді 宾格、-да/-де 方位格、-дан/-ден 从格、-ның/-нің 属格。",
+         "Cases are marked by endings: -ды/-ді (accusative), -да/-де (locative), -дан/-ден (ablative), -ның/-нің (genitive)."),
+        ("否定在动词词干后加 -ма/-ме：Мен кофе ішпеймін. 我不喝咖啡。",
+         "Negation adds -ма/-ме to the verb stem: Мен кофе ішпеймін."),
+        ("疑问句在句末加 -ма/-ме 或疑问词，语序不变：Сен су ішесің бе? 你喝水吗？",
+         "Questions add -ма/-ме at the end or use a question word; word order stays the same."),
+        ("形容词放在名词前、不变化：үлкен үй 大房子。过去时加 -ды/-ді：Мен іштім. 我喝过。",
+         "Adjectives precede the noun unchanged; the past adds -ды/-ді: Мен іштім."),
+    ],
+}
+
+DATA_B["ky"] = {
+    "u1": "а|a; б|b; в|v; г|g; д|d; е|e; ё|yo; ж|j; з|z; и|i; й|y; к|k; л|l",
+    "u2": "м|m; н|n; ң|ñ; о|o; ө|ö; п|p; р|r; с|s; т|t; у|u; ү|ü; ч|ç; ш|ş",
+    "u3": "бир|bir|一|one; эки|eki|二|two; үч|üç|三|three; төрт|tört|四|four; беш|beş|五|five; алты|altı|六|six; жети|jeti|七|seven; сегиз|segiz|八|eight; тогуз|toguz|九|nine; он|on|十|ten",
+    "u4": "салам|salam|你好|hello; кутмандуу таң|kutmanduu tañ|早上好|good morning; рахмат|rahmat|谢谢|thank you; ооба|ooba|是|yes; жок|jok|不|no; кечиресиз|keçiresiz|对不起|sorry; жакшы калыңыз|jaqşı qalıñız|再见|goodbye; кандайсың?|kandaysıñ|你好吗？|how are you?",
+    "u5": "апа|apa|妈妈|mother; ата|ata|爸爸|father; ага|aga|哥哥|brother; эже|eje|姐姐|sister; уул|uul|儿子|son; кыз|qız|女儿|daughter; бала|bala|孩子|child; досум|dosum|朋友|friend; үй-бүлө|üy-bülö|家庭|family",
+    "u6": "суу|suu|水|water; күрүч|kürüç|米饭|rice; сүт|süt|牛奶|milk; чай|çay|茶|tea; жемиш|jemiş|水果|fruit; эт|et|肉|meat; балык|balıq|鱼|fish; жумуртка|jumurtqa|鸡蛋|egg; нан|nan|面包|bread",
+    "ladder": [
+        ("吉尔吉斯语属于突厥语族，基本语序是「主语＋宾语＋动词」：Мен суу ичем. 我喝水。",
+         "Kyrgyz is a Turkic language with subject + object + verb order: Мен суу ичем."),
+        ("名词没有性，复数用 -лар/-лер/-дар/-дер/-тар/-тер：балдар 孩子们。",
+         "Nouns have no gender; plurals use -лар/-лер/-дар/-дер/-тар/-тер."),
+        ("格词尾：-ды/-ди 宾格、-да/-де 方位格、-дан/-ден 从格、-нын/-нин 属格。",
+         "Cases: -ды/-ди (accusative), -да/-де (locative), -дан/-ден (ablative), -нын/-нин (genitive)."),
+        ("否定在动词词干后加 -ба/-бе/-бо/-бө：Мен кофе ичпейм. 我不喝咖啡。",
+         "Negation adds -ба/-бе/-бо/-бө to the stem: Мен кофе ичпейм."),
+        ("疑问句在句末加 -бы/-би / -бы? 或疑问词，语序不变：Сен суу ичесиңби? 你喝水吗？",
+         "Questions add -бы/-би or a question word at the end: Сен суу ичесиңби?"),
+        ("形容词前置不变化：чоң үй 大房子；过去时加 -ды/-ди：Мен ичтим. 我喝过。",
+         "Adjectives precede the noun unchanged; past adds -ды/-ди: Мен ичтим."),
+    ],
+}
+
+DATA_B["tg"] = {
+    "u1": "а|a; б|b; в|v; г|g; ғ|ġ; д|d; е|e; ё|yo; ж|j; з|z; и|i; ӣ|ī; й|y",
+    "u2": "к|k; қ|q; л|l; м|m; н|n; о|o; п|p; р|r; с|s; т|t; у|u; ӯ|ū; ҳ|h",
+    "u3": "як|yak|一|one; ду|du|二|two; се|se|三|three; чор|çor|四|four; панҷ|panj|五|five; шаш|şaş|六|six; ҳафт|haft|七|seven; ҳашт|haşt|八|eight; нӯҳ|nūh|九|nine; даҳ|dah|十|ten",
+    "u4": "салом|salom|你好|hello; субҳ ба хайр|subh ba xayr|早上好|good morning; ташаккур|taşakkur|谢谢|thank you; бале|bale|是|yes; не|ne|不|no; бубахшед|bubaxşed|对不起|sorry; хайр|hayr|再见|goodbye; шумо чӣ хел?|şumo çī xel|你好吗？|how are you?",
+    "u5": "модар|modar|妈妈|mother; падар|padar|爸爸|father; бародар|barodar|哥哥/弟弟|brother; хоҳар|xohar|姐姐/妹妹|sister; писар|pisar|儿子|son; духтар|duxtar|女儿|daughter; кӯдак|kūdak|孩子|child; дӯст|dūst|朋友|friend; хонавода|xonavoda|家庭|family",
+    "u6": "об|ob|水|water; биринҷ|birinj|米饭|rice; шир|şir|牛奶|milk; чой|çoy|茶|tea; мева|meva|水果|fruit; гӯшт|gūşt|肉|meat; моҳӣ|mohī|鱼|fish; тухм|tuxm|鸡蛋|egg; нон|non|面包|bread",
+    "ladder": [
+        ("塔吉克语属于波斯语族，用西里尔字母书写；基本语序是「主语＋宾语＋动词」：Ман об менӯшам. 我喝水。",
+         "Tajik is a Persian language written in Cyrillic; order is subject + object + verb: Ман об менӯшам."),
+        ("名词没有性；复数加 -ҳо 或 -он：китобҳо 书（复数）。",
+         "Nouns have no gender; plurals add -ҳо or -он: китобҳо."),
+        ("所属用 и 连接或加后缀：китоби ман 我的书；与格用 ба：ба модар 给妈妈。",
+         "Possession uses -и or a suffix: китоби ман; dative uses ба: ба модар."),
+        ("否定在动词前加 на-/не-：Ман қаҳва наменӯшам. 我不喝咖啡。",
+         "Negate with на-/не- on the verb: Ман қаҳва наменӯшам."),
+        ("疑问句在句末加 -о 或疑问词：Ту об менӯшӣ? 你喝水吗？",
+         "Questions add -о at the end or use a question word: Ту об менӯшӣ?"),
+        ("形容词放在名词后，用 -и 连接：хонаи калон 大房子。过去时用词干 + -ам 等词尾。",
+         "Adjectives follow the noun linked by -и: хонаи калон. The past uses person endings."),
+    ],
+}
+
+DATA_B["lo"] = {
+    "u1": "ກ|k; ຂ|kh; ຄ|kh; ງ|ng; ຈ|ch; ສ|s; ຊ|s; ຍ|ny; ດ|d; ຕ|t; ຖ|th; ທ|th; ນ|n",
+    "u2": "ບ|b; ປ|p; ຜ|ph; ຝ|f; ພ|ph; ຟ|f; ມ|m; ຢ|y; ຣ|r; ລ|l; ວ|v; ຫ|h; ອ|o",
+    "u3": "ໜຶ່ງ|nưng|一|one; ສອງ|sǭng|二|two; ສາມ|sām|三|three; ສີ່|sī|四|four; ຫ້າ|hā|五|five; ຫົກ|hok|六|six; ເຈັດ|chet|七|seven; ແປດ|pǣt|八|eight; ເກົ້າ|kao|九|nine; ສິບ|sip|十|ten",
+    "u4": "ສະບາຍດີ|sabāydī|你好|hello; ຕອນເຊົ້າສະບາຍດີ|tǭn sao sabāydī|早上好|good morning; ຂອບໃຈ|khǭp chai|谢谢|thank you; ແມ່ນ|mǣn|是|yes; ບໍ່|bǭ|不|no; ຂໍໂທດ|khǭ thōt|对不起|sorry; ລາກ່ອນ|lā kǭn|再见|goodbye; ສະບາຍດີບໍ່?|sabāydī bǭ|你好吗？|how are you?",
+    "u5": "ແມ່|mǣ|妈妈|mother; ພໍ່|phǭ|爸爸|father; ອ້າຍ|āi|哥哥|brother; ເອື້ອຍ|ư̄ay|姐姐|sister; ລູກຊາຍ|lūk sāy|儿子|son; ລູກສາວ|lūk sāo|女儿|daughter; ເດັກນ້ອຍ|dek nǭy|孩子|child; ໝູ່|mū|朋友|friend; ຄອບຄົວ|khǭp khūa|家庭|family",
+    "u6": "ນ້ຳ|nam|水|water; ເຂົ້າ|khao|米饭|rice; ນົມ|nom|牛奶|milk; ຊາ|sā|茶|tea; ໝາກໄມ້|māk māi|水果|fruit; ຊີ້ນ|sīn|肉|meat; ປາ|pā|鱼|fish; ໄຂ່|khai|鸡蛋|egg; ເຂົ້າຈີ່|khao jī|面包|bread",
+    "ladder": [
+        ("老挝语基本语序是「主语＋动词＋宾语」，没有词形变化：ຂ້ອຍກິນເຂົ້າ. 我吃饭。",
+         "Lao word order is subject + verb + object, with no inflection: ຂ້ອຍກິນເຂົ້າ."),
+        ("形容词放在名词后：ເຮືອນໃຫຍ່ 大房子；所属也可放在名词后：ເຮືອນຂ້ອຍ 我的房子。",
+         "Adjectives follow the noun: ເຮືອນໃຫຍ່; possession follows too: ເຮືອນຂ້ອຍ."),
+        ("否定在动词前加 ບໍ່：ຂ້ອຍບໍ່ກິນ. 我不吃。",
+         "Negate with ບໍ່ before the verb: ຂ້ອຍບໍ່ກິນ."),
+        ("疑问句在句末加 ບໍ່（吗）或疑问词，语序不变：ທ່ານກິນເຂົ້າບໍ່? 你吃饭吗？",
+         "Questions add ບໍ່ at the end or a question word; word order stays the same."),
+        ("称谓省主语：ກິນເຂົ້າແລ້ວ? 吃了吗；礼貌用 ທ່ານ 您、ຂ້ອຍ 我。",
+         "Subject pronouns are often dropped; ທ່ານ is polite 'you', ຂ້ອຍ is 'I'."),
+        ("时态靠句尾助词：ແລ້ວ 完成、ກຳລັງ 正在、ຈະ 将要。",
+         "Tense is shown by particles: ແລ້ວ (done), ກຳລັງ (ongoing), ຈະ (future)."),
+    ],
+}
+
+DATA_B["km"] = {
+    "u1": "ក|k; ខ|kh; គ|k; ឃ|kh; ង|ng; ច|ch; ឆ|ch; ជ|ch; ញ|nh; ដ|d; ឋ|th; ឌ|d; ណ|n",
+    "u2": "ត|t; ថ|th; ទ|t; ធ|th; ន|n; ប|b; ផ|ph; ព|p; ភ|ph; ម|m; យ|y; រ|r; ល|l",
+    "u3": "មួយ|muoy|一|one; ពីរ|pir|二|two; បី|bei|三|three; បួន|buon|四|four; ប្រាំ|pram|五|five; ប្រាំមួយ|pram muoy|六|six; ប្រាំពីរ|pram pir|七|seven; ប្រាំបី|pram bei|八|eight; ប្រាំបួន|pram buon|九|nine; ដប់|dop|十|ten",
+    "u4": "សួស្តី|suostei|你好|hello; អរុណសួស្តី|arun suostei|早上好|good morning; អរគុណ|orkun|谢谢|thank you; បាទ|bat|是|yes; ទេ|te|不|no; សុំទោស|som tos|对不起|sorry; លាហើយ|lea haey|再见|goodbye; សុខសប្បាយទេ?|sok sabay te|你好吗？|how are you?",
+    "u5": "ម្តាយ|mteay|妈妈|mother; ឪពុក|ov puk|爸爸|father; បងប្រុស|bang proh|哥哥|brother; បងស្រី|bang srei|姐姐|sister; កូនប្រុស|kon proh|儿子|son; កូនស្រី|kon srei|女儿|daughter; កូនក្មេង|kon kmaeng|孩子|child; មិត្ត|mit|朋友|friend; គ្រួសារ|kruosar|家庭|family",
+    "u6": "ទឹក|tuek|水|water; បាយ|bay|米饭|rice; ទឹកដោះគោ|tuek daoh ko|牛奶|milk; តែ|tae|茶|tea; ផ្លែឈើ|phlae cheu|水果|fruit; សាច់|sach|肉|meat; ត្រី|trei|鱼|fish; ពងទា|pong tea|鸡蛋|egg; នំប៉័ង|nom bang|面包|bread",
+    "ladder": [
+        ("高棉语基本语序是「主语＋动词＋宾语」，没有词形变化：ខ្ញុំញ៉ាំបាយ. 我吃饭。",
+         "Khmer word order is subject + verb + object, with no inflection: ខ្ញុំញ៉ាំបាយ."),
+        ("形容词放在名词后：ផ្ទះធំ 大房子；所属也放后：ផ្ទះខ្ញុំ 我的房子。",
+         "Adjectives follow the noun: ផ្ទះធំ; possession follows too: ផ្ទះខ្ញុំ."),
+        ("否定在动词前加 មិន … ទេ：ខ្ញុំមិនញ៉ាំទេ. 我不吃。",
+         "Negation wraps the verb with មិន … ទេ: ខ្ញុំមិនញ៉ាំទេ."),
+        ("疑问句在句末加 ទេ? 或疑问词，语序不变：អ្នកញ៉ាំបាយទេ? 你吃饭吗？",
+         "Questions add ទេ? at the end or use a question word: អ្នកញ៉ាំបាយទេ?"),
+        ("时态靠时间词或句尾助词：បាន 已、កំពុង 正在、នឹង 将要。",
+         "Tense is marked by particles: បាន (completed), កំពុង (ongoing), នឹង (future)."),
+        ("数量表达用「名词 + 数词 + 量词」：គោពីរក្បាល 两头牛；称呼不用您/你区分，礼貌靠句末。",
+         "Quantity uses noun + number + classifier; politeness comes from final particles."),
+    ],
+}

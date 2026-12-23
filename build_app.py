@@ -17,7 +17,7 @@ from translate_data import build_dict as _build_dict
 VERSION = "3.1"
 
 # 之后陆续上线的活动语言（只显示名字，做一门加一门）；夏威夷语已在 2.1 正式上线
-ACTIVITY_SOON = ["Te Reo Māori", "Diné Bizaad", "Gàidhlig", "Kernewek"]
+ACTIVITY_SOON = ["Kernewek"]
 
 # 2.1 顶栏 logo：随当前目标语言变字样（用该语言自己的文字写“语伴 / yuban”），
 # 底色沿用选语言界面 .badge.<lang> 的渐变，所以图标和卡片一眼对得上。
@@ -36,6 +36,13 @@ LOGOS = {
     # 3.0 新增：方言与盲文
     "sh": "语伴", "sc": "语伴", "nan": "语伴", "hak": "语伴",
     "teo": "语伴", "wz": "语伴", "nt": "语伴", "brl": "⠽⠥⠃⠁⠝",
+    # 3.1 追加：30 门欧洲 / 中亚 / 东南亚 / 原住民语言
+    "is": "yuban", "fo": "yuban", "cy": "yuban", "ga": "yuban", "gd": "yuban",
+    "eu": "yuban", "ca": "yuban", "gl": "yuban", "sl": "yuban", "lt": "yuban",
+    "lv": "yuban", "et": "yuban", "fi": "yuban", "hu": "yuban", "mt": "yuban",
+    "kk": "юбан", "ky": "юбан", "tg": "юбан",
+    "lo": "ຍູບານ", "km": "យូបាន", "my": "ယူဘန်", "si": "යුබාන්", "ne": "युबान", "dz": "ཡུ་བན",
+    "so": "yuban", "zu": "yuban", "xh": "yuban", "nv": "yuban", "ay": "yuban", "mi": "yuban",
 }
 
 # 新增文案：key -> [zh, en, ja, ko, es, de]（fr/ru 见 i18n_fr_ru）
