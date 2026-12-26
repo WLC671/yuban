@@ -24,7 +24,7 @@
 >
 > 💬 **用过就来留两句** → [GitHub Issues](https://github.com/WLC671/yuban/issues) / [Gitee 评论区](https://gitee.com/wlc_flies/yuban/issues)
 >
-> 🆕 当前最新为 **v3.1 修订 6（2026-12-26）**：宣传片全片重制为 **2K（2560×1440）· 2 分 30 秒 · 全新配乐**（画面全部取自 3.1 真实界面），应用图标边角由 0.235 **磨圆到 0.36**；同时包含修订 5 的 128 篇文言文深研、理科 · 数学 12 学段、方言韩语神经语音库与 13 套文字体系字体。详见 [CHANGELOG.md](CHANGELOG.md)。
+> 🆕 当前最新为 **v3.1 修订 7（2026-12-26）**：修复翻译无结果、中文母语下语言卡片显示英文名、顶栏深色按钮一点消失三处问题；同时包含修订 6 的 **2K（2560×1440）· 2 分 30 秒 · 全新配乐**重制宣传片与图标边角 **0.36** 磨圆，以及修订 5 的 128 篇文言文深研、理科 · 数学 12 学段、方言韩语神经语音库与 13 套文字体系字体。详见 [CHANGELOG.md](CHANGELOG.md)。
 
 ![语伴 3.1 课程地图](docs/media/desktop-map.jpg)
 
@@ -70,12 +70,12 @@
 
 | 版本 | 平台 | GitHub 下载 | Gitee 镜像 |
 | :--- | :--- | :--- | :--- |
-| **v3.1（当前最新 · 12-26 修订 6）** | Windows 10/11 · Android 7.0+ | [前往 v3.1](https://github.com/WLC671/yuban/releases/tag/v3.1) | [前往 v3.1](https://gitee.com/wlc_flies/yuban/releases/tag/v3.1) |
+| **v3.1（当前最新 · 12-26 修订 7）** | Windows 10/11 · Android 7.0+ | [前往 v3.1](https://github.com/WLC671/yuban/releases/tag/v3.1) | [前往 v3.1](https://gitee.com/wlc_flies/yuban/releases/tag/v3.1) |
 | v2.2 | Windows 10/11 · Android 7.0+ | [前往 v2.2](https://github.com/WLC671/yuban/releases/tag/v2.2) | [前往 v2.2](https://gitee.com/wlc_flies/yuban/releases/tag/v2.2) |
 | v2.1 | Windows 10/11 · Android 7.0+ | [前往 v2.1](https://github.com/WLC671/yuban/releases/tag/v2.1) | [前往 v2.1](https://gitee.com/wlc_flies/yuban/releases/tag/v2.1) |
 | v2.0 | Android 7.0+ | [前往 v2.0](https://github.com/WLC671/yuban/releases/tag/v2.0) | [前往 v2.0](https://gitee.com/wlc_flies/yuban/releases/tag/v2.0) |
 
-**v3.1 修订版附件（12-26 修订 6 打包）**
+**v3.1 修订版附件（12-26 修订 7 打包）**
 
 | 附件 | 大小 | 说明 |
 | :--- | :---: | :--- |
@@ -228,7 +228,7 @@ cd android
 - **理科 · 数学（3.1 修订 5）**：`COURSES["math"]` 由 `math_data.py` 生成（`science:true`、`subject:"数学"`、12 个 `grades` 学段、96 关 768 题），不进入 `LANGS` / `NATIVE_LANGS` / 界面语言候选 / 离线词典；目标语言页在正式语言网格与活动语言块之间渲染「理科」区块，`pick` 后进入 12 学段选择页；地图、学习、测验、结果复用语言课程的同一套流程，`stageTag()` 对数学返回年级简称（如「小三」「高一」），`stageName()` 返回年级全名。
 - **方言语音（3.1 修订 5）**：`LANGS` 中粤语与 7 门方言的 `voice` 为 `ko-KR-SunHiNeural`（`pseudo:true`）；阿伊努语由 `ain_ko.ain_to_hangul()` 把片假名转写成近似谚文后再送 TTS，解决片假名直接朗读失败的问题。
 - **字体管线（3.1 修订 5）**：`make_fonts.py` 取中文字体切片、`make_script_fonts.py` 取 13 套 Noto 文字体系切片；`build_app.py` 按模板与课程实际出现的字符（`_used`）筛块并拼出 `@font-face`（带 `unicode-range`），字族 `Yuban Script Deva/Beng/Gujr/Taml/Sinh/Thai/Laoo/Khmr/Mymr/Ethi/Arab/Brai/Cyrl` 全局挂在 `body`、`--font-ui` / `FONT_FALLBACK` 与图标 canvas 字体栈上。
-- **翻译链路**：`trDo()` 按 词典直译 → 反向词典 → 在线服务（百度 → Azure → LibreTranslate → MyMemory，逐家 `step()` 尝试、记录首条失败原因并提示）→ 释义兜底 依次尝试；百度走 JSONP（其接口无 CORS），Azure / LibreTranslate / MyMemory 走 `fetch`。离线优先开关打开时只查内置词典；`navigator.onLine` 为假时直接切离线词典并在界面说明。一个联网服务都没配时不发任何网络请求，离线词典命中即秒回。
+- **翻译链路**：`trDo()` 按 词典直译 → 反向词典 → 在线服务（百度 → Azure → LibreTranslate → MyMemory，逐家 `step()` 尝试、记录首条失败原因并提示）→ 释义兜底 依次尝试；百度走 JSONP（其接口无 CORS），Azure / LibreTranslate / MyMemory 走 `fetch`。离线优先开关打开时只查内置词典；`navigator.onLine` 为假时直接切离线词典并在界面说明。一个联网服务都没配时，词典未命中仍会走 MyMemory 免费兜底（超时 9 秒），普通词句照常返回译文。
 - **离线优先**：无网络时课程、卡片、发音、五十音 / 拼音 / 音标工具均可使用；仅「在线翻译」需要联网，且只发送用户主动输入的待译文本。
 - **应用图标与主题色**：`iconDataURL(lang, color, size)` 用 canvas 现画渐变圆角方块 + 白色首字符（文字取自 `LOGOS`，按 `measureText` 自动缩字号），`ICON_TEXTS` 提供 83 项文字候选；`applyAccent()` 把所选主题色写进 `--primary / --primary2 / --grad2 / --soft` 让应用内主色联动（深色主题提亮 22%）。桌面端写入 `<link rel="icon">` 与 `apple-touch-icon`；Android 端 `MainActivity` 注入 `YubanIcon` 原生桥，`setIcon(lang, color)` 通过 `PackageManager.setComponentEnabledSetting` 在 528 个启动器 `activity-alias`（11 种文字 × 48 套配色）之间切换；图标资源由 `tools/gen_android_icons.js` 用无头 Chrome 渲染（字形与应用内一致），旧式图标经 `tools/quantize_android_icons.py` 量化为调色板 PNG（14.6 MB → 1.2 MB）。
 - **兼容与迁移**：旧存档的 `appIcon` 字段自动迁移为 `iconColor`；没有原生桥的浏览器 / 桌面版自动跳过桥调用；首屏桥尚未注入时 900 ms 后重试，回到前台时再次同步。
@@ -236,7 +236,7 @@ cd android
 ## 🔐 数据与隐私
 
 - 所有学习进度仅保存在本机（`localStorage` / `%USERPROFILE%\.yuban\browser`），不上传任何服务器。
-- 在线翻译仅将你主动输入并点击翻译的文本发送给你配置的翻译服务（百度 / Azure / LibreTranslate / MyMemory）；一个都不配时只走内置离线词典，完全不出网。
+- 在线翻译仅将你主动输入并点击翻译的文本发送给在线翻译服务（百度 / Azure / LibreTranslate / MyMemory）；一个服务都没配时，词典未命中会使用 MyMemory 公共接口兜底，离线词典已命中的内容不会出网。
 - 各服务的 AppID / 密钥 / 区域 / 自建地址只存在本机 `localStorage`，不写入导出存档、不发送到其他地方。
 - 仓库不包含任何密钥、签名证书、用户数据或统计 SDK。
 

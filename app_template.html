@@ -1152,13 +1152,15 @@ function topbar(showMap){
   const lo=logoInfo();
   /* 选了图标主题色时，品牌徽标跟随主题色；默认时仍按目标语言的专属配色 */
   const acc=(state.iconColor&&ICON_COLORS[state.iconColor])?' accented':'';
+  /* 深/浅色切换按钮始终显示，标签按「当前实际生效的外观」取：
+     light 或跟随系统且系统为浅色 → 显示「深色」；dark 或跟随系统且系统为深色 → 显示「浅色」 */
+  const darkNow=state.theme==='dark'||(state.theme==='system'&&!!(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches));
   return '<div class="topbar"><div class="brand"><span class="logo '+esc(lo.lang)+' '+lo.cls+acc+'" dir="auto">'+esc(lo.txt)+'</span><span>'+esc(t('appFull'))+'</span></div><div class="top-actions">'+
     (ADMIN?'<span class="admin-tag">'+esc(t('adminTag'))+'</span>':'')+
     (showMap?'<button class="btn sm ghost" data-action="go-map">'+esc(t('navMap'))+'</button>':'')+
     '<button class="btn sm" data-action="open-translate">'+esc(t('translateTitle'))+'</button>'+
     '<button class="btn sm" data-action="open-tools">'+esc(t('navTools'))+'</button>'+
-    (state.theme==='dark'?'<button class="btn sm ghost" data-action="toggle-theme">'+esc(t('themeLight'))+'</button>':
-      state.theme==='light'?'<button class="btn sm ghost" data-action="toggle-theme">'+esc(t('themeDark'))+'</button>':'')+
+    '<button class="btn sm ghost" data-action="toggle-theme">'+esc(t(darkNow?'themeLight':'themeDark'))+'</button>'+
     '<button class="btn sm" data-action="open-settings">'+esc(t('settings'))+'</button></div></div>';
 }
 /* 目标语言第二行：按当前界面语言（母语）显示名称；与原文写法相同时改用英文名，免得两行一模一样 */
@@ -1978,9 +1980,10 @@ async function trOnline(text, from, to){
   const fc=map[from]||from, tc=map[to]||to;
   try{
     const u='https://api.mymemory.translated.net/get?q='+encodeURIComponent(text)+'&langpair='+fc+'|'+tc;
-    /* 3.1 修订：联网兜底加 3 秒超时，避免国内网络下长时间卡住 */
+    /* 3.1 修订 7：MyMemory 响应常在 1–5 秒之间，原来 3 秒超时经常误杀；
+       放宽到 9 秒，超时后仍照旧退回离线词典释义 */
     const ac=new AbortController();
-    const tm=setTimeout(()=>ac.abort(),3000);
+    const tm=setTimeout(()=>ac.abort(),9000);
     const r=await fetch(u,{signal:ac.signal});
     clearTimeout(tm);
     if(!r.ok)throw new Error('http '+r.status);
@@ -2031,13 +2034,9 @@ async function trDo(){
   if(state.trOfflineFirst){trOffNote='pref';if(useMeaning())return;trResult=null;trSource='none';return;}
   /* 4) 浏览器报告没网络：直接临时切到离线词典 */
   if(typeof navigator!=='undefined'&&navigator.onLine===false){trOffNote='net';if(useMeaning())return;trResult=null;trSource='none';return;}
-  /* 4.5) 3.1 修订：一个联网翻译服务都没配置时，直接走离线词典兜底，不发任何网络请求，
-        避免每次点翻译都去等国外接口超时（这是“不绑 API 就很慢”的根因） */
-  const anyApi=!!String(state.trBdAppId||'').trim()||!!String(state.trBdKey||'').trim()
-    ||!!String(state.trAzKey||'').trim()||!!String(state.trLibreUrl||'').trim();
-  if(!anyApi){if(useMeaning())return;trResult=null;trSource='none';return;}
   /* 5) 联网翻译：按 百度 → 微软 Azure → LibreTranslate → MyMemory 顺序尝试；
-        未配置或该语言不支持的直接跳过，报错的记一条提示后继续下一个 */
+        未配置或该语言不支持的直接跳过，报错的记一条提示后继续下一个。
+        一个联网服务都没配也不用直接返回：字典未命中时仍走 MyMemory 免费兜底，否则普通词句永远译不出来。 */
   trSource='api';
   let firstErr='',netFail=0,anyTried=false;
   const step=async(fn,name,fmt)=>{
@@ -2482,7 +2481,7 @@ app.addEventListener('click',e=>{
       if(levelIdx+1>=R.end){view='map';render();break;}
       levelIdx++;cardIdx=0;reviewMode=false;reviewCards=null;wyRead=false;dd.card=0;openUnits={};save();view='study';render();autoSpeakCard();break;
     }
-    case 'toggle-theme':state.theme=state.theme==='dark'?'light':state.theme==='light'?'system':'dark';save();render();break;
+    case 'toggle-theme':state.theme=(document.body.getAttribute('data-theme')==='dark')?'light':'dark';save();render();break;
     case 'open-settings':settingsOpen=true;render();break;
     case 'set-tab':settingsTab=el.dataset.tab||'lang';render();break;
     case 'open-tools':view='tools';render();window.scrollTo(0,0);break;
