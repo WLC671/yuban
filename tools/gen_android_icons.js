@@ -73,7 +73,13 @@ const resName = (ti, ci) => 'ic_l_t' + ti + (ci < 0 ? '_d' : '_c' + ci);
     colors: iconColorList(),
     gradOf: Object.fromEntries(Object.keys(ICON_COLORS).map(k => [k, ICON_COLORS[k].join(',')]))
   })`));
-  const TEXTS = meta.texts, COLORS = meta.colors;
+  // Android 桌面只内嵌 11 种文字（× 48 套配色 = 528 个别名；与下列表 / IconAliases 一致）。
+  // 3.1 修订 4 把设置里的「图标文字」扩到 83 项后 ICON_TEXTS 变长，这里必须固定取 Android 子集，
+  // 其余文字写法在 Android 桌面回退为默认「语伴」，否则会生成 3900+ 个别名。
+  const ANDROID_TEXTS = ['', 'en', 'ja', 'ko', 'ru', 'ar', 'th', 'ta', 'bn', 'bo', 'am'];
+  const TEXTS = ANDROID_TEXTS.filter(c => Object.prototype.hasOwnProperty.call(meta.textsOf, c));
+  if (TEXTS.length !== ANDROID_TEXTS.length) throw new Error('页面缺少 Android 图标文字: ' + ANDROID_TEXTS.filter(c => !TEXTS.includes(c)));
+  const COLORS = meta.colors;
   const gradList = COLORS.map(c => meta.gradOf[c]);
   console.log('texts', TEXTS.length, 'colors', COLORS.length);
 

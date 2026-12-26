@@ -3,7 +3,7 @@
 
 复刻前端 iconDataURL() 的 canvas 绘制：
   * 两色线性渐变（左上 -> 右下），颜色取 win_icon_data.icon_color_of(color)；
-  * 圆角半径 = 0.235 * size；
+  * 圆角半径 = 0.36 * size（3.1 修订 6：由 0.235 磨圆到 0.36，与前端 iconDataURL 一致）；
   * 白色文字居中，字号约 0.48*size，若超宽则等比缩到 maxW=0.76*size；
   * 顶部加一层上下高光（与前端一致，可选）。
 
@@ -221,7 +221,7 @@ def render_icon(size, text, c1, c2):
     # 圆角遮罩（只覆盖圆角方块本身，四周保持透明）
     mask = Image.new("L", (S, S), 0)
     md = ImageDraw.Draw(mask)
-    md.rounded_rectangle(box, radius=int(round(cw * 0.235)), fill=255)
+    md.rounded_rectangle(box, radius=int(round(cw * 0.36)), fill=255)
 
     # 2. 两色渐变背景（左上 -> 右下），只填在圆角遮罩内
     grad = Image.new("RGBA", (S, S), (0, 0, 0, 0))

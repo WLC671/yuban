@@ -12,6 +12,23 @@ import io
 from icon_tool import read_png
 
 SIZES = [16, 20, 24, 32, 40, 48, 64, 128, 256]
+# 3.1 修订 6：主图标边角由 0.235 磨圆到 0.36（「边角圆了，Bug 就圆了」），
+# 与前端 iconDataURL / win_icon_gen 的圆角比例保持一致。
+ROUND_RATIO = 0.36
+
+
+def round_corners(im, ratio=ROUND_RATIO, ss=4):
+    """给主图标加抗锯齿圆角遮罩（4 倍超采样后 LANCZOS 缩回），四角变透明。"""
+    from PIL import Image, ImageDraw
+    w, h = im.size
+    big = Image.new("L", (w * ss, h * ss), 0)
+    d = ImageDraw.Draw(big)
+    d.rounded_rectangle([0, 0, w * ss - 1, h * ss - 1],
+                        radius=int(round(min(w, h) * ss * ratio)), fill=255)
+    mask = big.resize((w, h), Image.LANCZOS)
+    out = im.copy()
+    out.putalpha(mask)
+    return out
 
 
 def to_rgba(w, h, ch, px):
@@ -58,15 +75,16 @@ def main():
     bw, bh, rgba = compose("mobile/icon/bg.png", "mobile/icon/fg.png")
 
     from PIL import Image
-    master = Image.frombytes("RGBA", (bw, bh), rgba)
+    master = round_corners(Image.frombytes("RGBA", (bw, bh), rgba))
 
     images = []
     for s in SIZES:
         if s == master.width and s == master.height:
             im = master
         else:
-            # LANCZOS 高质量重采样，避免任务栏小图标发糊
-            im = master.resize((s, s), Image.LANCZOS)
+            # LANCZOS 高质量重采样，避免任务栏小图标发糊；
+            # 在预乘 alpha 空间缩放，透明圆角边缘不会起白晕
+            im = master.convert("RGBa").resize((s, s), Image.LANCZOS).convert("RGBA")
         buf = io.BytesIO()
         im.save(buf, format="PNG", optimize=True)
         png = buf.getvalue()

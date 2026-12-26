@@ -24,7 +24,7 @@
 >
 > 💬 **用过就来留两句** → [GitHub Issues](https://github.com/WLC671/yuban/issues) / [Gitee 评论区](https://gitee.com/wlc_flies/yuban/issues)
 >
-> 🆕 当前最新为 **v3.1 修订 5（2026-12-26）**：中文深研改为 128 篇文言文、新增「理科 · 数学」12 学段课程、方言改用韩语神经语音库、13 套文字体系字体全局内嵌。详见 [CHANGELOG.md](CHANGELOG.md)。
+> 🆕 当前最新为 **v3.1 修订 6（2026-12-26）**：宣传片全片重制为 **2K（2560×1440）· 2 分 30 秒 · 全新配乐**（画面全部取自 3.1 真实界面），应用图标边角由 0.235 **磨圆到 0.36**；同时包含修订 5 的 128 篇文言文深研、理科 · 数学 12 学段、方言韩语神经语音库与 13 套文字体系字体。详见 [CHANGELOG.md](CHANGELOG.md)。
 
 ![语伴 3.1 课程地图](docs/media/desktop-map.jpg)
 
@@ -54,7 +54,8 @@
 - **5,482 段本地语音（约 38.7 MB）**：桌面版内嵌、移动端独立 mp3，不联网也能跟读；内置日语五十音图、中文拼音表、英语 IPA 音标表、字母表四套工具。
 - **74 种界面语言**：326 条界面文案 × 74 种语言翻译（新增 30 门语言先走英文底稿；文言文与数学的新文案补齐中英日韩西德六语、其余语言回退英文），母语与界面语言自由切换。
 - **多文字体系字体全局内嵌（3.1 修订 5）**：天城文、孟加拉文、古吉拉特文、泰米尔文、僧伽罗文、泰文、老挝文、高棉文、缅甸文、埃塞俄比亚文、阿拉伯文、盲文与符号、西里尔文 **13 套 Noto 字体切片**随包内嵌（按实际用字筛块，只增约 1 MB），全局挂在 `body`、界面字体栈与图标 canvas 上——**不管母语或界面语言选什么，这些文字都能正常显示**。
-- **应用图标双选项（3.1 修订）**：
+- **应用图标双选项（3.1 修订；修订 6 边角磨圆到 0.36）**：
+  - **图标外形**：圆角方块边角半径由 0.235 磨圆到 **0.36 倍边长**（前端 canvas、Windows 动态图标、`icon.ico` / `icon256.png` 与 Android 启动器图标一致）；
   - **图标文字（母语）**：候选扩至 **83 项**——默认「语伴」，以及繁體「語伴」、新加坡华语和全部 80 门语言的写法（如 `yuban / ゴバン / 어반 / юбан / يوبان / ยูบาน / யுபான் / যুবান / ཡུ་བན / ዩባን` 等）；外部图标（任务栏 / 桌面 / favicon）**只渲染首字符**（「语」「ゴ」「어」…），**文字始终白色，不跟随主题色**；
   - **图标主题色**：默认品牌紫 + **47 种语言渐变**（共 48 套配色）；换色后外部图标与应用内主色（`--primary / --primary2 / --grad2 / --soft`，即按钮、进度条、选中态与浅底标签）一起联动，深色主题自动提亮 22%，可一键还原默认紫；
   - **Android 真实切换桌面图标**：`MainActivity` 注入 `YubanIcon` 原生桥，通过 `PackageManager.setComponentEnabledSetting` 在 **528 个 `activity-alias`（11 种文字 × 48 套配色）**间切换，桌面启动器图标会真实更新（这 11 种文字为默认 + 英 / 日 / 韩 / 俄 / 阿 / 泰 / 泰米尔 / 孟加拉 / 藏 / 阿姆哈拉；其他文字写法在 Android 桌面回退为默认「语伴」字样，配色仍然生效）；
@@ -69,21 +70,21 @@
 
 | 版本 | 平台 | GitHub 下载 | Gitee 镜像 |
 | :--- | :--- | :--- | :--- |
-| **v3.1（当前最新 · 12-26 修订 5）** | Windows 10/11 · Android 7.0+ | [前往 v3.1](https://github.com/WLC671/yuban/releases/tag/v3.1) | [前往 v3.1](https://gitee.com/wlc_flies/yuban/releases/tag/v3.1) |
+| **v3.1（当前最新 · 12-26 修订 6）** | Windows 10/11 · Android 7.0+ | [前往 v3.1](https://github.com/WLC671/yuban/releases/tag/v3.1) | [前往 v3.1](https://gitee.com/wlc_flies/yuban/releases/tag/v3.1) |
 | v2.2 | Windows 10/11 · Android 7.0+ | [前往 v2.2](https://github.com/WLC671/yuban/releases/tag/v2.2) | [前往 v2.2](https://gitee.com/wlc_flies/yuban/releases/tag/v2.2) |
 | v2.1 | Windows 10/11 · Android 7.0+ | [前往 v2.1](https://github.com/WLC671/yuban/releases/tag/v2.1) | [前往 v2.1](https://gitee.com/wlc_flies/yuban/releases/tag/v2.1) |
 | v2.0 | Android 7.0+ | [前往 v2.0](https://github.com/WLC671/yuban/releases/tag/v2.0) | [前往 v2.0](https://gitee.com/wlc_flies/yuban/releases/tag/v2.0) |
 
-**v3.1 修订版附件（12-26 修订 5 打包）**
+**v3.1 修订版附件（12-26 修订 6 打包）**
 
 | 附件 | 大小 | 说明 |
 | :--- | :---: | :--- |
-| `语伴-3.1-安装包.exe` | 63.7 MB | Windows 安装向导（普通版，免管理员权限，可选桌面快捷方式） |
-| `语伴-从零到会.exe` | 63.9 MB | Windows 免安装绿色版，双击即用 |
-| `语伴-管理员版-3.1-安装包.exe` | 63.7 MB | Windows 管理员版安装包（全解锁调试版，存档独立） |
-| `语伴-管理员破解版.exe` | 63.9 MB | Windows 管理员版绿色版 |
-| `语伴-3.1.apk` | 54.6 MB | Android 7.0+（鸿蒙 4.x 及以下同样可装），`versionCode 15` / `versionName 3.1`，与 3.0 同签名可覆盖安装 |
-| `yuban-3.1-promo.mp4` | 8.5 MB | 3.0 + 3.1 融合宣传片，2 分 30 秒 1080p |
+| `语伴-3.1-安装包.exe` | 60.9 MB | Windows 安装向导（普通版，免管理员权限，可选桌面快捷方式） |
+| `语伴-从零到会.exe` | 61.0 MB | Windows 免安装绿色版，双击即用 |
+| `语伴-管理员版-3.1-安装包.exe` | 60.9 MB | Windows 管理员版安装包（全解锁调试版，存档独立） |
+| `语伴-管理员破解版.exe` | 61.0 MB | Windows 管理员版绿色版 |
+| `语伴-3.1.apk` | 57.8 MB | Android 7.0+（鸿蒙 4.x 及以下同样可装），`versionCode 15` / `versionName 3.1`，与 3.0 同签名可覆盖安装，圆角 0.36 新图标 |
+| `yuban-3.1-promo.mp4` | 62.3 MB | **2K（2560×1440）· 2 分 30 秒 · 全新配乐**，先文字后颜色图标演示 + 真机切换 |
 
 **怎么选**
 
@@ -98,7 +99,7 @@
 
 [![语伴 3.1 宣传片](docs/media/promo-cover-3.1.jpg)](docs/media/yuban-3.1-promo.mp4)
 
-> 点击封面观看 [语伴 3.1 宣传片 · 3.0 + 3.1 融合版](docs/media/yuban-3.1-promo.mp4)（2 分 30 秒 · 1080p 原片在 Releases 附件里 · 全部画面取自 3.1 真实界面截屏与操作录屏）
+> 点击封面观看 [语伴 3.1 宣传片 · 2K 重制版](docs/media/yuban-3.1-promo.mp4)（**2560×1440 · 2 分 30 秒 · 30 fps · 全新原创配乐**，纯字幕无旁白；全部画面取自重建后的 3.1 真实界面 2× 像素密度采集，含 83 种图标文字 / 48 套配色逐切与 Windows、Android 真机演示）
 
 ## 📱 界面预览
 

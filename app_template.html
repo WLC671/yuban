@@ -800,6 +800,9 @@ function detectLang(){
   return 'zh';
 }
 function uiLang(){return state.native&&UI_LANGS.includes(state.native)?state.native:detectLang();}
+/* 3.1 修订 6：内容数据（释义 / 语法说明 / 语言名）按基础语种存键（zh、en、ja…），
+   中文三份界面语言 zh-CN / zh-TW / zh-SG 都按 zh 取，避免中文用户看到英文释义 */
+function uiBase(){const L=String(uiLang());return L.indexOf('zh')===0?'zh':L;}
 /* 3.0：中文母语三份（zh-CN/zh-TW/zh-SG）对应同一门中文课程 zh；方言/盲文不作为母语 */
 function nativeCourse(k){return (k==='zh-CN'||k==='zh-TW'||k==='zh-SG')?'zh':k;}
 function nativeMeta(k){return NATIVE_META[k]||LANGS[k]||{autonym:k,badge:'?',en:''};}
@@ -822,7 +825,7 @@ function lvDesc(lv){
 function defOf(item){
   /* 3.1：文言文深研与数学一律用中文释义（题干、抽卡、测验都看中文，不看界面语言） */
   if(item&&(item.wy||isScience(state.target)))return item.d.zh||item.d.en||'';
-  const L=uiLang();
+  const L=uiBase();
   let v=(L==='zh')?(item.d.zh||item.d.en):(item.d[L]||item.d.en||item.d.zh);
   /* 目标语就是英语时，英文释义等于原文，得改用中文，否则卡片上会出现两遍一样的话；
      母语深研（界面语言=目标语）时同理，换另一种语言给释义 */
@@ -835,7 +838,7 @@ function kindOf(it){return it.k||'w';}
 function kindKey(it){const k=kindOf(it);return k==='p'?'kindPhrase':k==='g'?'kindGrammar':k==='s'?'kindSentence':'kindWord';}
 function tagClass(it){const k=kindOf(it);return k==='p'?'tphrase':k==='g'?'tgram':k==='s'?'tsent':'';}
 /* 语法说明只有中英两版，其他界面语言回退英文，避免出现空白卡片 */
-function noteOf(it){const L=uiLang();return (it.n&&(it.n[L]||it.n.en||it.n.zh))||'';}
+function noteOf(it){const L=uiBase();return (it.n&&(it.n[L]||it.n.en||it.n.zh))||'';}
 function audioKeyOf(it){return kindOf(it)==='g'?it.exa:it.aid;}
 /* 维吾尔语等从右往左书写的语言，卡片要带 dir="rtl" */
 function dirAttr(it){return it&&it.rtl?' dir="rtl"':'';}
@@ -1049,7 +1052,8 @@ function iconDataURL(lang,color,size){
   const x=c.getContext('2d');
   const g=x.createLinearGradient(0,0,size,size);g.addColorStop(0,col[0]);g.addColorStop(1,col[1]);
   /* 四周留 6% 边距，和桌面/任务栏里的系统图标比例一致（满幅贴边会显得比别的图标大一圈） */
-  const pd=size*0.06, cs=size-pd*2, r=cs*0.235;
+  /* 3.1 修订 6：边角从 0.235 磨圆到 0.36——「边角圆了，Bug 就圆了」 */
+  const pd=size*0.06, cs=size-pd*2, r=cs*0.36;
   x.beginPath();
   x.moveTo(pd+r,pd);x.arcTo(pd+cs,pd,pd+cs,pd+cs,r);x.arcTo(pd+cs,pd+cs,pd,pd+cs,r);x.arcTo(pd,pd+cs,pd,pd,r);x.arcTo(pd,pd,pd+cs,pd,r);
   x.closePath();x.fillStyle=g;x.fill();
@@ -1159,7 +1163,7 @@ function topbar(showMap){
 }
 /* 目标语言第二行：按当前界面语言（母语）显示名称；与原文写法相同时改用英文名，免得两行一模一样 */
 function langSub(k){
-  const L=nativeMeta(k),ui=uiLang()==='yue'?'zh':uiLang();
+  const L=nativeMeta(k),ui=uiLang()==='yue'?'zh':uiBase();
   /* LOCAL_NAMES 结构：目标语言 → {界面语言: 名称}；没覆盖到的界面语言回退英文名 */
   const nm=(LOCAL_NAMES[k]&&LOCAL_NAMES[k][ui])||L.en||k;
   return nm===L.autonym?(L.en||nm):nm;
@@ -1729,7 +1733,7 @@ function trDictLookup(src, text){
 function trSenses(hit, toLang){
   const ss=(hit&&hit.senses)||[];
   return ss.map(function(p){const zh=p[0],en=p[1];
-    return toLang==='zh'?(zh||en):toLang==='en'?(en||zh):(uiLang()==='zh'?(zh||en):(en||zh));
+    return toLang==='zh'?(zh||en):toLang==='en'?(en||zh):(uiIsZh()?(zh||en):(en||zh));
   }).filter(Boolean);
 }
 /* 依上下文在多个义项里挑最匹配的一个：义项关键字与上下文做重叠打分，无上下文则全列出 */
