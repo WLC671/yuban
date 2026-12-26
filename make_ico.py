@@ -1,8 +1,17 @@
 # -*- coding: utf-8 -*-
-"""把 bg.png + fg.png 合成一张 256×256 的 PNG，再包成 Windows .ico（PNG-in-ICO）。"""
+"""把 bg.png + fg.png 合成多尺寸 Windows .ico。
+
+3.1 修订：旧版只内嵌一张 256×256 PNG，Windows 把任务栏/开始栏图标缩到
+16/20/24/32/48 等小尺寸时没有高质量重采样，导致任务栏图标发糊。
+现在用 Pillow 的 LANCZOS 高质量重采样，一次性内嵌
+16/20/24/32/40/48/64/128/256 共 9 个尺寸（PNG-in-ICO），Windows 直接取
+最接近的尺寸显示，小尺寸也清晰锐利。
+"""
 import struct
 import io
-from icon_tool import read_png, resize_area, write_png
+from icon_tool import read_png
+
+SIZES = [16, 20, 24, 32, 40, 48, 64, 128, 256]
 
 
 def to_rgba(w, h, ch, px):
@@ -17,9 +26,10 @@ def to_rgba(w, h, ch, px):
     return out
 
 
-def main():
-    bw, bh, bch, bpx = read_png("mobile/icon/bg.png")
-    fw, fh, fch, fpx = read_png("mobile/icon/fg.png")
+def compose(bg_path, fg_path):
+    """合成 bg + fg 为一张 RGBA 原始像素（源图 512×512）。"""
+    bw, bh, bch, bpx = read_png(bg_path)
+    fw, fh, fch, fpx = read_png(fg_path)
     assert (bw, bh) == (fw, fh), "两张源图尺寸需一致"
     bg = to_rgba(bw, bh, bch, bpx)
     fg = to_rgba(fw, fh, fch, fpx)
@@ -32,15 +42,52 @@ def main():
         for k in range(3):
             out[i * 4 + k] = int(fg[i * 4 + k] * aa + bg[i * 4 + k] * (1 - aa) + 0.5)
         out[i * 4 + 3] = 255
-    # 缩放到 256
-    small = resize_area(bw, bh, 4, out, 256, 256)
-    write_png("icon256.png", 256, 256, 4, small)
-    png = open("icon256.png", "rb").read()
-    ico = struct.pack("<HHH", 0, 1, 1)
-    ico += struct.pack("<BBBBHHII", 0, 0, 0, 0, 1, 32, len(png), 22)
-    ico += png
+    return bw, bh, bytes(out)
+
+
+def png_bytes(w, h, rgba):
+    """把 RGBA 原始像素编码为 PNG 字节流（用 Pillow）。"""
+    from PIL import Image
+    im = Image.frombytes("RGBA", (w, h), rgba)
+    buf = io.BytesIO()
+    im.save(buf, format="PNG", optimize=True)
+    return buf.getvalue()
+
+
+def main():
+    bw, bh, rgba = compose("mobile/icon/bg.png", "mobile/icon/fg.png")
+
+    from PIL import Image
+    master = Image.frombytes("RGBA", (bw, bh), rgba)
+
+    images = []
+    for s in SIZES:
+        if s == master.width and s == master.height:
+            im = master
+        else:
+            # LANCZOS 高质量重采样，避免任务栏小图标发糊
+            im = master.resize((s, s), Image.LANCZOS)
+        buf = io.BytesIO()
+        im.save(buf, format="PNG", optimize=True)
+        png = buf.getvalue()
+        if s == 256:
+            open("icon256.png", "wb").write(png)
+        images.append((s, png))
+
+    # 组装 ICO：ICONDIR + 每个尺寸一个 ICONDIRENTRY + 各自的 PNG 数据
+    count = len(images)
+    ico = struct.pack("<HHH", 0, 1, count)
+    offset = 6 + count * 16
+    for s, png in images:
+        b = s if s < 256 else 0  # ICO 头里尺寸 256 记作 0
+        ico += struct.pack("<BBBBHHII", b, b, 0, 0, 1, 32, len(png), offset)
+        offset += len(png)
+    for s, png in images:
+        ico += png
+
     open("icon.ico", "wb").write(ico)
-    print("icon.ico 已生成 %d 字节（256×256 PNG 内嵌）" % len(ico))
+    print("icon.ico 已生成 %d 字节，内嵌 %d 个尺寸：%s"
+          % (len(ico), count, ", ".join(str(s) for s in SIZES)))
 
 
 if __name__ == "__main__":

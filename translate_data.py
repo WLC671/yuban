@@ -29,6 +29,8 @@ def _norm(s):
 def build_dict():
     out = {}
     for lang, course in COURSES.items():
+        if course.get("science"):
+            continue                      # 理科·数学不进翻译词典
         meta = LANGS.get(lang, {})
         by_f = {}
         for lv in course.get("levels", []):

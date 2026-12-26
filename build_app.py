@@ -259,6 +259,45 @@ EXTRA = {
                       "가져오면 현재 진행도가 모두 덮어써집니다. 계속할까요",
                       "Importar sobrescribirá todo el progreso. ¿Continuar?",
                       "Importieren überschreibt den gesamten Fortschritt. Fortfahren?"],
+    # —— 3.1 修订：理科·数学 / 文言文深研 / 方言说明 ——
+    "scienceTag":   ["理科", "Science", "理科", "이과", "Ciencias", "Naturwissenschaften"],
+    "scienceSection": ["理科", "Science", "理科", "이과", "Ciencias", "Naturwissenschaften"],
+    "scienceNote":  ["只开数学：按人教版教材，从小学一年级到高中三年级共 12 个阶段",
+                     "Mathematics only: PEP textbooks, 12 stages from Grade 1 to Senior 3",
+                     "数学のみ：人教版教材に沿って小学 1 年から高校 3 年まで全 12 段階",
+                     "수학만: 인민교육판 교재에 따라 초등 1학년부터 고등 3학년까지 12단계",
+                     "Solo matemáticas: edición PEP, 12 cursos de primaria a bachillerato",
+                     "Nur Mathematik: PEP-Lehrplan, 12 Stufen von Klasse 1 bis zur Oberstufe"],
+    "mathName":     ["数学", "Mathematics", "数学", "수학", "Matemáticas", "Mathematik"],
+    "mathRange":    ["人教版 · 12 个年级", "PEP edition · 12 grades", "人教版・12 学年",
+                     "인민교육판 · 12개 학년", "Edición PEP · 12 cursos", "PEP-Ausgabe · 12 Schulstufen"],
+    "mathStageQ":   ["选择年级", "Choose your grade", "学年を選ぶ", "학년 선택",
+                     "Elige tu curso", "Wähle deine Klassenstufe"],
+    "mathStageSub": ["按人教版教材编排：小学一年级到高中三年级，共 12 个阶段",
+                     "Based on the PEP textbooks: Grade 1 to Senior 3, 12 stages in all",
+                     "人教版教材に沿った小学 1 年から高校 3 年までの 12 段階",
+                     "인민교육판 교재에 따른 초등 1학년부터 고등 3학년까지 12단계",
+                     "Según los libros PEP: de 1.º de primaria a 3.º de bachillerato, 12 cursos",
+                     "Nach den PEP-Lehrbüchern: Klasse 1 bis Oberstufe 3, insgesamt 12 Stufen"],
+    "moreDialectsSoon": ["以后会陆续出现更多方言",
+                         "More dialects will be added over time",
+                         "今後も方言を順次追加していきます",
+                         "앞으로 더 많은 방언이 계속 추가됩니다",
+                         "Más adelante se irán añadiendo más dialectos",
+                         "Weitere Dialekte folgen nach und nach"],
+    "wyReadHint":   ["先通读整篇文言文，再从中抽字词卡来学",
+                     "Read the whole classical passage first, then study word cards drawn from it",
+                     "まず文語文を全文読み、そこから抜き出した語句カードで学びます",
+                     "먼저 문언문 전체를 읽고, 거기서 뽑은 어휘 카드로 학습합니다",
+                     "Primero lee el texto clásico completo y luego estudia las tarjetas extraídas",
+                     "Lies zuerst den ganzen klassischen Text und lerne dann die entnommenen Wortkarten"],
+    "wyStart":      ["读完了，开始抽卡 →", "Finished reading — start cards →",
+                     "読み終わった、カード開始 →", "다 읽었어요, 카드 시작 →",
+                     "Terminé de leer — empezar tarjetas →", "Fertig gelesen — Karten starten →"],
+    "wyTransLabel": ["现代文译文", "Modern translation", "現代語訳", "현대어 번역", "Traducción moderna", "Neuzeitliche Übersetzung"],
+    "wyCardTag":    ["文言字词", "Classical word", "文語の語句", "문언 어휘", "Palabra clásica", "Klassisches Wort"],
+    "wyCardsCount": ["文言抽卡 · 8 张", "Classical cards · 8", "文語カード・8 枚", "문언 카드 · 8장", "Tarjetas clásicas · 8", "Klassische Karten · 8"],
+    "mathCardTag":  ["数学", "Math", "数学", "수학", "Matemáticas", "Mathe"],
     "saveNote":     ["进度存在本机；换设备或卸载重装前，先导出一份",
                      "Progress is stored on this device — export before switching devices or reinstalling",
                      "進捗は端末内に保存されます。機種変更や再インストールの前に書き出しておくと安心",
@@ -295,6 +334,12 @@ for _lang, _rows in V21.items():
     if _lang in UI_BY_LANG:
         UI_BY_LANG[_lang].update(_rows)
 
+# 3.1：法语/俄语/泰语/世界语等独立文案词典补上新增 key（暂回退英文，避免缺 key 报错）
+for _lg in ("fr", "ru", "th", "eo"):
+    if _lg in UI_BY_LANG:
+        for _k, _v in UI_BY_LANG["en"].items():
+            UI_BY_LANG[_lg].setdefault(_k, _v)
+
 # 3.0：母语把中文拆成 简体/繁体/新加坡 三份；方言与盲文不得作为母语。
 from v3_langs import V3_NON_NATIVE
 
@@ -305,7 +350,7 @@ NATIVE_META = {
     "zh-SG": {"autonym": "新加坡华语", "en": "Singaporean Mandarin", "badge": "新"},
 }
 # 中文三份共用同一门中文课程；方言 / 盲文不可作母语
-NATIVE_LANGS = ZH_VARIANTS + [c for c in COURSES if c != "zh" and c not in V3_NON_NATIVE]
+NATIVE_LANGS = ZH_VARIANTS + [c for c in COURSES if c in LANGS and c != "zh" and c not in V3_NON_NATIVE]
 UI_LANGS = list(NATIVE_LANGS)
 
 # 中文三份的界面文案：简体=zh，繁体=简→繁转换（无转换库时回退简体），新加坡=简体
@@ -520,6 +565,36 @@ if os.path.exists(_meta_path):
         FONT_META[_fid] = {"zh": _fam["zh"], "en": _fam["en"], "css": _fam_css,
                            "slices": _kept}
         print("字体 %-8s 保留 %3d/%3d 切片 %.2f MB" % (_fid, _kept, len(_fam["blocks"]), _bytes / 1048576))
+# 3.1：更多文字体系的字体（天城/孟加拉/泰米尔/泰/老挝/高棉/缅甸/埃塞/阿拉伯/西里尔/盲文等）
+# 不管界面或母语选什么，都全局挂进字体栈，保证这些文字在任何界面语言下都能显示
+SCRIPT_FAMS = []
+_script_meta_path = os.path.join("fonts", "scripts", "meta.json")
+if os.path.exists(_script_meta_path):
+    with open(_script_meta_path, encoding="utf-8") as _f:
+        _script_slices = json.load(_f)
+    for _fid, _fam in _script_slices.items():
+        _fam_css = _fam["fam"]
+        _kept = 0
+        _bytes = 0
+        _kept_blocks = []
+        for _b in _fam["blocks"]:
+            _rg = _parse_ranges(_b["range"])
+            if not (_rg & _used):
+                continue
+            _fp = os.path.join("fonts", "scripts", _fid, _b["file"])
+            if not os.path.exists(_fp):
+                continue
+            with open(_fp, "rb") as _f:
+                _raw = _f.read()
+            _kept += 1
+            _bytes += len(_raw)
+            faces.append("@font-face{font-family:'%s';src:url(data:font/woff2;base64,%s) format('woff2');"
+                         "font-display:swap;unicode-range:%s;}" % (
+                             _fam_css, base64.b64encode(_raw).decode(), _b["range"]))
+        SCRIPT_FAMS.append(_fam_css)
+        _kept_blocks.append(_kept)
+        print("文字体系 %-8s 保留 %3d/%3d 切片 %.2f MB" % (_fid, _kept, len(_fam["blocks"]), _bytes / 1048576))
+tpl = tpl.replace("__SCRIPT_FAMS__", ",".join('"%s"' % _f for _f in SCRIPT_FAMS))
 tpl = tpl.replace("/* __FONT_FACES__ */", "\n".join(faces))
 tpl = tpl.replace("__FONTS__", json.dumps(FONT_META, ensure_ascii=False))
 

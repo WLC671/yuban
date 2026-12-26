@@ -15,14 +15,14 @@ LANGS = {
     "ko":  {"autonym": "한국어",    "en": "Korean",    "badge": "한", "locale": "ko-KR", "voice": "ko-KR-SunHiNeural"},
     "es":  {"autonym": "Español",   "en": "Spanish",   "badge": "Es", "locale": "es-ES", "voice": "es-ES-ElviraNeural"},
     "de":  {"autonym": "Deutsch",   "en": "German",    "badge": "De", "locale": "de-DE", "voice": "de-DE-KatjaNeural"},
-    "yue": {"autonym": "粵語",      "en": "Cantonese", "badge": "粵", "locale": "zh-HK", "voice": "zh-HK-HiuMaanNeural"},
+    "yue": {"autonym": "粵語",      "en": "Cantonese", "badge": "粵", "locale": "zh-HK", "voice": "ko-KR-SunHiNeural", "pseudo": True},
     "fr":  {"autonym": "Français",  "en": "French",    "badge": "Fr", "locale": "fr-FR", "voice": "fr-FR-DeniseNeural"},
     "ru":  {"autonym": "Русский",   "en": "Russian",   "badge": "Ру", "locale": "ru-RU", "voice": "ru-RU-SvetlanaNeural"},
     "th":  {"autonym": "ไทย",       "en": "Thai",      "badge": "ท", "locale": "th-TH", "voice": "th-TH-PremwadeeNeural"},
     # 世界语没有微软音库：用俄语音库读西里尔转写，音素对应度高
     "eo":  {"autonym": "Esperanto", "en": "Esperanto", "badge": "Eo", "locale": "eo",     "voice": "ru-RU-SvetlanaNeural"},
     # 阿伊努语是活动语言：只开 10 个单元，片假名书写 + 日语朗读
-    "ain": {"autonym": "アイヌ語",  "en": "Ainu",      "badge": "ア", "locale": "ja-JP", "voice": "ja-JP-NanamiNeural"},
+    "ain": {"autonym": "アイヌ語",  "en": "Ainu",      "badge": "ア", "locale": "ja-JP", "voice": "ko-KR-SunHiNeural", "pseudo": True},
 }
 
 # 20 个单元主题，6 种界面语言（粤语不是母语，不提供界面文案）
@@ -228,6 +228,9 @@ from v31_langs import V31_LANGS, V31_META, V31_SYMBOLS, V31_UNITS
 LANGS.update(V31_LANGS)
 SYMBOLS.update(V31_SYMBOLS)
 SIDE_UNITS.update(V31_UNITS)
+
+from wenyan_data import WENYAN
+from ain_ko import ain_to_hangul
 
 # ===== 每单元的"词组 + 语法 + 句子"扩展内容 =====
 # 单元 3-20：九门语言通用；21-30：只有英语课程会用到
@@ -994,6 +997,29 @@ def _make_advanced_level(kind, pools, idx, topic, stage_idx):
             "items": [dict(c, nw=False) for c in cards[:CARDS_PER_LESSON]]}
 
 
+def _make_wenyan_level(idx, passage, stage_idx):
+    """中文深研关：先读整篇文言文，再抽 8 张字词卡（不设复习、每关篇目不同）。"""
+    cards = []
+    for j, g in enumerate(passage["g"][:CARDS_PER_LESSON]):
+        d = g["d"]
+        c = {
+            "f": g["f"], "p": "", "sp": "",
+            "aid": "zh:wy:%d:%d" % (idx, j), "ruby": None,
+            "d": {"zh": d, "en": d}, "wy": 1,
+        }
+        if g.get("ctx"):
+            c["ctx"] = g["ctx"]
+        cards.append(c)
+    return {
+        "title": "《%s》" % passage["t"],
+        "topic": 0,
+        "stage": stage_idx,
+        "deep": True,
+        "wy": {"t": passage["t"], "a": passage.get("a", ""), "x": passage["x"], "y": passage["y"]},
+        "items": cards,
+    }
+
+
 def build():
     courses = {}
     for lang in LANGS:
@@ -1047,6 +1073,7 @@ def build():
         need = max(0, total_levels - len(levels))
         pools = _advanced_pools(levels)
         topics_rot = list(reversed(topics))
+        wy_idx = 0
         for i in range(need):
             abs_idx = len(levels)
             stg_idx = min(total_stages - 1, abs_idx // L)
@@ -1056,6 +1083,13 @@ def build():
                 kind = "god"
             else:
                 kind = "above"
+            if lang == "zh" and kind in ("god", "above"):
+                # 3.1 修订：中文深研（上帝 / 上帝以上）改为文言文：每关一篇不同的完整文言文 + 字词卡
+                passage = WENYAN[wy_idx % len(WENYAN)]
+                lv = _make_wenyan_level(wy_idx, passage, stg_idx)
+                wy_idx += 1
+                levels.append(lv)
+                continue
             lv = _make_advanced_level(kind, pools, i, topics_rot[i % len(topics_rot)], stg_idx)
             if kind == "master":
                 lv.pop("deep", None)
@@ -1075,6 +1109,10 @@ def build():
 
 COURSES = build()
 
+# 理科 · 数学（人教版，小学一年级到高中三年级 12 个阶段）——放在课程列表里，但不属于语言
+from math_data import build_math_course
+COURSES["math"] = build_math_course()
+
 
 def audio_jobs():
     """返回 [(aid, 朗读文本, 语言)]，同 aid 只出现一次。语法卡没有自己的朗读文本，跳过。"""
@@ -1084,9 +1122,13 @@ def audio_jobs():
             continue                      # 无音色：不生成音频，卡片显示罗马字
         for lv in course["levels"]:
             for it in lv["items"]:
+                if it.get("wy"):
+                    continue                      # 文言文卡片不配音，突出原文阅读与字词
                 text = it["sp"] or it["f"]
                 if not text or it["aid"] in seen:
                     continue
+                if lang == "ain":
+                    text = ain_to_hangul(text)     # 阿伊努语片假名转韩文谚文后交韩语语音库朗读
                 seen.add(it["aid"])
                 jobs.append((it["aid"], text, lang))
     return jobs

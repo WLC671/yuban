@@ -4,7 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>语伴 · 从零到会</title>
-<link rel="icon" id="appFavicon" type="image/png" href="__APP_ICON__">
+<link rel="icon" id="appFavicon16" type="image/png" sizes="16x16" href="__APP_ICON__">
+<link rel="icon" id="appFavicon" type="image/png" sizes="32x32" href="__APP_ICON__">
+<link rel="icon" id="appFavicon48" type="image/png" sizes="48x48" href="__APP_ICON__">
+<link rel="icon" id="appFavicon64" type="image/png" sizes="64x64" href="__APP_ICON__">
 <link rel="apple-touch-icon" id="appTouchIcon" href="__APP_ICON__">
 <style>
 /* __FONT_FACES__ */
@@ -28,7 +31,7 @@ html[data-fs="normal"]{font-size:16px;}
 html[data-fs="large"]{font-size:19px;}
 html[data-fs="xlarge"]{font-size:22px;}
 html,body{margin:0;padding:0;}
-body{font-family:"Yuban Yi","Yuban Tai Lue","Yuban Tibetan","Yuban Mongolian",var(--font-ui);
+body{font-family:"Yuban Yi","Yuban Tai Lue","Yuban Tibetan","Yuban Mongolian",var(--font-ui),__SCRIPT_FAMS__;
   background:var(--bg);color:var(--text);font-size:1rem;line-height:1.6;min-height:100vh;transition:background .25s,color .25s;
   -webkit-tap-highlight-color:transparent;touch-action:manipulation;overscroll-behavior-y:contain;}
 button{font-family:inherit;cursor:pointer;touch-action:manipulation;}
@@ -52,6 +55,8 @@ body.has-bg .card-panel,body.has-bg .tool-card,body.has-bg .winmodal{backdrop-fi
 .brand .logo.one{padding:0;font-size:1.05rem;}
 .brand .logo.two{font-size:.8rem;letter-spacing:-.2px;}
 .brand .logo.many{font-size:.58rem;letter-spacing:-.3px;padding:0 5px;}
+/* 3.1 修订：选了图标主题色后，左上角品牌徽标也跟随主题色（不再固定为语言原色） */
+.brand .logo.accented{background:linear-gradient(135deg,var(--ic1,#6366f1),var(--ic2,#a855f7))!important;}
 .top-actions{display:flex;gap:8px;flex-wrap:wrap;}
 .btn{border:1px solid var(--border);background:var(--card);color:var(--text);padding:9px 16px;border-radius:11px;
   font-size:.92rem;font-weight:600;transition:.18s;display:inline-flex;align-items:center;gap:6px;}
@@ -183,6 +188,26 @@ html[data-vert="1"] .g-tok,html[data-vert="1"] .g-toks{font-family:"Yuban Mongol
 .act-note{color:var(--muted);font-size:.8rem;margin:7px 0 0;overflow-wrap:anywhere;}
 .act-soon{color:var(--muted);font-size:.76rem;margin:12px 0 0;padding-top:10px;border-top:1px dashed var(--border);
   overflow-wrap:anywhere;}
+/* 3.1：理科（数学）区块 + 方言陆续更新提示 */
+.soon-note{color:var(--muted);font-size:.76rem;text-align:center;margin:12px 0 0;overflow-wrap:anywhere;}
+.act-block.sci-block{background:rgba(29,78,216,.06);border-color:rgba(29,78,216,.35);}
+.act-tag.sci{background:linear-gradient(135deg,#1d4ed8,#38bdf8);}
+.badge.math,.brand .logo.math{background:linear-gradient(135deg,#1d4ed8,#38bdf8);}
+.lang-card.sci-card .badge{font-size:1.15rem;}
+/* 3.1：文言文深研阅读页 */
+.card-tag.wy{background:rgba(180,83,9,.12);color:var(--amber,#b45309);border-color:rgba(180,83,9,.35);}
+.card-tag.math{background:rgba(29,78,216,.1);color:#1d4ed8;border-color:rgba(29,78,216,.3);}
+.wy-wrap{max-width:680px;margin:0 auto;}
+.wy-head{text-align:center;margin:6px 0 14px;}
+.wy-title{font-size:1.45rem;font-weight:800;letter-spacing:.06em;}
+.wy-meta{color:var(--muted);font-size:.86rem;margin-top:4px;letter-spacing:.04em;}
+.wy-hint{color:var(--muted);font-size:.8rem;margin-top:8px;}
+.wy-card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:26px 24px;box-shadow:var(--shadow);}
+.wy-text{font-size:1.14rem;line-height:2.05;letter-spacing:.02em;text-align:left;white-space:pre-wrap;overflow-wrap:anywhere;}
+.wy-trans{margin-top:18px;border-top:1px dashed var(--border);padding-top:14px;}
+.wy-trans summary{cursor:pointer;font-size:.86rem;font-weight:800;color:var(--primary);outline:none;}
+.wy-y{font-size:.95rem;line-height:1.9;color:var(--muted);margin-top:10px;white-space:pre-wrap;text-align:left;overflow-wrap:anywhere;}
+.wy-ctrl{text-align:center;margin:22px 0 10px;}
 .admin-tag{background:linear-gradient(135deg,#f59e0b,#ef4444);color:#fff;font-size:.7rem;font-weight:800;
   padding:4px 10px;border-radius:999px;margin-left:auto;letter-spacing:.5px;}
 .step-dots{display:flex;justify-content:center;gap:8px;margin-bottom:18px;}
@@ -615,7 +640,9 @@ const DICT = __DICT__;              // 语伴翻译 · 离线词典（原文 -> 
 const VERSION = "__VERSION__";
 const APP_ICON_DEFAULT = __APP_ICON__;     // 3.1：默认应用图标（原品牌图标，data URI）
 const ICON_COLORS = __ICON_COLORS__;        // 3.1：各语言徽章主题色 [起色, 止色]，构建时从 CSS 提取
-const ICON_TEXTS = ['','en','ja','ko','ru','ar','th','ta','bn','bo','am'];  // 图标文字（母语）候选：空=「语伴」
+/* 图标文字（母语）候选：空=「语伴」；其余覆盖应用内全部语言（简繁变体 + 80 门语言），
+   让每种语言、每个国家的人都能在图标上看到自己的母语写法 */
+const ICON_TEXTS = ['','zh-CN','zh-TW','zh-SG'].concat(Object.keys(LOGOS).filter(function(k){return k!=='zh';}));
 /* 3.1 追加的 30 门语言：语言列表卡片上打「新」标记，方便老用户发现 */
 const NEW_LANGS = ['is','fo','cy','ga','gd','eu','ca','gl','sl','lt','lv','et','fi','hu','mt','kk','ky','tg','lo','km','my','si','ne','dz','so','zu','xh','nv','ay','mi'];
 const ICON_DEFAULT_COLORS = ['#6366f1','#a855f7'];                           // 默认品牌紫
@@ -652,7 +679,7 @@ function normalize(raw){
   if(!s.data||typeof s.data!=='object')s.data={};
   if(!NATIVE_LANGS.includes(s.native))s.native=null;
   /* 2.1：母语也可以当目标语学（只开深研两档），所以这里不再清掉 target===native */
-  if(s.target&&!LANGS[s.target])s.target=null;
+  if(s.target&&!LANGS[s.target]&&s.target!=='math')s.target=null;
   if(!['light','dark','system'].includes(s.theme))s.theme='light';
   if(!['small','normal','large','xlarge'].includes(s.fontSize))s.fontSize='normal';
   if(s.font!=='default'&&!FONTS[s.font])s.font='default';
@@ -754,6 +781,7 @@ let result=null;
 let toastTimer=null;
 let curAudio=null;
 let reviewMode=false;
+let wyRead=false;                   // 文言文深研：本关是否已通读整篇原文（读完才抽卡）
 let reviewCards=null;               // 复习时临时关卡：只装错过的词
 let saveModal=null;                 // null | 'export' | 'import'
 const aidIndex={};                  // 每门语言的 aid → 卡片，供错题本反查
@@ -775,6 +803,9 @@ function uiLang(){return state.native&&UI_LANGS.includes(state.native)?state.nat
 /* 3.0：中文母语三份（zh-CN/zh-TW/zh-SG）对应同一门中文课程 zh；方言/盲文不作为母语 */
 function nativeCourse(k){return (k==='zh-CN'||k==='zh-TW'||k==='zh-SG')?'zh':k;}
 function nativeMeta(k){return NATIVE_META[k]||LANGS[k]||{autonym:k,badge:'?',en:''};}
+/* 3.1：理科（数学）不是界面语言、也不在 LANGS 里；显示名单独取 */
+function langLabel(k){if(k==='math')return t('mathName');return (LANGS[k]&&LANGS[k].autonym)||(COURSES[k]&&COURSES[k].name)||k;}
+function isScience(k){return !!(COURSES[k]&&COURSES[k].science);}
 function isPseudo(k){return PSEUDO.indexOf(k)>=0;}
 function t(key,vars){
   const lang=uiLang();
@@ -783,8 +814,14 @@ function t(key,vars){
   return s;
 }
 function lvTitle(lv){return lv.title||t('topic'+(lv.topic+1));}
-function lvDesc(lv){return t('topic'+(lv.topic+1))+' · '+t('levelCards',{n:lv.items.length});}
+function lvDesc(lv){
+  const c=COURSES[state.target]||{};
+  if(c.science)return stageName(lv.stage!==undefined?lv.stage:lv.topic)+' · '+t('levelCards',{n:lv.items.length});
+  return t('topic'+(lv.topic+1))+' · '+t('levelCards',{n:lv.items.length});
+}
 function defOf(item){
+  /* 3.1：文言文深研与数学一律用中文释义（题干、抽卡、测验都看中文，不看界面语言） */
+  if(item&&(item.wy||isScience(state.target)))return item.d.zh||item.d.en||'';
   const L=uiLang();
   let v=(L==='zh')?(item.d.zh||item.d.en):(item.d[L]||item.d.en||item.d.zh);
   /* 目标语就是英语时，英文释义等于原文，得改用中文，否则卡片上会出现两遍一样的话；
@@ -830,13 +867,21 @@ function stageKey(s){
   if(s===reg-1)return 'master';
   return 'stage'+(s+1);
 }
-function stageName(s){return t(stageKey(s));}
+function stageName(s){
+  const c=COURSES[state.target]||{};
+  if(c.science)return (c.grades&&c.grades[s||0]&&c.grades[s||0].name)||t('mathName');
+  return t(stageKey(s));
+}
 function stageDesc(s){
+  const c=COURSES[state.target]||{};
+  if(c.science)return (c.grades&&c.grades[s||0]&&c.grades[s||0].desc)||'';
   const reg=regStages(state.target);s=s||0;
   if(s>=reg-1)return t(stageKey(s)+'Desc');
   return t('stageDesc'+(s+1));
 }
 function stageTag(lang,s){
+  const c=COURSES[lang]||{};
+  if(c.science)return (c.grades&&c.grades[s||0]&&c.grades[s||0].short)||'';
   const reg=regStages(lang);s=s||0;
   if(s>=reg)return 'D'+(s-reg+1);
   return s===reg-1?'C2':(CEFR[s]||'C2');
@@ -916,7 +961,7 @@ function playAudio(key,item,btn){
 function fallbackSpeak(item){
   if(!('speechSynthesis' in window))return;
   const txt=(item&&item.sp)||(item&&item.f)||'';
-  try{const u=new SpeechSynthesisUtterance(txt);u.lang=LANGS[state.target]?LANGS[state.target].locale:'en-US';u.rate=state.rate==='slow'?0.6:0.85;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}
+  try{const u=new SpeechSynthesisUtterance(txt);u.lang=LANGS[state.target]?LANGS[state.target].locale:(isScience(state.target)?'zh-CN':'en-US');u.rate=state.rate==='slow'?0.6:0.85;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}
 }
 
 /* ===== 渲染 ===== */
@@ -926,7 +971,7 @@ function applyTheme(){
   if(th==='system')th=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';
   document.body.setAttribute('data-theme',th);
 }
-const FONT_FALLBACK="'PingFang SC','Microsoft YaHei','Hiragino Sans','Malgun Gothic','Segoe UI',system-ui,sans-serif";
+const FONT_FALLBACK="'PingFang SC','Microsoft YaHei','Hiragino Sans','Malgun Gothic','Segoe UI',"+[__SCRIPT_FAMS__].join(',')+",system-ui,sans-serif";
 function applyLook(){
   const root=document.documentElement;
   root.setAttribute('data-fs',state.fontSize);
@@ -957,7 +1002,8 @@ function _hex2rgb(h){h=String(h||'').replace('#','');if(h.length===3)h=h[0]+h[0]
 function _mixHex(a,b,t){const A=_hex2rgb(a),B=_hex2rgb(b);
   return '#'+[0,1,2].map(function(i){return Math.round(A[i]+(B[i]-A[i])*t).toString(16).padStart(2,'0');}).join('');}
 function _hexA(h,al){const A=_hex2rgb(h);return 'rgba('+A[0]+','+A[1]+','+A[2]+','+al+')';}
-function iconTextOf(code){return code?((LOGOS&&LOGOS[code])||'语伴'):'语伴';}
+const ICON_TEXT_VARIANTS={'zh-CN':'语伴','zh-TW':'語伴','zh-SG':'语伴'};
+function iconTextOf(code){return code?((ICON_TEXT_VARIANTS[code])||(LOGOS&&LOGOS[code])||'语伴'):'语伴';}
 function iconColorOf(code){return (code&&ICON_COLORS[code])?ICON_COLORS[code]:ICON_DEFAULT_COLORS;}
 /* 主题色去重：同一种渐变只列第一个语言，避免 80 门语言刷屏 */
 function iconColorList(){
@@ -981,9 +1027,12 @@ function applyAccent(){
     b.setProperty('--primary2',c2);
     b.setProperty('--grad2',c2);
     b.setProperty('--soft',_hexA(c[0],dark?.26:.12));
+    b.setProperty('--ic1',c[0]);
+    b.setProperty('--ic2',c[1]);
   }else{
     b.removeProperty('--primary');b.removeProperty('--primary2');
     b.removeProperty('--grad2');b.removeProperty('--soft');
+    b.removeProperty('--ic1');b.removeProperty('--ic2');
   }
 }
 const _iconCache={};
@@ -993,36 +1042,63 @@ function iconDataURL(lang,color,size){
   if(!lang&&!color)return APP_ICON_DEFAULT;
   const ck=lang+'/'+color+'@'+size;
   if(_iconCache[ck])return _iconCache[ck];
-  const col=iconColorOf(color), txt=iconTextOf(lang);
+  const col=iconColorOf(color), full=iconTextOf(lang);
+  /* 图标只显示第一个字符（如 日语「ゴ」而非「ゴバン」），小尺寸更清晰 */
+  const txt=Array.from(full)[0]||full;
   const c=document.createElement('canvas');c.width=size;c.height=size;
   const x=c.getContext('2d');
   const g=x.createLinearGradient(0,0,size,size);g.addColorStop(0,col[0]);g.addColorStop(1,col[1]);
-  const r=size*0.235;
+  /* 四周留 6% 边距，和桌面/任务栏里的系统图标比例一致（满幅贴边会显得比别的图标大一圈） */
+  const pd=size*0.06, cs=size-pd*2, r=cs*0.235;
   x.beginPath();
-  x.moveTo(r,0);x.arcTo(size,0,size,size,r);x.arcTo(size,size,0,size,r);x.arcTo(0,size,0,0,r);x.arcTo(0,0,size,0,r);
+  x.moveTo(pd+r,pd);x.arcTo(pd+cs,pd,pd+cs,pd+cs,r);x.arcTo(pd+cs,pd+cs,pd,pd+cs,r);x.arcTo(pd,pd+cs,pd,pd,r);x.arcTo(pd,pd,pd+cs,pd,r);
   x.closePath();x.fillStyle=g;x.fill();
-  const sh=x.createLinearGradient(0,0,0,size);sh.addColorStop(0,'rgba(255,255,255,.20)');sh.addColorStop(.5,'rgba(255,255,255,0)');sh.addColorStop(1,'rgba(0,0,0,.16)');
+  const sh=x.createLinearGradient(0,pd,0,pd+cs);sh.addColorStop(0,'rgba(255,255,255,.20)');sh.addColorStop(.5,'rgba(255,255,255,0)');sh.addColorStop(1,'rgba(0,0,0,.16)');
   x.fillStyle=sh;x.fill();
   x.fillStyle='#fff';x.textAlign='center';x.textBaseline='middle';
-  const fam='"Yuban Yi","Yuban Tai Lue","Yuban Tibetan",'+FONT_FALLBACK;
-  let fs=size*0.48;
+  const fam='"Yuban Yi","Yuban Tai Lue","Yuban Tibetan","Yuban Mongolian",'+FONT_FALLBACK;
+  let fs=cs*0.48;
   x.font='800 '+fs+'px '+fam;
-  const maxW=size*0.76;
+  const maxW=cs*0.76;
   for(let i=0;i<8;i++){
     const w=x.measureText(txt).width;
     if(w<=maxW||w<=0)break;
-    fs=Math.max(size*0.14,fs*maxW/w);
+    fs=Math.max(cs*0.14,fs*maxW/w);
     x.font='800 '+fs+'px '+fam;
   }
-  x.fillText(txt,size/2,size*0.54);
+  x.fillText(txt,size/2,pd+cs*0.54);
   return(_iconCache[ck]=c.toDataURL('image/png'));
+}
+/* 桌面版（Windows EXE 启动器）即时换图标：
+   启动器在本机监听了 127.0.0.1 的一个小服务，端口通过启动参数 ?icp=端口 传进来。
+   图标设置一变就把 lang/color 捎过去，那边立刻重生成 ICO + 更新桌面/开始菜单快捷方式，
+   不用重启应用。Android 走原生桥、纯浏览器没有 ?icp=，这里自动跳过。 */
+let _lastDesktopIcon=null;
+function syncDesktopIcon(lang,color){
+  const key=(lang||'')+'/'+(color||'');
+  if(key===_lastDesktopIcon)return;
+  let port='';
+  try{const m=/[?&]icp=(\d+)/.exec(location.search||'');port=m?m[1]:'';}catch(e){}
+  if(!port)return;
+  _lastDesktopIcon=key;
+  try{
+    const img=new Image();
+    img.onload=img.onerror=function(){};
+    img.src='http://127.0.0.1:'+port+'/icon?lang='+encodeURIComponent(lang||'')+'&color='+encodeURIComponent(color||'')+'&t='+Date.now();
+  }catch(e){}
 }
 function applyAppIcon(){
   const lang=state.iconLang||'', color=state.iconColor||'';
-  const l=document.getElementById('appFavicon');
-  if(l)l.setAttribute('href',iconDataURL(lang,color,128));
+  /* 按原生尺寸逐个给 favicon：Chrome 的任务栏/窗口图标直接取 32/48 位图，
+     不用再把一张 128px 缩下来（之前任务栏糊就是缩出来的） */
+  const fv=[['appFavicon16',16],['appFavicon',32],['appFavicon48',48],['appFavicon64',64]];
+  for(let i=0;i<fv.length;i++){
+    const el=document.getElementById(fv[i][0]);
+    if(el)el.setAttribute('href',iconDataURL(lang,color,fv[i][1]));
+  }
   const l2=document.getElementById('appTouchIcon');
   if(l2)l2.setAttribute('href',iconDataURL(lang,color,180));
+  syncDesktopIcon(lang,color);
   /* Android 原生桥：切换桌面启动器图标（浏览器 / 桌面版没有该对象，自动跳过） */
   try{
     if(window.YubanIcon&&typeof window.YubanIcon.setIcon==='function'){
@@ -1070,7 +1146,9 @@ function logoInfo(){
 }
 function topbar(showMap){
   const lo=logoInfo();
-  return '<div class="topbar"><div class="brand"><span class="logo '+esc(lo.lang)+' '+lo.cls+'" dir="auto">'+esc(lo.txt)+'</span><span>'+esc(t('appFull'))+'</span></div><div class="top-actions">'+
+  /* 选了图标主题色时，品牌徽标跟随主题色；默认时仍按目标语言的专属配色 */
+  const acc=(state.iconColor&&ICON_COLORS[state.iconColor])?' accented':'';
+  return '<div class="topbar"><div class="brand"><span class="logo '+esc(lo.lang)+' '+lo.cls+acc+'" dir="auto">'+esc(lo.txt)+'</span><span>'+esc(t('appFull'))+'</span></div><div class="top-actions">'+
     (ADMIN?'<span class="admin-tag">'+esc(t('adminTag'))+'</span>':'')+
     (showMap?'<button class="btn sm ghost" data-action="go-map">'+esc(t('navMap'))+'</button>':'')+
     '<button class="btn sm" data-action="open-translate">'+esc(t('translateTitle'))+'</button>'+
@@ -1088,6 +1166,7 @@ function langSub(k){
 }
 function courseRange(k){
   const c=COURSES[k]||{};
+  if(c.science)return t('mathRange');
   return t('stageRange',{s:c.totalStages||c.stages||5,u:(c.unitTopics||[]).length});
 }
 function langCard(k,sub){
@@ -1114,13 +1193,45 @@ function screenTarget(){
       '<div class="lang-grid">'+act.map(k=>langCard(k,subOf(k))).join('')+'</div>'+
       '<p class="act-soon">'+esc(t('comingSoon'))+' '+ACTIVITY_SOON.map(esc).join(' · ')+'</p></div>';
   }
+  /* 3.1：理科（数学）独立一栏，夹在正式语言与活动语言中间 */
+  let sciHtml='';
+  if(COURSES.math){
+    sciHtml='<div class="act-block sci-block"><div class="act-head"><span class="act-tag sci">'+esc(t('scienceTag'))+'</span>'+
+      '<span class="act-title">'+esc(t('scienceSection'))+'</span></div>'+
+      '<p class="act-note">'+esc(t('scienceNote'))+'</p>'+
+      '<div class="lang-grid"><button class="lang-card sci-card" data-action="pick-math"><div class="badge math">∑</div>'+
+      '<div class="lc-body"><div class="name-row"><div class="name">'+esc(t('mathName'))+'</div></div>'+
+      '<div class="en">'+esc(t('mathRange'))+'</div></div></button></div></div>';
+  }
   return '<div class="wrap"><div class="center-screen"><div class="step-dots"><i class="on"></i><i class="on"></i><i></i></div>'+
     '<h1>'+esc(t('targetQ'))+'</h1><p class="sub">'+esc(t('targetSub'))+'</p>'+
     '<div class="lang-grid">'+main.map(k=>langCard(k,subOf(k))).join('')+'</div>'+
-    actHtml+'</div></div>';
+    '<p class="soon-note">'+esc(t('moreDialectsSoon'))+'</p>'+
+    sciHtml+actHtml+'</div></div>';
+}
+function screenMathStage(c){
+  const lang=state.target,d=state.data[lang]||{},chosen=(d.stage!==undefined);
+  let rows='';
+  for(let s=0;s<c.grades.length;s++){
+    const g=c.grades[s],R=stageSpan(lang,s),done=d.passed?stagePassed(d,s):0;
+    const ptxt=done>0?t('stageDone',{n:done,t:R.len}):t('stageNew');
+    const preview=c.levels.slice(R.start,R.end).map(function(l){return (l.title||'').replace(/^\d+[.、]\s*/,'');}).slice(0,3).join(' · ');
+    rows+='<button class="stage-card '+(d.stage===s?'active':'')+'" data-action="pick-stage" data-s="'+s+'">'+
+      '<div class="lv"><div class="n">'+esc(g.short)+'</div><div class="cefr">'+esc(t('mathCardTag'))+'</div></div>'+
+      '<div class="body"><div class="t">'+esc(g.name)+'</div>'+
+      '<div class="d">'+esc(g.desc)+'</div>'+
+      '<div class="meta"><span class="tp">'+esc(preview)+'</span>'+
+      '<span class="prog">'+esc(ptxt)+'</span></div></div></button>';
+  }
+  return '<div class="wrap">'+(chosen?topbar(true):'')+
+    '<div class="center-screen"><div class="step-dots"><i class="on"></i><i class="on"></i><i class="on"></i></div>'+
+    '<h1>'+esc(t('mathStageQ'))+'</h1><p class="sub">'+esc(t('mathStageSub'))+'</p>'+
+    '<div class="stage-list">'+rows+'</div></div></div>';
 }
 function screenStage(){
-  const lang=state.target,c=COURSES[lang],per=c.unitsPerStage,units=c.unitTopics.length;
+  const lang=state.target,c=COURSES[lang];
+  if(c.science)return screenMathStage(c);
+  const per=c.unitsPerStage,units=c.unitTopics.length;
   const d=state.data[lang]||{},chosen=(d.stage!==undefined),n=stageCount(lang),reg=regStages(lang);
   const deepOnly=lang===nativeCourse(state.native),from=deepOnly?reg:0;
   let rows='';
@@ -1183,7 +1294,7 @@ function screenMap(){
       const foot=st==='passed'?(starHTML(d,i)+' '+esc(t('stPassedScore',{n:d.scores[i]||0}))):
         st==='current'?esc(t('stCurrent')):esc(t('stLocked'));
       const nn=lv.items.filter(x=>x.nw!==false).length;
-      const mix=esc(t('newRev',{a:nn,b:lv.items.length-nn}));
+      const mix=lv.wy?esc(t('wyCardsCount')):(course.science?esc(t('levelCards',{n:lv.items.length})):esc(t('newRev',{a:nn,b:lv.items.length-nn})));
       cards+='<button class="level-card '+st+'" '+(can?'data-action="open-level" data-i="'+i+'"':'disabled')+'>'+
         (st==='locked'?'<span class="lock">🔒</span>':st==='passed'?'<span class="chk">✓</span>':'')+
         '<div class="num">'+esc(t('levelNum',{n:i+1}))+'</div><div class="ttl">'+esc(lvTitle(lv))+'</div><div class="desc">'+esc(lvDesc(lv))+'</div>'+
@@ -1191,26 +1302,28 @@ function screenMap(){
         '<div class="foot st-'+st+'">'+foot+'</div></button>';
     }
     const open=unitOpen(ukey);
-    const label=inUnits?(t('unitNum',{n:ukey+1})+' · '+t('topic'+(course.unitTopics[ukey]+1)))
-      :(t('stageGroup',{n:g+1})+(deep?' · '+t('deepTag'):''));
+    const label=course.science?(course.unitTopics[ukey]||stageName(s))
+      :(inUnits?(t('unitNum',{n:ukey+1})+' · '+t('topic'+(course.unitTopics[ukey]+1)))
+      :(t('stageGroup',{n:g+1})+(deep?' · '+t('deepTag'):'')));
     unitsHtml+='<button class="unit-toggle" data-action="toggle-unit" data-u="'+ukey+'">'+
       '<span class="arrow">'+(open?'▾':'▸')+'</span>'+esc(label)+
       '<span class="pill">'+esc(t('levelsCount',{n:end-start}))+'</span>'+
       '<span class="pill">'+up+'/'+(end-start)+'</span></button>'+
       (open?'<div class="map-grid">'+cards+'</div>':'');
   }
-  const barRange=inUnits?t('stageUnits',{a:s*per+1,b:Math.min((course.unitTopics||[]).length,(s+1)*per)})
-    :(deep?t('deepTag')+' · '+t('levelsCount',{n:R.len}):t('levelsCount',{n:R.len}));
+  const barRange=course.science?(stageName(s)+' · '+t('levelsCount',{n:R.len}))
+    :(inUnits?t('stageUnits',{a:s*per+1,b:Math.min((course.unitTopics||[]).length,(s+1)*per)})
+    :(deep?t('deepTag')+' · '+t('levelsCount',{n:R.len}):t('levelsCount',{n:R.len})));
   const stageBar='<div class="stage-bar"><span class="k">'+esc(t('stageCurrent'))+'</span>'+
     '<span class="v">'+esc(stageName(s))+'</span>'+
     '<span class="rng">'+esc(barRange)+' · '+esc(stageTag(lang,s))+'</span>'+
     '<button class="btn sm" data-action="change-stage">'+esc(t('changeStage'))+'</button></div>';
   const stageEndBlock=done>=total?('<div style="text-align:center;margin-top:26px;padding:22px;background:var(--soft);border-radius:16px">'+
       '<h2 style="margin:0 0 6px">'+esc(s>=stageCount(lang)-1?t('allDone'):t('stageCleared'))+'</h2>'+
-      '<p style="color:var(--muted);margin:0">'+esc(s>=stageCount(lang)-1?t('allDoneSub',{lang:LANGS[lang].autonym}):t('stageClearedSub'))+'</p>'+
+      '<p style="color:var(--muted);margin:0">'+esc(s>=stageCount(lang)-1?t('allDoneSub',{lang:langLabel(lang)}):t('stageClearedSub'))+'</p>'+
       (s<stageCount(lang)-1?'<div style="margin-top:14px"><button class="btn primary" data-action="next-stage">'+esc(t('nextStage',{stage:stageName(s+1)}))+' →</button></div>':'')+
       '</div>'):'';
-  const mapLang=LANGS[lang].autonym+(inUnits?'':' · '+stageName(s));
+  const mapLang=langLabel(lang)+((inUnits&&!course.science)?'':' · '+stageName(s));
   return '<div class="wrap">'+topbar(false)+
     '<div class="hero"><div><h1>'+esc(t('mapTitle',{lang:mapLang}))+'</h1><p>'+esc(t('mapSub'))+'</p></div>'+
       '<div class="hero-stats">'+
@@ -1240,15 +1353,31 @@ function missCards(){
     .map(a=>idx[a]);
 }
 function missCount(){const m=prog().miss||{};let n=0;for(const k in m)if(m[k]>0)n++;return n;}
-function markWrong(it){const d=prog();if(!d.miss)d.miss={};d.miss[it.aid]=(d.miss[it.aid]||0)+1;}
+function markWrong(it){/* 文言文深研不做显式复习：字里行间自带复习，错题不进错题本 */if(it&&it.wy)return;const d=prog();if(!d.miss)d.miss={};d.miss[it.aid]=(d.miss[it.aid]||0)+1;}
 function markRight(it){const d=prog();if(d.miss&&d.miss[it.aid])delete d.miss[it.aid];}
 
 function currentLevel(){
   if(reviewMode&&reviewCards)return {title:t('reviewMode'),items:reviewCards,review:true};
   return COURSES[state.target].levels[levelIdx];
 }
+/* 3.1：文言文深研说明页——先通读整篇文言文（可展开现代文译文），读完再抽字词卡 */
+function screenWyRead(lv){
+  const w=lv.wy||{};
+  return '<div class="wrap">'+topbar(true)+
+    '<div class="wy-wrap">'+
+      '<div class="wy-head"><div class="wy-title">'+esc(lv.title||w.t||'')+'</div>'+
+        '<div class="wy-meta">'+esc(w.a||'')+'</div>'+
+        '<div class="wy-hint">'+esc(t('wyReadHint'))+'</div></div>'+
+      '<div class="wy-card"><div class="wy-text">'+esc(w.x||'')+'</div>'+
+        (w.y?'<details class="wy-trans"><summary>'+esc(t('wyTransLabel'))+'</summary><div class="wy-y">'+esc(w.y)+'</div></details>':'')+
+      '</div>'+
+      '<div class="wy-ctrl"><button class="btn primary big" data-action="wy-start">'+esc(t('wyStart'))+'</button></div>'+
+    '</div></div>';
+}
 function screenStudy(){
   const lv=currentLevel(),items=lv.items,it=items[cardIdx];
+  /* 文言文深研：未读完原文前先停在阅读页 */
+  if(lv.wy&&!wyRead)return screenWyRead(lv);
   const k=kindOf(it);
   const aud=!!AUDIO.map[audioKeyOf(it)];
   const isNew=it.nw!==false;
@@ -1291,9 +1420,17 @@ function screenStudy(){
       '<div class="def">'+esc(defOf(it))+'</div>'+
       (aud?'<button class="speak-btn" data-action="speak-card" title="'+esc(t('listen'))+'">🔊</button>':'');
   }
-  const tags='<div class="tags">'+(isPseudo(state.target)?'<span class="card-tag tpseudo">'+esc(t('pseudoTag'))+'</span>':'')+
-    '<span class="card-tag '+tagClass(it)+'">'+esc(t(kindKey(it)))+'</span>'+
-    '<span class="card-tag '+(isNew?'new':'rev')+'">'+esc(isNew?t('newWord'):t('reviewTag'))+'</span></div>';
+  let tags;
+  if(lv.wy){
+    /* 文言文浅出：字里行间自带复习，不显示「复习/新词」标签 */
+    tags='<div class="tags"><span class="card-tag wy">'+esc(t('wyCardTag'))+'</span></div>';
+  }else if(COURSES[state.target].science){
+    tags='<div class="tags"><span class="card-tag math">'+esc(t('mathCardTag'))+'</span></div>';
+  }else{
+    tags='<div class="tags">'+(isPseudo(state.target)?'<span class="card-tag tpseudo">'+esc(t('pseudoTag'))+'</span>':'')+
+      '<span class="card-tag '+tagClass(it)+'">'+esc(t(kindKey(it)))+'</span>'+
+      '<span class="card-tag '+(isNew?'new':'rev')+'">'+esc(isNew?t('newWord'):t('reviewTag'))+'</span></div>';
+  }
   return '<div class="wrap">'+topbar(true)+
     '<div class="study-wrap"><div class="step-line"><span>'+esc(t('levelNum',{n:levelIdx+1}))+' · '+esc(lvTitle(lv))+(reviewMode?' · '+esc(t('reviewMode')):'')+'</span><span>'+esc(t('studyCards'))+'</span></div>'+
     '<div class="sticky-progress"><div style="width:'+((cardIdx+1)/items.length*100)+'%"></div></div>'+
@@ -1348,6 +1485,7 @@ function makeQuiz(){
 }
 function screenQuiz(){
   const q=quiz.list[quiz.i],lang=state.target;
+  const srcLab=currentLevel().wy?t('wyCardTag'):langLabel(lang);
   const head='<div class="q-head"><span>'+esc(t('levelNum',{n:levelIdx+1}))+' · '+esc(t('forcedQuiz'))+'</span><span>'+esc(t('questionNum',{i:quiz.i+1,n:quiz.list.length}))+'</span></div>';
   if(q.type==='order'){
     const ans=q.answer.map(i=>q.bank[i]);
@@ -1368,7 +1506,7 @@ function screenQuiz(){
   }
   const prompt=q.type==='f2d'
     ?'<div class="big"'+dirAttr(q.it)+'>'+faceHTML(q.it)+'</div><div class="q-sub">'+esc(t('qSelectDef'))+'</div>'
-    :'<div class="qdef">'+esc(defOf(q.it))+'</div><div class="q-sub">'+esc(t('qSelectWord',{lang:LANGS[lang].autonym}))+'</div>';
+    :'<div class="qdef">'+esc(defOf(q.it))+'</div><div class="q-sub">'+esc(t('qSelectWord',{lang:srcLab}))+'</div>';
   const opts=q.options.map(o=>'<button class="opt '+(quiz.locked?(o===q.correct?'correct':(o===quiz.picked?'wrong':'')):'')+'" data-action="answer" data-opt="'+esc(o)+'">'+o+'</button>').join('');
   return '<div class="wrap">'+topbar(true)+
     '<div class="quiz-wrap">'+head+
@@ -1397,6 +1535,7 @@ function screenResult(){
   }
   const local=levelIdx-R.start;
   const isStageEnd=local>=R.len-1,isCourseEnd=isStageEnd&&s>=stageCount(lang)-1;
+  const curLv=COURSES[lang].levels[levelIdx]||{},isWy=!!curLv.wy;   // 文言文深研：不出现「复习」入口
   const stars=result.score>=100?3:result.score>=90?2:1;
   const detail=[t('resultLine',{r:result.right,t:result.total})];
   if(!pass)detail.push(t('needRetry'));
@@ -1408,10 +1547,10 @@ function screenResult(){
     if(!isStageEnd)btns+='<button class="btn primary" data-action="next-level">'+esc(t('goNext'))+' →</button>';
     else if(!isCourseEnd)btns+='<button class="btn primary" data-action="next-stage">'+esc(t('nextStage',{stage:stageName(s+1)}))+' →</button>';
     else btns+='<button class="btn primary" data-action="go-map">'+esc(t('viewMap'))+'</button>';
-    if(!full)btns+='<button class="btn" data-action="review">'+esc(t('reviewPerfect'))+'</button>';
+    if(!full&&!isWy)btns+='<button class="btn" data-action="review">'+esc(t('reviewPerfect'))+'</button>';
   }else{
     btns+='<button class="btn primary" data-action="retry-quiz">'+esc(t('retry'))+'</button>';
-    btns+='<button class="btn" data-action="review">'+esc(t('review'))+'</button>';
+    if(!isWy)btns+='<button class="btn" data-action="review">'+esc(t('review'))+'</button>';
   }
   btns+='<button class="btn ghost" data-action="go-map">'+esc(t('backMap'))+'</button>';
   return '<div class="wrap">'+topbar(true)+'<div class="result">'+
@@ -1425,8 +1564,8 @@ const FS_KEYS=['small','normal','large','xlarge'];
 function fsLabel(v){return t('font'+v[0].toUpperCase()+v.slice(1));}
 function bgLabel(id){return id?t('bg'+id[0].toUpperCase()+id.slice(1)):t('bgNone');}
 function courseStats(){
-  let lv=0,c=0;const ls=Object.keys(COURSES).length;
-  for(const k in COURSES){lv+=COURSES[k].levels.length;for(const x of COURSES[k].levels)c+=x.items.length;}
+  let lv=0,c=0;const ls=Object.keys(COURSES).filter(function(k){return !COURSES[k].science;}).length;
+  for(const k in COURSES){if(COURSES[k].science)continue;lv+=COURSES[k].levels.length;for(const x of COURSES[k].levels)c+=x.items.length;}
   return {l:ls,lv:lv,c:c};
 }
 function settingsHTML(){
@@ -1442,8 +1581,8 @@ function settingsHTML(){
     let courseRow='',stageRow='';
     if(state.target){
       const c=COURSES[state.target],sg=prog().stage||0;
-      courseRow='<div class="set-row" style="margin-top:14px"><div><div class="label">'+esc(t('currentCourse'))+'</div><div class="desc">'+esc((LANGS[state.target]||{}).autonym||state.target)+' · '+esc(courseRange(state.target))+'</div></div><button class="btn sm" data-action="change-target">'+esc(t('change'))+'</button></div>';
-      stageRow='<div class="set-row"><div><div class="label">'+esc(t('stageCurrent'))+'</div><div class="desc">'+esc(stageName(sg))+' · '+esc(t('stageUnits',{a:sg*c.unitsPerStage+1,b:(sg+1)*c.unitsPerStage}))+'</div></div><button class="btn sm" data-action="change-stage">'+esc(t('changeStage'))+'</button></div>';
+      courseRow='<div class="set-row" style="margin-top:14px"><div><div class="label">'+esc(t('currentCourse'))+'</div><div class="desc">'+esc(langLabel(state.target))+' · '+esc(courseRange(state.target))+'</div></div><button class="btn sm" data-action="change-target">'+esc(t('change'))+'</button></div>';
+      stageRow='<div class="set-row"><div><div class="label">'+esc(t('stageCurrent'))+'</div><div class="desc">'+esc(stageName(sg))+' · '+esc(isScience(state.target)?t('levelsCount',{n:stageSpan(state.target,sg).len}):t('stageUnits',{a:sg*c.unitsPerStage+1,b:(sg+1)*c.unitsPerStage}))+'</div></div><button class="btn sm" data-action="change-stage">'+esc(t('changeStage'))+'</button></div>';
     }
     body='<h3>'+esc(t('setLang'))+'</h3><p class="win-sub">'+esc(t('nativeStep'))+'</p>'+
       '<div class="native-grid">'+nOpts+'</div>'+courseRow+stageRow+
@@ -1460,9 +1599,8 @@ function settingsHTML(){
         (id?'<img src="'+BG[id]+'" alt="">':'')+'<span class="bl">'+esc(o[1])+'</span></button>';}).join('');
     const curLang=state.iconLang||'' , curColor=state.iconColor||'';
     const textOpts=ICON_TEXTS.map(function(id){
-      const nm=id?((LANGS[id]||{}).autonym||id):t('iconDefault');
-      const lb=id?iconTextOf(id):t('iconDefault');
-      return '<button class="icon-opt '+(curLang===id?'active':'')+'" data-action="set-icon-lang" data-id="'+id+'" title="'+esc(nm)+'"><img src="'+iconDataURL(id,curColor,96)+'" alt=""><span>'+esc(lb)+'</span></button>';
+      const nm=id?((typeof nativeMeta==='function'?((nativeMeta(id)||{}).autonym):'')||(LANGS[id]||{}).autonym||id):t('iconDefault');
+      return '<button class="icon-opt '+(curLang===id?'active':'')+'" data-action="set-icon-lang" data-id="'+id+'" title="'+esc(nm)+'"><img src="'+iconDataURL(id,curColor,96)+'" alt=""><span>'+esc(nm)+'</span></button>';
     }).join('');
     const colorOpts=[''].concat(iconColorList()).map(function(id){
       const nm=id?((LANGS[id]||{}).autonym||id):t('iconColorDefault');
@@ -1555,7 +1693,7 @@ function ipaTable(rows){
    双向互译，任意两门上架语言之间都可互译（如 日语→德语、泰米尔→阿拉伯），
    不限于母语↔目标语。数据源：内置离线词典（课程语料），未命中时走联网翻译 API。 */
 function trDefaultFrom(){return nativeCourse(state.native||'zh');}
-function trDefaultTo(){return state.target||'en';}
+function trDefaultTo(){return (state.target&&LANGS[state.target])?state.target:'en';}
 function trFrom(){return trFromLang||trDefaultFrom();}
 function trTo(){return trToLang||trDefaultTo();}
 function trLangOptions(sel){
@@ -1768,7 +1906,9 @@ async function trAzure(text,from,to){
     const headers={'Content-Type':'application/json','Ocp-Apim-Subscription-Key':key};
     if(region)headers['Ocp-Apim-Subscription-Region']=region;
     const u='https://api.cognitive.microsofttranslator.com/translate?api-version=3.0&from='+encodeURIComponent(f)+'&to='+encodeURIComponent(tc);
-    const r=await fetch(u,{method:'POST',headers:headers,body:JSON.stringify([{Text:text}])});
+    const ac=new AbortController();const tm=setTimeout(()=>ac.abort(),5000);
+    const r=await fetch(u,{method:'POST',headers:headers,body:JSON.stringify([{Text:text}]),signal:ac.signal});
+    clearTimeout(tm);
     let j=null;try{j=await r.json();}catch(e){}
     if(!r.ok){
       const code=j&&j.error&&j.error.code;
@@ -1807,7 +1947,9 @@ async function trLibre(text,from,to){
   const lk=String(state.trLibreKey||'').trim();
   if(lk)body.api_key=lk;
   try{
-    const r=await fetch(url+'/translate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+    const ac=new AbortController();const tm=setTimeout(()=>ac.abort(),5000);
+    const r=await fetch(url+'/translate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:ac.signal});
+    clearTimeout(tm);
     let j=null;try{j=await r.json();}catch(e){}
     if(!r.ok)return {err:(j&&typeof j.error==='string'&&j.error)?j.error:('http '+r.status)};
     const out=j&&j.translatedText;
@@ -1832,7 +1974,11 @@ async function trOnline(text, from, to){
   const fc=map[from]||from, tc=map[to]||to;
   try{
     const u='https://api.mymemory.translated.net/get?q='+encodeURIComponent(text)+'&langpair='+fc+'|'+tc;
-    const r=await fetch(u);
+    /* 3.1 修订：联网兜底加 3 秒超时，避免国内网络下长时间卡住 */
+    const ac=new AbortController();
+    const tm=setTimeout(()=>ac.abort(),3000);
+    const r=await fetch(u,{signal:ac.signal});
+    clearTimeout(tm);
     if(!r.ok)throw new Error('http '+r.status);
     const j=await r.json();
     let out=j&&j.responseData&&j.responseData.translatedText;
@@ -1881,6 +2027,11 @@ async function trDo(){
   if(state.trOfflineFirst){trOffNote='pref';if(useMeaning())return;trResult=null;trSource='none';return;}
   /* 4) 浏览器报告没网络：直接临时切到离线词典 */
   if(typeof navigator!=='undefined'&&navigator.onLine===false){trOffNote='net';if(useMeaning())return;trResult=null;trSource='none';return;}
+  /* 4.5) 3.1 修订：一个联网翻译服务都没配置时，直接走离线词典兜底，不发任何网络请求，
+        避免每次点翻译都去等国外接口超时（这是“不绑 API 就很慢”的根因） */
+  const anyApi=!!String(state.trBdAppId||'').trim()||!!String(state.trBdKey||'').trim()
+    ||!!String(state.trAzKey||'').trim()||!!String(state.trLibreUrl||'').trim();
+  if(!anyApi){if(useMeaning())return;trResult=null;trSource='none';return;}
   /* 5) 联网翻译：按 百度 → 微软 Azure → LibreTranslate → MyMemory 顺序尝试；
         未配置或该语言不支持的直接跳过，报错的记一条提示后继续下一个 */
   trSource='api';
@@ -2242,6 +2393,13 @@ app.addEventListener('click',e=>{
         view=(d0.stage===undefined)?'stage':'map';
       }
       save();render();break;
+    case 'pick-math':{
+      /* 3.1：理科 · 数学，独立课程（不在 LANGS 里），选年级走 stage，不选母语 */
+      state.target='math';
+      const dm=prog();cardIdx=dm.card||0;openUnits={};wyRead=false;
+      view=(dm.stage===undefined)?'stage':'map';
+      save();render();break;
+    }
     case 'pick-stage':{
       const dd=prog(),ns=+el.dataset.s;
       /* 母语课程只开深研两档：常规阶段一律拦下 */
@@ -2249,9 +2407,10 @@ app.addEventListener('click',e=>{
       dd.stage=ns;
       const R=stageSpan(state.target,dd.stage);
       levelIdx=R.start+(dd.st[dd.stage].unlocked||0);
-      cardIdx=dd.card||0;openUnits={};save();view='map';render();
+      cardIdx=dd.card||0;openUnits={};wyRead=false;save();view='map';render();
       toast(t('toastStage',{stage:stageName(dd.stage)}));break;
     }
+    case 'wy-start':wyRead=true;cardIdx=0;render();autoSpeakCard();break;
     case 'change-stage':view='stage';render();break;
     case 'next-stage':{
       const dd=prog(),cur=dd.stage||0;
@@ -2267,11 +2426,12 @@ app.addEventListener('click',e=>{
     case 'continue':{
       const dd=prog(),R=stageSpan(state.target,dd.stage||0),stg=dd.st[dd.stage||0];
       if(stg.unlocked>=R.len)break;
-      levelIdx=R.start+stg.unlocked;reviewMode=false;reviewCards=null;cardIdx=0;bumpDaily();view='study';render();autoSpeakCard();break;
+      levelIdx=R.start+stg.unlocked;reviewMode=false;reviewCards=null;cardIdx=0;wyRead=false;bumpDaily();view='study';render();autoSpeakCard();break;
     }
     case 'open-level':{
       levelIdx=+el.dataset.i;const d=prog();reviewMode=false;reviewCards=null;
       cardIdx=(d.passed[levelIdx])?0:(d.card||0);
+      wyRead=false;
       bumpDaily();view='study';render();autoSpeakCard();break;
     }
     case 'prev-card':cardIdx=Math.max(0,cardIdx-1);prog().card=cardIdx;save();render();autoSpeakCard();break;
@@ -2316,7 +2476,7 @@ app.addEventListener('click',e=>{
     case 'next-level':{
       const dd=prog(),R=stageSpan(state.target,dd.stage||0);
       if(levelIdx+1>=R.end){view='map';render();break;}
-      levelIdx++;cardIdx=0;reviewMode=false;reviewCards=null;dd.card=0;openUnits={};save();view='study';render();autoSpeakCard();break;
+      levelIdx++;cardIdx=0;reviewMode=false;reviewCards=null;wyRead=false;dd.card=0;openUnits={};save();view='study';render();autoSpeakCard();break;
     }
     case 'toggle-theme':state.theme=state.theme==='dark'?'light':state.theme==='light'?'system':'dark';save();render();break;
     case 'open-settings':settingsOpen=true;render();break;

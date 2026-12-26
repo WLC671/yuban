@@ -87,6 +87,7 @@ const resName = (ti, ci) => 'ic_l_t' + ti + (ci < 0 ? '_d' : '_c' + ci);
 
   /* —— 自适应图标前景：透明底 + 白色文字，画在 108dp 画布的中央安全区里 —— */
   await ev(`window.__fg = function(txt, S){
+    txt = Array.from(txt)[0] || txt;   // 图标只显示第一个字符（日语「ゴ」等）
     const c = document.createElement('canvas'); c.width = S; c.height = S;
     const x = c.getContext('2d');
     x.clearRect(0, 0, S, S);
