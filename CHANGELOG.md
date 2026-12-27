@@ -2,6 +2,11 @@
 
 > 安装包与 APK 统一托管在 [Gitee Releases](https://gitee.com/wlc_flies/yuban/releases)，不进入 Git 历史。
 
+## v3.1 主题曲（2026-12-27）
+
+- 宣传片原创配乐正式定为**应用主题曲《Companion of Languages》**（《语言的伴侣》，即 Yuban 的字面译意）：2 分 30 秒 · D 大调 100 BPM · 16 段配器，全曲由代码逐样本合成，无任何外部采样。
+- 从宣传片无损抽出为独立音频：[docs/media/companion-of-languages.m4a](docs/media/companion-of-languages.m4a)（AAC 206 kbps · 48 kHz 立体声 · 3.7 MB）。
+
 ## v3.1 修订 7（2026-12-26 晚）
 
 **三处 bug 修复（版本仍为 3.1，其余代码不动）**
