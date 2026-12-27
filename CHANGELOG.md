@@ -4,8 +4,9 @@
 
 ## v3.1 主题曲（2026-12-27）
 
-- 宣传片原创配乐正式定为**应用主题曲《Companion of Languages》**（《语言的伴侣》，即 Yuban 的字面译意）：2 分 30 秒 · D 大调 100 BPM · 16 段配器，全曲由代码逐样本合成，无任何外部采样。
-- 从宣传片无损抽出为独立音频：[docs/media/companion-of-languages.m4a](docs/media/companion-of-languages.m4a)（AAC 206 kbps · 48 kHz 立体声 · 3.7 MB）。
+- 宣传片原创配乐正式定为**应用主题曲《Companion of Languages》**（《语言的伴侣》，即 Yuban 的字面译意）：D 大调 100 BPM，全曲由代码逐样本合成，无任何外部采样。
+- 重制为**纯音乐完整版**：去掉全部音效（whoosh / 点击 / 爆裂）与 4 句人声，重排为 **4 分 09.6 秒 · 104 小节**的九段曲式（前奏 8 → 主歌 12 → 导歌 8 → 副歌 16 → 主歌二 12 → 副歌二 16 → 桥段 8 → 终副歌 16 → 尾奏 8），前奏与尾奏加入八音盒演奏的副歌主题动机；分段响度 −16.2 ~ −20.9 dB，峰值 0.94，软限幅母带。
+- 成品：[docs/media/companion-of-languages.m4a](docs/media/companion-of-languages.m4a)（AAC 256 kbps 实际 272 kbps · 48 kHz 立体声 · 8.1 MB）；母带 WAV 保留在 `.work-src/theme_master.wav`。
 
 ## v3.1 修订 7（2026-12-26 晚）
 

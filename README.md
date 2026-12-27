@@ -101,7 +101,7 @@
 
 > 点击封面观看 [语伴 3.1 宣传片 · 2K 重制版](docs/media/yuban-3.1-promo.mp4)（**2560×1440 · 2 分 30 秒 · 30 fps · 全新原创配乐**，纯字幕无旁白；全部画面取自重建后的 3.1 真实界面 2× 像素密度采集，含 83 种图标文字 / 48 套配色逐切与 Windows、Android 真机演示）
 
-> 🎵 **应用主题曲《Companion of Languages》**（中文名《语言的伴侣》，即 Yuban 的字面之意）：2 分 30 秒，D 大调 100 BPM，全曲由代码逐样本合成，未使用任何外部采样或成品音乐；无损抽自宣传片音轨（AAC 206 kbps · 48 kHz 立体声 · 3.7 MB）→ [docs/media/companion-of-languages.m4a](docs/media/companion-of-languages.m4a)
+> 🎵 **应用主题曲《Companion of Languages》**（中文名《语言的伴侣》，即 Yuban 的字面之意）：**4 分 09 秒纯音乐完整版**，D 大调 100 BPM，九段曲式（前奏 → 主歌 → 导歌 → 副歌 → 主歌二 → 副歌二 → 桥段 → 终副歌 → 尾奏），前奏与尾奏用八音盒奏出副歌主题动机；全曲由代码逐样本合成，无外部采样、无音效人声，AAC 256 kbps · 48 kHz 立体声 · 8.1 MB → [docs/media/companion-of-languages.m4a](docs/media/companion-of-languages.m4a)
 
 ## 📱 界面预览
 
