@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>在线试用 · 语伴 Yuban</title>
+<meta name="description" content="直接在浏览器里试用语伴 Yuban：80 门语言、理科 6 科、文言文、Python 编译器。学习记录自动保存在本机浏览器。">
+<meta name="theme-color" content="#6366f1">
+<link rel="icon" type="image/png" href="assets/icon.png">
+<style>
+  :root{
+    --bg:#f6f5ff;--surface:#ffffff;--text:#17183a;--muted:#5b6088;--line:rgba(23,24,58,.10);
+    --primary:#6366f1;--primary-d:#4f46e5;--grad:linear-gradient(135deg,#6366f1,#a855f7);
+    --font:"PingFang SC","HarmonyOS Sans SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,"Segoe UI",sans-serif;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{--bg:#0c0d1f;--surface:#15173a;--text:#eceefc;--muted:#a2a8d4;--line:rgba(255,255,255,.11);--primary-d:#a5a8ff;}
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html,body{margin:0;height:100%}
+  body{font-family:var(--font);background:var(--bg);color:var(--text);display:flex;flex-direction:column;height:100vh;height:100dvh;overflow:hidden;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .try-bar{
+    flex:0 0 auto;display:flex;align-items:center;gap:12px;padding:8px 16px;z-index:3;
+    background:var(--surface);border-bottom:1px solid var(--line);
+  }
+  .try-home{display:inline-flex;align-items:center;gap:5px;text-decoration:none;color:var(--muted);font-size:.84rem;font-weight:600;padding:6px 10px;border-radius:10px;white-space:nowrap;transition:background .18s,color .18s}
+  .try-home:hover{background:rgba(99,102,241,.1);color:var(--text)}
+  .try-title{display:flex;align-items:center;gap:8px;font-weight:800;font-size:.94rem;white-space:nowrap;letter-spacing:-.005em}
+  .try-title img{width:24px;height:24px;border-radius:7px;display:block}
+  .try-title .ver{font-size:.66rem;font-weight:800;color:var(--primary-d);background:rgba(99,102,241,.12);border-radius:999px;padding:2px 8px;letter-spacing:.02em}
+  .try-right{margin-left:auto;display:flex;align-items:center;gap:8px;min-width:0}
+  .try-save{display:inline-flex;align-items:center;gap:7px;font-size:.76rem;color:var(--muted);white-space:nowrap;padding:5px 11px;border-radius:999px;background:rgba(99,102,241,.08)}
+  .try-save::before{content:"";width:7px;height:7px;border-radius:50%;background:#94a3b8;flex:none}
+  .try-save.on{color:#047857;background:rgba(16,185,129,.12)}
+  .try-save.on::before{background:#10b981}
+  @media (prefers-color-scheme:dark){.try-save.on{color:#6ee7b7}}
+  .try-btn{border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;font-size:.8rem;font-weight:700;padding:7px 12px;border-radius:10px;cursor:pointer;white-space:nowrap;transition:border-color .18s,color .18s}
+  .try-btn:hover{border-color:rgba(99,102,241,.55);color:var(--primary-d)}
+  .try-btn:active{transform:translateY(1px)}
+  .try-stage{position:relative;flex:1 1 auto;min-height:0;background:#f4f6fb}
+  .try-stage iframe{width:100%;height:100%;border:0;display:block;background:#f4f6fb}
+  .try-loading{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:13px;padding:24px;text-align:center;background:linear-gradient(180deg,#f7f6ff,#eef1fb);transition:opacity .35s ease}
+  .try-loading.hide{opacity:0;pointer-events:none}
+  .try-loading .spinner{width:38px;height:38px;border-radius:50%;border:3px solid #e0e1f7;border-top-color:#6366f1;animation:spin .9s linear infinite}
+  .try-loading b{font-size:1.02rem}
+  .try-loading small{color:#5b6088;font-size:.8rem;line-height:1.75;max-width:340px}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,16px);z-index:9;background:#17183a;color:#fff;font-size:.84rem;font-weight:600;padding:11px 18px;border-radius:12px;box-shadow:0 18px 40px -16px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .22s,transform .22s;max-width:min(92vw,420px);text-align:center;line-height:1.55}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  .try-fallback{display:none;padding:14px 18px;font-size:.82rem;color:var(--muted);background:var(--surface);border-top:1px solid var(--line)}
+  @media (max-width:780px){
+    .try-bar{padding:6px 10px;gap:8px}
+    .try-home{font-size:.8rem;padding:6px 8px}
+    .try-title{font-size:.88rem}
+    .try-save{display:none}
+    .try-btn{font-size:.76rem;padding:7px 10px}
+  }
+  @media (max-width:480px){
+    .try-home .lbl{display:none}
+    .try-title .ver{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){.try-loading .spinner{animation:none}.toast{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="try-bar">
+  <a class="try-home" href="index.html" aria-label="返回语伴官网" title="返回语伴官网"><span aria-hidden="true">←</span><span class="lbl">返回官网</span></a>
+  <div class="try-title">
+    <img src="assets/icon.png" alt="" width="24" height="24">
+    <span>语伴 · 在线试用</span>
+    <span class="ver">v3.2</span>
+  </div>
+  <div class="try-right">
+    <span class="try-save" id="saveState" role="status" aria-live="polite">进度自动保存在此浏览器</span>
+    <button class="try-btn" id="expBtn" type="button" title="把当前记录打包成 JSON 文件存到本机">导出备份</button>
+    <button class="try-btn" id="impBtn" type="button" title="从 JSON 备份文件恢复记录">导入备份</button>
+    <input id="impFile" type="file" accept=".json,application/json" hidden>
+  </div>
+</header>
+
+<div class="try-stage">
+  <iframe id="appFrame" src="try/index.html" title="语伴 · 在线试用" allow="autoplay; fullscreen; clipboard-write"></iframe>
+  <div class="try-loading" id="loading">
+    <div class="spinner" aria-hidden="true"></div>
+    <b>正在加载语伴…</b>
+    <small>首次加载约 55 MB（发音音频按需加载），之后浏览器会缓存。加载完成后，你的学习进度会自动保存在本机。</small>
+  </div>
+</div>
+<noscript><div class="try-fallback">需要开启 JavaScript 才能使用在线试用。</div></noscript>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* 应用本体把进度写在这几个 localStorage 键里（见 app_template.html 的存档段落） */
+  var KEY = 'yuban_v4';
+  var OLD = 'yuban_v3';
+  var BAK = 'yuban_v4_bak';
+
+  var frame = document.getElementById('appFrame');
+  var loading = document.getElementById('loading');
+  var saveEl = document.getElementById('saveState');
+  var toastEl = document.getElementById('toast');
+  var expBtn = document.getElementById('expBtn');
+  var impBtn = document.getElementById('impBtn');
+  var impFile = document.getElementById('impFile');
+  var toastTimer = null;
+
+  function toast(msg) {
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 3200);
+  }
+
+  function rawSave() {
+    try { return localStorage.getItem(KEY) || localStorage.getItem(OLD); } catch (e) { return null; }
+  }
+
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function fmtTime(ts) {
+    var d = new Date(ts), now = new Date();
+    var hm = pad(d.getHours()) + ':' + pad(d.getMinutes());
+    if (d.toDateString() === now.toDateString()) return hm;
+    return (d.getMonth() + 1) + '月' + d.getDate() + '日 ' + hm;
+  }
+  function fmtFileDate() {
+    var d = new Date();
+    return d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()) + '-' + pad(d.getHours()) + pad(d.getMinutes());
+  }
+
+  function refresh() {
+    if (!saveEl) return;
+    var raw = rawSave(), s = null;
+    try { s = raw ? JSON.parse(raw) : null; } catch (e) { s = null; }
+    if (s && s.savedAt) {
+      saveEl.textContent = '记录已保存 · ' + fmtTime(s.savedAt);
+      saveEl.classList.add('on');
+      saveEl.title = '学习进度自动保存在这台设备的浏览器里';
+    } else {
+      saveEl.textContent = '进度自动保存在此浏览器';
+      saveEl.classList.remove('on');
+    }
+  }
+
+  /* 加载遮罩：首次加载与导入后刷新都会用到 */
+  frame.addEventListener('load', function () {
+    loading.classList.add('hide');
+    refresh();
+  });
+  /* 万一 load 事件没来（较慢的设备），12 秒后先把遮罩淡掉，露出仍在加载的页面 */
+  setTimeout(function () { loading.classList.add('hide'); refresh(); }, 12000);
+
+  /* 导出：把 localStorage 里的存档原样写成 JSON 文件 */
+  expBtn.addEventListener('click', function () {
+    var raw = rawSave();
+    var ok = false;
+    if (raw) { try { JSON.parse(raw); ok = true; } catch (e) { ok = false; } }
+    if (!ok) { toast('还没有学习记录：先随便学一关或在设置里改一下选项，再来导出。'); return; }
+    var blob = new Blob([raw], { type: 'application/json;charset=utf-8' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = '语伴-在线试玩存档-' + fmtFileDate() + '.json';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 3000);
+    toast('已导出备份文件。到新设备或新浏览器打开本页，点「导入备份」就能恢复。');
+  });
+
+  /* 导入：读取 JSON、备份旧记录、写回并刷新应用 */
+  impBtn.addEventListener('click', function () { impFile.value = ''; impFile.click(); });
+  impFile.addEventListener('change', function () {
+    var f = impFile.files && impFile.files[0];
+    if (!f) return;
+    var reader = new FileReader();
+    reader.onerror = function () { toast('读取文件失败，请重试。'); };
+    reader.onload = function () {
+      var txt = String(reader.result || '');
+      var data;
+      try { data = JSON.parse(txt); } catch (e) { data = null; }
+      if (!data || typeof data !== 'object' || !data.data || typeof data.data !== 'object') {
+        toast('这不是有效的语伴备份文件（应为在试用页导出的 JSON）。');
+        return;
+      }
+      if (!window.confirm('导入会覆盖当前浏览器里的在线试玩记录，确定继续吗？')) return;
+      try {
+        var cur = localStorage.getItem(KEY);
+        if (cur) localStorage.setItem(BAK, cur);
+        localStorage.setItem(KEY, JSON.stringify(data));
+      } catch (e) {
+        toast('写入本机存储失败：可能是浏览器禁用了站点数据。');
+        return;
+      }
+      loading.classList.remove('hide');
+      try { frame.contentWindow.location.reload(); }
+      catch (e) { window.location.reload(); return; }
+      toast('导入成功，正在载入你的记录…');
+    };
+    reader.readAsText(f, 'utf-8');
+  });
+
+  /* 关掉试用页 / 切标签回来时刷新状态与计时 */
+  setInterval(refresh, 3000);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) refresh(); });
+  window.addEventListener('focus', refresh);
+  refresh();
+})();
+</script>
+</body>
+</html>

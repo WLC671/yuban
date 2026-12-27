@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>语伴 Yuban · 从零到会 — 80 门语言 + 理科 6 科，一个网页就能学</title>
+<meta name="description" content="语伴 Yuban 是一款离线优先的多语言学习应用：80 门语言、理科 6 科（数学 / 物理 / 化学 / 生物 / 小学科学 / 地理）、文言文深研、内置 Python 编译器。支持 Windows、Android 下载，也可直接在网页里在线试用，学习记录自动保存在本机浏览器。">
+<meta name="theme-color" content="#6366f1">
+<link rel="icon" type="image/png" href="assets/icon.png">
+<link rel="apple-touch-icon" href="assets/icon.png">
+<meta property="og:title" content="语伴 Yuban · 从零到会">
+<meta property="og:description" content="80 门语言 + 理科 6 科 + 文言文深研 + 内置 Python 编译器 + 多服务翻译 + 主题曲，一个网页装下整个学习宇宙。免费、开源、离线优先。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/screens/desktop-map.jpg">
+<link rel="stylesheet" href="assets/style.css">
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="语伴 Yuban 首页">
+      <img src="assets/icon.png" alt="" width="34" height="34">
+      <span>语伴 <small>YUBAN</small></span>
+    </a>
+    <nav class="nav-links" aria-label="页面导航">
+      <a href="#features">功能</a>
+      <a href="#shots">界面</a>
+      <a href="#try">在线试用</a>
+      <a href="#download">下载</a>
+      <a href="#music">主题曲</a>
+      <a href="#faq">问答</a>
+    </nav>
+    <a class="btn primary sm nav-cta" href="try.html">在线试用</a>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-deco" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span></div>
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <p class="eyebrow"><span class="dot"></span>v3.2 已发布 · 理科四科 · 编译器 · 主题曲</p>
+          <h1 id="hero-title">从零到会，<br>把一门学问装进<br><span class="grad">一个网页</span>。</h1>
+          <p class="lead">语伴 Yuban 是一款离线优先的多语言学习应用：<strong>80 门语言</strong>、<strong>理科 6 科</strong>、<strong>文言文深研</strong>、<strong>内置 Python 编译器</strong>，还有多服务语伴翻译与一段专属主题曲。Windows、Android，或者直接在浏览器里试用——打开就能学。</p>
+          <div class="hero-cta">
+            <a class="btn primary lg" href="try.html">立即在线试用 <span aria-hidden="true">→</span></a>
+            <a class="btn ghost lg" href="#download">下载 Windows / Android</a>
+          </div>
+          <ul class="trust">
+            <li>免费开源</li>
+            <li>无广告 · 无需注册</li>
+            <li>学习记录只存在本机</li>
+          </ul>
+        </div>
+        <div class="visual">
+          <div class="glow" aria-hidden="true"></div>
+          <div class="frame">
+            <div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span class="frame-url">语伴 · 从零到会</span></div>
+            <img src="assets/screens/desktop-map.jpg" alt="语伴课程地图界面：English 学习地图与关卡网格" width="1280" height="661">
+          </div>
+          <div class="float f1">
+            <span class="dot">理</span>
+            <span><b>理科 6 科</b><small>数理化生 · 小学科学 · 地理</small></span>
+          </div>
+          <div class="float f2">
+            <span class="dot">74</span>
+            <span><b>74 种界面语言</b><small>连界面都能换成你的母语</small></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="stats" aria-label="语伴数据一览">
+        <div class="stat"><b>80</b><span>门语言课程</span></div>
+        <div class="stat"><b>6</b><span>门理科</span></div>
+        <div class="stat"><b>16,288</b><span>关课程</span></div>
+        <div class="stat"><b>130,304</b><span>张学习卡位</span></div>
+        <div class="stat"><b>74</b><span>种界面语言</span></div>
+        <div class="stat"><b>5,482</b><span>段离线语音</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 功能 ================= -->
+  <section class="section" id="features" aria-labelledby="features-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">FEATURES · 功能</p>
+        <h2 id="features-title">不止是背单词，是一整套学习宇宙</h2>
+        <p>语言、理科、古文、编程、翻译、发音……全部装进同一个应用，一个 HTML 就是全部。</p>
+      </div>
+      <div class="cards">
+
+        <article class="card">
+          <div class="ico">语</div>
+          <h3>80 门语言，阶梯清晰</h3>
+          <p>主干语言按 CEFR 设 A1 初学 → C2 大师 6 个主阶段，再加「上帝」「上帝以上」深研两档。从英语、日语、法语，到藏语、维吾尔语、上海话、四川话，甚至盲文——冷门与濒危语言也在。</p>
+        </article>
+
+        <article class="card">
+          <span class="tag">3.2 新</span>
+          <div class="ico ico-emerald">理</div>
+          <h3>理科 6 科，一次配齐</h3>
+          <p>数学、物理、化学、生物，外加「活动理科」里的小学科学与地理——按人教版教材编排，每题都带答案解析，没有理科基础也能从小学科学开智。</p>
+        </article>
+
+        <article class="card">
+          <span class="tag">3.1</span>
+          <div class="ico ico-rose">文</div>
+          <h3>文言文深研 128 篇</h3>
+          <p>中文母语深研两档共 128 关，对应 128 篇不重复的经典诗文，从《夸父逐日》到《阿房宫赋》《隆中对》。每关先通读整篇，再抽 8 张字词卡。</p>
+        </article>
+
+        <article class="card">
+          <span class="tag">3.2 新</span>
+          <div class="ico ico-teal">码</div>
+          <h3>内置 Python 编译器</h3>
+          <p>9 节小课，从「你好 Python」到 99 乘法表，自带纯前端迷你解释器，离线随改随跑。中文报错带行号，死循环会被拦下——不神通广大，但够入门。</p>
+        </article>
+
+        <article class="card">
+          <div class="ico ico-violet">译</div>
+          <h3>语伴翻译，任意互译</h3>
+          <p>9,662 条离线词典兜底，在线服务按 百度 → 微软 Azure → LibreTranslate → MyMemory 依次接力，任意两门语言都能互译；查单词一词多义一次列全。</p>
+        </article>
+
+        <article class="card">
+          <span class="tag">3.2 新</span>
+          <div class="ico ico-amber">乐</div>
+          <h3>主题曲《Companion of Languages》</h3>
+          <p>4 分 09 秒纯音乐，在「设置 → 关于」里随时播放。进入学习卡片或测验时音量自动压低，回到地图再恢复，不打扰你专注。</p>
+        </article>
+
+        <article class="card">
+          <div class="ico">卡</div>
+          <h3>卡片 + 测验闭环</h3>
+          <p>语法、句型、短语做成学习卡片，点喇叭听标准发音；学完立即小测验，答错自动进错题本。复习只抽错过的词，错过的不再错过。</p>
+        </article>
+
+        <article class="card">
+          <div class="ico ico-teal">声</div>
+          <h3>5,482 段离线语音</h3>
+          <p>发音全部本地自带，不联网也能跟读；另有日语五十音图、中文拼音表、英语 IPA 音标表、字母表四套学习工具随开随用。</p>
+        </article>
+
+        <article class="card">
+          <div class="ico ico-emerald">离</div>
+          <h3>离线优先，数据留在本机</h3>
+          <p>一个 HTML 装下全部课程与音频，装在电脑、手机或直接在线使用。进度只存本机，支持导出 / 导入存档，覆盖升级也不用重头再来。</p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 界面 ================= -->
+  <section class="section alt" id="shots" aria-labelledby="shots-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">GALLERY · 界面预览</p>
+        <h2 id="shots-title">一眼看看它长什么样</h2>
+        <p>桌面端与手机端都是真实界面截图。</p>
+      </div>
+      <div class="film-head">
+        <span>左右滑动浏览 · 点击图片查看大图</span>
+        <span class="film-nav"><button type="button" id="filmPrev" aria-label="上一张">‹</button><button type="button" id="filmNext" aria-label="下一张">›</button></span>
+      </div>
+      <div class="film" tabindex="0" aria-label="界面截图列表，可横向滚动">
+        <figure data-cap="课程地图 · 关卡网格与目标进度">
+          <img src="assets/screens/desktop-map.jpg" alt="语伴课程地图" width="1280" height="661">
+          <figcaption>课程地图 · 关卡网格与目标进度</figcaption>
+        </figure>
+        <figure data-cap="编译器（3.2）· 9 节小课，离线随改随跑">
+          <img src="assets/screens/compiler.png" alt="语伴编译器页面" width="1280" height="940">
+          <figcaption>编译器（3.2）· 9 节小课，随改随跑</figcaption>
+        </figure>
+        <figure data-cap="选课页（3.2）· 理科四科与活动理科">
+          <img src="assets/screens/science.png" alt="语伴理科与活动理科选课栏" width="1280" height="1000">
+          <figcaption>选课页（3.2）· 理科四科与活动理科</figcaption>
+        </figure>
+        <figure data-cap="学习卡片 · 语法、例句与标准发音">
+          <img src="assets/screens/desktop-lesson.jpg" alt="语伴学习卡片" width="1280" height="634">
+          <figcaption>学习卡片 · 语法、例句与发音</figcaption>
+        </figure>
+        <figure data-cap="语伴翻译 · 多服务接力，任意两门语言">
+          <img src="assets/screens/desktop-translate.jpg" alt="语伴翻译页面" width="1280" height="634">
+          <figcaption>语伴翻译 · 多服务接力</figcaption>
+        </figure>
+        <figure data-cap="阶段选择 · 按 CEFR 找到你的起点">
+          <img src="assets/screens/desktop-levels.jpg" alt="阶段选择页面" width="1280" height="634">
+          <figcaption>阶段选择 · 找到你的起点</figcaption>
+        </figure>
+        <figure data-cap="学习工具 · 五十音 / 拼音 / IPA / 字母表">
+          <img src="assets/screens/desktop-tools.jpg" alt="学习工具页面" width="1280" height="634">
+          <figcaption>学习工具 · 五十音 / 拼音 / IPA / 字母表</figcaption>
+        </figure>
+        <figure data-cap="设置 · 主题、字体与图标双选项">
+          <img src="assets/screens/desktop-settings.jpg" alt="设置页面" width="1280" height="634">
+          <figcaption>设置 · 主题、字体与图标双选项</figcaption>
+        </figure>
+        <figure class="is-mobile" data-cap="手机 · 母语与界面语言选择">
+          <img src="assets/screens/mobile-languages.jpg" alt="手机端母语选择" width="480" height="1039">
+          <figcaption>手机 · 母语与界面语言</figcaption>
+        </figure>
+        <figure class="is-mobile" data-cap="手机 · 学习地图">
+          <img src="assets/screens/mobile-map.jpg" alt="手机端学习地图" width="480" height="1039">
+          <figcaption>手机 · 学习地图</figcaption>
+        </figure>
+        <figure class="is-mobile" data-cap="手机 · 语伴翻译">
+          <img src="assets/screens/mobile-translate.jpg" alt="手机端语伴翻译" width="480" height="1039">
+          <figcaption>手机 · 语伴翻译</figcaption>
+        </figure>
+        <figure class="is-mobile" data-cap="手机 · 深色主题，夜间学习更护眼">
+          <img src="assets/screens/mobile-dark.jpg" alt="手机端深色主题" width="480" height="1039">
+          <figcaption>手机 · 深色主题</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 在线试用 ================= -->
+  <section class="section" id="try" aria-labelledby="try-title">
+    <div class="wrap">
+      <div class="trial">
+        <div class="trial-copy">
+          <p class="kicker">ONLINE · 在线试用</p>
+          <h2 id="try-title">不想装？打开网页，直接开试。</h2>
+          <p>浏览器里运行的完整版语伴——课程、发音、编译器、主题曲一样不少。学习记录会自动保存在这台设备的浏览器里，关掉页面下次回来接着学；也能导出存档、换机恢复。</p>
+          <div class="trial-cta">
+            <a class="btn white lg" href="try.html">进入在线试用 <span aria-hidden="true">→</span></a>
+            <a class="btn line lg" href="#faq">记录是怎么保存的？</a>
+          </div>
+          <ul class="trial-pts">
+            <li>免安装 · 免注册</li>
+            <li>进度自动保存</li>
+            <li>支持导出 / 导入备份</li>
+            <li>手机电脑都能用</li>
+          </ul>
+        </div>
+        <aside class="saved-card" aria-label="记录保存说明">
+          <div class="saved-head">
+            <span class="ok" aria-hidden="true">✓</span>
+            <div><b>进度已自动保存</b><small>保存在本机浏览器 · 无需登录</small></div>
+          </div>
+          <div class="saved-list">
+            <span>已学关卡</span><span>错题本</span><span>当前课程</span><span>编译器代码</span>
+          </div>
+          <p class="saved-foot">不会上传服务器，也不怕刷新。换设备时在试用页顶部「导出备份」，再到新设备「导入备份」即可继续。</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 下载 ================= -->
+  <section class="section alt" id="download" aria-labelledby="download-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">DOWNLOAD · 下载</p>
+        <h2 id="download-title">下载语伴 v3.2</h2>
+        <p>Windows 10/11 与 Android 7.0+ 均已就绪；鸿蒙 NEXT 原生版正在筹备，方案尚未敲定。</p>
+      </div>
+      <div class="dl-grid">
+
+        <article class="dl">
+          <div class="dl-top">
+            <div class="plat win" aria-hidden="true">W</div>
+            <div><h3>Windows</h3><div class="ver">版本 3.2 · 64 位</div></div>
+          </div>
+          <p class="meta">Windows 10 / 11 · 安装包 69.3 MB</p>
+          <a class="btn primary" href="https://gitee.com/wlc_flies/yuban/releases" target="_blank" rel="noopener">下载 Windows 安装包</a>
+          <ul class="sub">
+            <li><a href="https://gitee.com/wlc_flies/yuban/releases" target="_blank" rel="noopener">免安装绿色版 / 管理员版</a>（见 Releases）</li>
+            <li><a href="https://gitee.com/wlc_flies/yuban/releases" target="_blank" rel="noopener">全部版本与校验值</a></li>
+          </ul>
+          <p class="note">免管理员权限，可选桌面快捷方式，默认装到 %LOCALAPPDATA%\Programs\Yuban。覆盖安装会保留学习进度，主题曲已内嵌。</p>
+        </article>
+
+        <article class="dl">
+          <div class="dl-top">
+            <div class="plat and" aria-hidden="true">A</div>
+            <div><h3>Android</h3><div class="ver">版本 3.2 · versionCode 16</div></div>
+          </div>
+          <p class="meta">Android 7.0+ · APK 66.0 MB</p>
+          <a class="btn primary" href="https://gitee.com/wlc_flies/yuban/releases" target="_blank" rel="noopener">下载 Android APK</a>
+          <ul class="sub">
+            <li><a href="https://gitee.com/wlc_flies/yuban/releases" target="_blank" rel="noopener">Releases 备用下载</a> · 附 SHA-256 校验值</li>
+          </ul>
+          <p class="note">与 3.1 同签名，覆盖安装自动保留进度；鸿蒙 4.x 及以下也可直接安装此 APK。</p>
+        </article>
+
+        <article class="dl soon">
+          <div class="dl-top">
+            <div class="plat hm" aria-hidden="true">鸿</div>
+            <div><h3>HarmonyOS NEXT <span class="badge-soon">筹备中</span></h3><div class="ver">鸿蒙 5.0+ · 原生 HAP</div></div>
+          </div>
+          <p class="meta">方案尚未敲定 · 暂未发布</p>
+          <span class="btn disabled" aria-disabled="true">敬请期待</span>
+          <ul class="sub">
+            <li>鸿蒙 4.x 及以下：先安装上面的 Android 版即可</li>
+          </ul>
+          <p class="note">鸿蒙 NEXT 不再兼容 APK，原生 HAP 版还在打磨中。敲定后会第一时间在本页与 Releases 同步上线。</p>
+        </article>
+
+      </div>
+      <p class="dl-foot">历史版本见 <a href="https://gitee.com/wlc_flies/yuban/releases" target="_blank" rel="noopener">Gitee Releases</a> 与 <a href="https://github.com/WLC671/yuban/releases" target="_blank" rel="noopener">GitHub Releases</a> · 更新内容见 <a href="https://github.com/WLC671/yuban/blob/main/CHANGELOG.md" target="_blank" rel="noopener">CHANGELOG</a></p>
+    </div>
+  </section>
+
+  <!-- ================= 主题曲 ================= -->
+  <section class="section" id="music" aria-labelledby="music-title">
+    <div class="wrap">
+      <div class="music">
+        <div>
+          <p class="kicker">THEME · 主题曲</p>
+          <h2 id="music-title">Companion of Languages<br><span class="grad">语言的伴侣</span></h2>
+          <p class="music-p">4 分 09 秒纯音乐完整版：D 大调 · 100 BPM · 九段曲式，前奏与尾奏用八音盒奏出副歌主题动机；全曲由代码逐样本合成，没有采样、没有人声。</p>
+          <p class="music-p">3.2 起它就在应用里面：<strong>设置 → 关于 → 主题曲</strong> 可以随时播放 / 暂停；<strong>进入学习卡片或测验时，音量会自动压低</strong>，回到地图再恢复，不打扰你专注。</p>
+          <div class="chips">
+            <span class="chip">4:09</span>
+            <span class="chip">D 大调 · 100 BPM</span>
+            <span class="chip">九段曲式</span>
+            <span class="chip">代码合成</span>
+            <span class="chip">AAC 256 kbps</span>
+          </div>
+        </div>
+        <div class="player">
+          <div class="player-top">
+            <div class="disc" aria-hidden="true"></div>
+            <div><b>Companion of Languages</b><small>语伴 · 应用主题曲</small></div>
+          </div>
+          <audio controls preload="metadata" src="assets/audio/companion-of-languages.m4a">你的浏览器不支持音频播放。</audio>
+          <p class="player-note">在线试听 · 完整版 4 分 09 秒</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section class="section alt" id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">FAQ · 常见问题</p>
+        <h2 id="faq-title">你可能想知道的</h2>
+      </div>
+      <div class="faq">
+        <details class="qa" open>
+          <summary>语伴是免费的吗？</summary>
+          <p class="a">是。语伴免费且开源（MIT 协议），没有广告、没有内购，也不需要注册账号。</p>
+        </details>
+        <details class="qa">
+          <summary>在线试用的学习记录存在哪里？会不会丢？</summary>
+          <p class="a">存在<strong>当前浏览器的本地存储</strong>里，不需要登录、不会上传服务器；只要不清除这个网站的数据，下次打开还在。换浏览器或换设备时，在试用页顶部点「导出备份」得到一份 JSON 文件，到新设备点「导入备份」即可恢复。应用内「设置 → 数据」还有一套更短的存档码，可以复制粘贴迁移。</p>
+        </details>
+        <details class="qa">
+          <summary>在线试用和下载版有什么不一样？</summary>
+          <p class="a">内容一致：课程、测验、理科、编译器、主题曲都在。在线试用用手机版网页外壳，发音音频在后台按需加载，第一次打开需要下载约 55 MB，之后走浏览器缓存；下载版把资源装在本地，完全离线也能用。</p>
+        </details>
+        <details class="qa">
+          <summary>鸿蒙版什么时候能用？</summary>
+          <p class="a">还没敲定。鸿蒙 4.x 及以下可以直接安装 Android 版 APK；鸿蒙 NEXT（5.0+）不再兼容 APK，需要原生 HAP 版，方案定下来后会第一时间在官网和 Releases 上线。</p>
+        </details>
+        <details class="qa">
+          <summary>支持哪些系统？</summary>
+          <p class="a">Windows 10 / 11（64 位）、Android 7.0+，以及任何现代浏览器（Chrome / Edge / Safari / Firefox）——手机、平板、电脑都能打开在线试用。</p>
+        </details>
+        <details class="qa">
+          <summary>我的数据会被上传吗？</summary>
+          <p class="a">不会。学习进度、设置、存档只存在你的设备上。只有你在「语伴翻译」里使用在线翻译服务时，要翻译的文字才会发往对应的翻译服务；翻译服务的密钥也只保存在本机。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="index.html"><img src="assets/icon.png" alt="" width="34" height="34"><span>语伴 <small>YUBAN</small></span></a>
+        <p class="about">从零到会。离线优先的多语言学习应用，一个网页装下 80 门语言、6 门理科与一整个学习工具箱。</p>
+      </div>
+      <div>
+        <h4>产品</h4>
+        <ul>
+          <li><a href="#features">功能特性</a></li>
+          <li><a href="try.html">在线试用</a></li>
+          <li><a href="#download">下载安装</a></li>
+          <li><a href="#music">主题曲</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>资源</h4>
+        <ul>
+          <li><a href="https://github.com/WLC671/yuban" target="_blank" rel="noopener">GitHub</a></li>
+          <li><a href="https://gitee.com/wlc_flies/yuban" target="_blank" rel="noopener">Gitee</a></li>
+          <li><a href="https://github.com/WLC671/yuban/releases" target="_blank" rel="noopener">Releases</a></li>
+          <li><a href="https://github.com/WLC671/yuban/blob/main/CHANGELOG.md" target="_blank" rel="noopener">更新日志</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>下载</h4>
+        <ul>
+          <li><a href="https://gitee.com/wlc_flies/yuban/releases" target="_blank" rel="noopener">Windows 安装包</a></li>
+          <li><a href="https://gitee.com/wlc_flies/yuban/releases" target="_blank" rel="noopener">Android APK</a></li>
+          <li><a href="https://gitee.com/wlc_flies/yuban/releases" target="_blank" rel="noopener">全部版本</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="bottom">
+      <span>© 2026 语伴 Yuban · 版本 3.2（2026-12-27）</span>
+      <span>MIT License · 用 HTML 写成的学习宇宙</span>
+    </div>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="查看大图">
+  <button class="x" type="button" aria-label="关闭">×</button>
+  <img src="" alt="">
+  <p class="cap"></p>
+</div>
+
+<script src="assets/site.js"></script>
+</body>
+</html>
