@@ -220,27 +220,40 @@ def publish(tag, token, dry_run=False, update_notes=False):
         die("CHANGELOG.md 里没有 %s 的说明" % tag)
 
     code, rel = request_json("GET", "/repos/%s/%s/releases/tags/%s" % (OWNER, REPO, tag), token)
+    release_id = None
     if code == 200 and isinstance(rel, dict) and rel.get("id"):
-        print("· 发行版 %s 已存在（id %s）" % (tag, rel["id"]))
+        release_id = rel["id"]
+        print("· 发行版 %s 已存在（id %s）" % (tag, release_id))
         if update_notes:
-            code, rel = request_json("PATCH", "/repos/%s/%s/releases/%s" % (OWNER, REPO, rel["id"]),
-                                     token, {"name": "%s %s" % (brand_of(tag), tag.lstrip("v")), "body": notes})
+            # Gitee 的 PATCH 需要带齐 tag_name / target_commitish / prerelease，缺一个就 400
+            code, upd = request_json("PATCH", "/repos/%s/%s/releases/%s" % (OWNER, REPO, release_id),
+                                     token, {
+                                         "tag_name": tag,
+                                         "name": "%s %s" % (brand_of(tag), tag.lstrip("v")),
+                                         "body": notes,
+                                         "prerelease": False,
+                                         "target_commitish": "main",
+                                     })
             if code not in (200, 201):
-                print("  ! 更新说明失败：%s %s" % (code, rel.get("message")))
-    elif code == 404:
+                print("  ! 更新说明失败：%s %s" % (code, (upd or {}).get("message")))
+    elif code == 404 or (code == 200 and not rel):
+        # Gitee 对不存在的 tag 返回 HTTP 200 + 正文 null，按 404 处理
         code, rel = request_json("POST", "/repos/%s/%s/releases" % (OWNER, REPO), token, {
             "tag_name": tag,
             "name": "%s %s" % (brand_of(tag), tag.lstrip("v")),
             "body": notes,
             "prerelease": False,
+            "target_commitish": "main",
         })
         if code not in (200, 201):
-            die("建发行版 %s 失败：%s %s" % (tag, code, rel.get("message")))
+            die("建发行版 %s 失败：%s %s" % (tag, code, (rel or {}).get("message")))
+        release_id = rel.get("id")
         print("✓ 已创建发行版 %s（tag %s）" % (tag, rel.get("tag_name", tag)))
     else:
-        die("查询发行版 %s 失败：%s %s" % (tag, code, rel.get("message")))
+        die("查询发行版 %s 失败：%s %s" % (tag, code, (rel or {}).get("message")))
 
-    release_id = rel["id"]
+    if not release_id:
+        die("发行版 %s 没有拿到 id，无法上传附件" % tag)
     code, existing = request_json("GET", "/repos/%s/%s/releases/%s/attach_files" % (OWNER, REPO, release_id), token)
     have = {a.get("name") for a in existing} if isinstance(existing, list) else set()
 
