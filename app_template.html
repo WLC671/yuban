@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>语伴 · 从零到会</title>
+<title>百语匣 · 从零到会</title>
 <link rel="icon" id="appFavicon16" type="image/png" sizes="16x16" href="__APP_ICON__">
 <link rel="icon" id="appFavicon" type="image/png" sizes="32x32" href="__APP_ICON__">
 <link rel="icon" id="appFavicon48" type="image/png" sizes="48x48" href="__APP_ICON__">
@@ -193,7 +193,37 @@ html[data-vert="1"] .g-tok,html[data-vert="1"] .g-toks{font-family:"Yuban Mongol
 .act-block.sci-block{background:rgba(29,78,216,.06);border-color:rgba(29,78,216,.35);}
 .act-tag.sci{background:linear-gradient(135deg,#1d4ed8,#38bdf8);}
 .badge.math,.brand .logo.math{background:linear-gradient(135deg,#1d4ed8,#38bdf8);}
+/* 3.2：理科扩科 + 活动理科（小学科学 / 地理）*/
+.act-block.actsci-block{background:rgba(14,116,144,.06);border-color:rgba(14,116,144,.35);}
+.act-tag.actsci{background:linear-gradient(135deg,#0e7490,#22d3ee);}
+.sci-block .lang-grid{grid-template-columns:repeat(4,minmax(0,1fr));}
+.sci-block .lang-card .en,.actsci-block .lang-card .en{white-space:normal;line-height:1.35;}
+.badge.phy,.brand .logo.phy{background:linear-gradient(135deg,#4338ca,#818cf8);}
+.badge.chem,.brand .logo.chem{background:linear-gradient(135deg,#b45309,#fbbf24);}
+.badge.bio,.brand .logo.bio{background:linear-gradient(135deg,#15803d,#4ade80);}
+.badge.sci,.brand .logo.sci{background:linear-gradient(135deg,#0e7490,#22d3ee);}
+.badge.geo,.brand .logo.geo{background:linear-gradient(135deg,#6d28d9,#a78bfa);}
+.card-tag.phy{background:rgba(67,56,202,.1);color:#4338ca;border-color:rgba(67,56,202,.3);}
+.card-tag.chem{background:rgba(180,83,9,.1);color:#b45309;border-color:rgba(180,83,9,.3);}
+.card-tag.bio{background:rgba(21,128,61,.1);color:#15803d;border-color:rgba(21,128,61,.3);}
+.card-tag.sci{background:rgba(14,116,144,.1);color:#0e7490;border-color:rgba(14,116,144,.3);}
+.card-tag.geo{background:rgba(109,40,217,.1);color:#6d28d9;border-color:rgba(109,40,217,.3);}
 .lang-card.sci-card .badge{font-size:1.15rem;}
+/* 3.3：编程栏（Python / C++）—— 独立区块，卡片带「练习」入口 */
+.act-block.code-block{background:rgba(190,24,93,.05);border-color:rgba(190,24,93,.32);}
+.act-tag.code{background:linear-gradient(135deg,#be185d,#fb7185);}
+.code-block .lang-grid{grid-template-columns:repeat(4,minmax(0,1fr));}
+.code-block .lang-card .en{white-space:normal;line-height:1.35;}
+.badge.py,.brand .logo.py{background:linear-gradient(135deg,#2563eb,#60a5fa);}
+.badge.cpp,.brand .logo.cpp{background:linear-gradient(135deg,#0e7490,#22d3ee);}
+.card-tag.py{background:rgba(37,99,235,.1);color:#2563eb;border-color:rgba(37,99,235,.3);}
+.card-tag.cpp{background:rgba(14,116,144,.1);color:#0e7490;border-color:rgba(14,116,144,.3);}
+.lang-card.code-card{position:relative;cursor:pointer;}
+.lang-card.code-card .code-practice{display:inline-block;margin-top:9px;font-size:.78rem;font-weight:700;
+  color:#fff;background:linear-gradient(135deg,#be185d,#fb7185);padding:5px 12px;border-radius:999px;letter-spacing:.3px;
+  transition:filter .15s,transform .15s;}
+.lang-card.code-card .code-practice:hover{filter:brightness(1.08);transform:translateY(-1px);}
+.lang-card.code-card .code-practice:active{transform:translateY(0);}
 /* 3.1：文言文深研阅读页 */
 .card-tag.wy{background:rgba(180,83,9,.12);color:var(--amber,#b45309);border-color:rgba(180,83,9,.35);}
 .card-tag.math{background:rgba(29,78,216,.1);color:#1d4ed8;border-color:rgba(29,78,216,.3);}
@@ -328,7 +358,8 @@ html[data-vert="1"] .g-tok,html[data-vert="1"] .g-toks{font-family:"Yuban Mongol
 .modal-head h2{margin:0;font-size:1.2rem;}.modal-body{padding:8px 24px 24px;}
 .set-section{margin-top:20px;}.set-section h3{font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin:0 0 8px;}
 .set-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--border);}
-.set-row:last-child{border-bottom:none;}.set-row .label{font-weight:600;}.set-row .desc{font-size:.78rem;color:var(--muted);}
+.set-row:last-child{border-bottom:none;}.set-row .btn{flex:none;white-space:nowrap;}.set-row .label{font-weight:600;}.set-row .desc{font-size:.78rem;color:var(--muted);}
+.set-select{flex:none;padding:8px 10px;border:1.5px solid var(--border);border-radius:10px;background:var(--card2);color:var(--text);font-size:.85rem;font-family:inherit;}
 .segment{display:flex;background:var(--card2);border-radius:10px;padding:3px;flex-wrap:wrap;}
 .segment button{border:none;background:transparent;color:var(--muted);padding:6px 11px;border-radius:8px;font-size:.84rem;font-weight:600;}
 .segment button.active{background:var(--primary);color:#fff;}
@@ -516,7 +547,7 @@ html[data-vert="1"] .g-tok,html[data-vert="1"] .g-toks{font-family:"Yuban Mongol
 .tool-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:18px;margin-bottom:14px;}
 .tool-card .tc-t{font-weight:800;font-size:1rem;margin:0 0 4px;}
 .tool-card .tc-s{color:var(--muted);font-size:.78rem;margin:0 0 12px;}
-/* 语伴翻译 */
+/* 百语匣翻译 */
 .tr-card{max-width:760px;}
 .tr-langs{display:flex;align-items:flex-end;gap:10px;margin-bottom:12px;flex-wrap:wrap;}
 .tr-lang{flex:1;min-width:180px;display:flex;flex-direction:column;gap:5px;}
@@ -598,6 +629,49 @@ html[data-vert="1"] .g-tok,html[data-vert="1"] .g-toks{font-family:"Yuban Mongol
 .alpha-cell .f{font-size:1.3rem;font-weight:800;line-height:1.25;}
 .alpha-cell .p{font-size:.74rem;color:var(--primary);font-weight:700;}
 .alpha-sub{font-size:.8rem;color:var(--muted);font-weight:800;letter-spacing:.5px;margin:12px 0 6px;}
+/* ===== 3.2：编译器 ===== */
+.cmp-card{max-width:860px;}
+.cmp-topbar{display:flex;align-items:center;gap:9px;margin-bottom:12px;flex-wrap:wrap;}
+.cmp-langlabel{font-size:.82rem;font-weight:700;color:var(--muted);}
+.cmp-topbar .set-select{flex:none;padding:7px 10px;border:1.5px solid var(--border);border-radius:10px;background:var(--card2);color:var(--text);font-size:.86rem;font-family:inherit;}
+.cmp-topbar .btn{margin-left:auto;}
+.cmp-help{background:var(--soft);border-radius:12px;padding:12px 13px;margin-bottom:12px;max-height:340px;overflow:auto;}
+.cmp-help-head{font-size:.72rem;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:var(--muted);margin-bottom:9px;}
+.cmp-help-item{padding:9px 0;border-bottom:1px solid var(--border);font-size:.86rem;line-height:1.55;}
+.cmp-help-item:last-child{border-bottom:none;}
+.cmp-help-item b{display:block;font-size:.92rem;margin-bottom:2px;color:var(--primary);}
+.cmp-help-item span{color:var(--text);}
+.cmp-help-item em{display:block;margin-top:4px;font-style:normal;font-size:.78rem;color:var(--muted);}
+.cmp-help-code{margin:7px 0 0;padding:9px 11px;background:var(--card2);border:1px solid var(--border);border-radius:9px;
+  font-family:"Cascadia Mono","SF Mono",Consolas,"Noto Sans Mono CJK SC","Courier New",monospace;
+  font-size:.82rem;line-height:1.55;white-space:pre-wrap;word-break:break-word;color:var(--text);}
+.cmp-chips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px;}
+.cmp-chip{border:1.5px solid var(--border);background:var(--card);color:var(--text);border-radius:10px;padding:6px 11px;
+  font-size:.82rem;font-weight:700;transition:.14s;white-space:nowrap;}
+.cmp-chip:hover{border-color:var(--primary);color:var(--primary);}
+.cmp-chip.active{background:var(--primary);border-color:var(--primary);color:#fff;}
+.cmp-lesson{background:var(--soft);border-radius:12px;padding:11px 13px;margin-bottom:12px;font-size:.86rem;line-height:1.55;}
+.cmp-lesson b{display:block;font-size:.94rem;margin-bottom:2px;color:var(--primary);}
+.cmp-lesson span{color:var(--text);}
+.cmp-lesson em{display:block;margin-top:5px;font-style:normal;font-size:.78rem;color:var(--muted);}
+.cmp-editor{display:block;width:100%;box-sizing:border-box;height:clamp(210px,34vh,380px);resize:vertical;
+  padding:13px 14px;border:1.5px solid var(--border);border-radius:12px;background:var(--card2);color:var(--text);
+  font-family:"Cascadia Mono","SF Mono",Consolas,"Noto Sans Mono CJK SC","Courier New",monospace;
+  font-size:.94rem;line-height:1.6;tab-size:4;-moz-tab-size:4;white-space:pre;overflow:auto;
+  -webkit-text-size-adjust:100%;caret-color:var(--primary);}
+.cmp-editor:focus{outline:none;border-color:var(--primary);}
+.cmp-bar{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:11px;}
+.cmp-bar .btn{min-width:96px;justify-content:center;}
+.cmp-scroll{font-size:.76rem;color:var(--muted);margin-left:auto;}
+.cmp-outwrap{margin-top:14px;border:1px solid var(--border);border-radius:12px;background:var(--card2);overflow:hidden;}
+.cmp-outhead{font-size:.72rem;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:var(--muted);
+  padding:8px 13px;border-bottom:1px solid var(--border);}
+.cmp-out{margin:0;padding:12px 14px;font-family:"Cascadia Mono","SF Mono",Consolas,"Noto Sans Mono CJK SC","Courier New",monospace;
+  font-size:.9rem;line-height:1.6;white-space:pre-wrap;word-break:break-word;min-height:52px;max-height:300px;overflow:auto;color:var(--text);}
+.cmp-out .cmp-ok{color:var(--text);}
+.cmp-out .cmp-err{color:var(--red);font-weight:600;}
+.cmp-out .cmp-muted{color:var(--muted);}
+.cmp-tip{margin-top:10px;font-size:.76rem;color:var(--muted);line-height:1.5;}
 @media(max-width:640px){
   .win{grid-template-columns:1fr;min-height:0;}
   .win-nav{flex-direction:row;overflow-x:auto;border-right:none;border-bottom:1px solid var(--border);padding:8px;}
@@ -614,6 +688,26 @@ html[data-vert="1"] .g-tok,html[data-vert="1"] .g-toks{font-family:"Yuban Mongol
   .py-cell .s{font-size:.82rem;}
   .py-cell .c{font-size:.92rem;}
   .tool-card .tc-t{font-size:.94rem;}
+  .cmp-card{max-width:none;}
+  .cmp-editor{height:230px;min-height:170px;font-size:.86rem;padding:11px 12px;}
+  .cmp-out{font-size:.84rem;max-height:230px;padding:11px 12px;}
+  .cmp-bar{gap:7px;}
+  .cmp-bar .btn{flex:1 1 auto;min-width:0;min-height:44px;padding:10px 12px;}
+  .cmp-chip{display:inline-flex;align-items:center;min-height:38px;padding:7px 12px;}
+  .cmp-scroll{flex:1 1 100%;margin-left:0;}
+  .sci-block .lang-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .code-block .lang-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+}
+@media(max-width:430px){
+  .cmp-chips{gap:6px;}
+  .cmp-chip{padding:6px 10px;font-size:.78rem;border-radius:9px;min-height:36px;}
+  .cmp-lesson{padding:9px 11px;font-size:.8rem;border-radius:10px;}
+  .cmp-lesson b{font-size:.88rem;}
+  .cmp-editor{height:200px;font-size:.8rem;line-height:1.55;border-radius:10px;}
+  .cmp-out{font-size:.78rem;max-height:200px;}
+  .cmp-outhead{padding:7px 11px;font-size:.68rem;}
+  .cmp-bar .btn{font-size:.86rem;padding:9px 10px;min-height:44px;}
+  .cmp-editor{font-size:.82rem;}
 }
 </style>
 </head>
@@ -636,11 +730,13 @@ const ACTIVITY_SOON = __SOON__;     // 之后陆续上线的活动语言
 const FONTS = __FONTS__;            // 内嵌可选字体
 const BG = __BG__;                  // 内嵌背景图（data URI）
 const TOOLS = __TOOLS__;            // 工具页数据：五十音 / 拼音表 / 音标 / 字母表
-const DICT = __DICT__;              // 语伴翻译 · 离线词典（原文 -> 中英释义）
+const DICT = __DICT__;              // 百语匣翻译 · 离线词典（原文 -> 中英释义）
+const PROPER_NOUNS = __PROPER_NOUNS__;   // 3.2：内置专有名词对照表（地名/人名/机构名 -> 权威中文译名）
 const VERSION = "__VERSION__";
+const THEME_AUDIO = __THEME_AUDIO__;   // 3.2：应用主题曲（桌面端内嵌 data URI，移动端为 audio/theme.m4a）
 const APP_ICON_DEFAULT = __APP_ICON__;     // 3.1：默认应用图标（原品牌图标，data URI）
 const ICON_COLORS = __ICON_COLORS__;        // 3.1：各语言徽章主题色 [起色, 止色]，构建时从 CSS 提取
-/* 图标文字（母语）候选：空=「语伴」；其余覆盖应用内全部语言（简繁变体 + 80 门语言），
+/* 图标文字（母语）候选：空=「语」；其余覆盖应用内全部语言（简繁变体 + 80 门语言），
    让每种语言、每个国家的人都能在图标上看到自己的母语写法 */
 const ICON_TEXTS = ['','zh-CN','zh-TW','zh-SG'].concat(Object.keys(LOGOS).filter(function(k){return k!=='zh';}));
 /* 3.1 追加的 30 门语言：语言列表卡片上打「新」标记，方便老用户发现 */
@@ -649,7 +745,7 @@ const ICON_DEFAULT_COLORS = ['#6366f1','#a855f7'];                           // 
 
 const DEFAULT={native:null,target:null,theme:'light',fontSize:'normal',font:'default',bg:'',autoSpeak:true,rate:'normal',goal:30,
   streak:{count:0,last:''},daily:{date:'',cards:0},unit:0,data:{},trBdAppId:'',trBdKey:'',
-  trOfflineFirst:false,trAzKey:'',trAzRegion:'',trLibreUrl:'',trLibreKey:'',iconLang:'',iconColor:''};
+  trOfflineFirst:false,trAzKey:'',trAzRegion:'',trLibreUrl:'',trLibreKey:'',iconLang:'',iconColor:'',updateSource:'gitee'};
 
 function ymd(d){const x=new Date(d);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');}
 
@@ -679,7 +775,8 @@ function normalize(raw){
   if(!s.data||typeof s.data!=='object')s.data={};
   if(!NATIVE_LANGS.includes(s.native))s.native=null;
   /* 2.1：母语也可以当目标语学（只开深研两档），所以这里不再清掉 target===native */
-  if(s.target&&!LANGS[s.target]&&s.target!=='math')s.target=null;
+  /* 3.2：理科课程（math / phy / chem / bio / sci / geo）也在 COURSES 里，一并认作合法目标 */
+  if(s.target&&!LANGS[s.target]&&!isScience(s.target))s.target=null;
   if(!['light','dark','system'].includes(s.theme))s.theme='light';
   if(!['small','normal','large','xlarge'].includes(s.fontSize))s.fontSize='normal';
   if(s.font!=='default'&&!FONTS[s.font])s.font='default';
@@ -688,6 +785,7 @@ function normalize(raw){
   if(s.appIcon&&!s.iconColor&&ICON_COLORS[s.appIcon])s.iconColor=s.appIcon;
   if(s.iconLang==null||ICON_TEXTS.indexOf(s.iconLang)<0)s.iconLang='';
   if(s.iconColor&&!ICON_COLORS[s.iconColor])s.iconColor='';
+  if(!['gitee','github'].includes(s.updateSource))s.updateSource='gitee';
   return s;
 }
 function load(){
@@ -774,6 +872,12 @@ let trFromLang=null, trToLang=null;      // 翻译页源/目标语言（null 时
 let trInput='', trResult=null, trSource=null;  // 翻译输入 / 结果 / 来源标记
 let trApiNote='';         // 联网服务未生效的原因（密钥不对/超额等），显示在结果下方
 let trOffNote='';         // 离线提示：'net'=无网络临时切离线；'pref'=用户开了离线优先
+/* 3.2：编译器（翻译旁边）与主题曲播放 */
+/* 3.2 修订：自由编译 —— 打开即空白编辑区，语言可切换（Python / C++），
+   示例代码与教程 chips 移除，改为可展开的帮助抽屉 */
+let cmpLang='py', cmpCode='', cmpOut='', cmpRan=false, cmpErr=false, cmpHelpOpen=false;
+let themeAudio=null, themePlaying=false, themeVolTarget=0.55, themeFadeTimer=null;
+const THEME_VOL=0.55, THEME_DUCK=0.16;
 let levelIdx=0;
 let cardIdx=0;
 let quiz=null;
@@ -807,7 +911,8 @@ function uiBase(){const L=String(uiLang());return L.indexOf('zh')===0?'zh':L;}
 function nativeCourse(k){return (k==='zh-CN'||k==='zh-TW'||k==='zh-SG')?'zh':k;}
 function nativeMeta(k){return NATIVE_META[k]||LANGS[k]||{autonym:k,badge:'?',en:''};}
 /* 3.1：理科（数学）不是界面语言、也不在 LANGS 里；显示名单独取 */
-function langLabel(k){if(k==='math')return t('mathName');return (LANGS[k]&&LANGS[k].autonym)||(COURSES[k]&&COURSES[k].name)||k;}
+/* 3.2：物理 / 化学 / 生物 / 小学科学 / 地理 同理，各自带 nameKey */
+function langLabel(k){const c=COURSES[k];if(c&&c.science)return t(c.nameKey||'mathName');return (LANGS[k]&&LANGS[k].autonym)||(c&&c.name)||k;}
 function isScience(k){return !!(COURSES[k]&&COURSES[k].science);}
 function isPseudo(k){return PSEUDO.indexOf(k)>=0;}
 function t(key,vars){
@@ -848,6 +953,107 @@ function faceHTML(item){return item.ruby||esc(item.f);}
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 function toast(msg){let el=document.getElementById('toast');if(!el){el=document.createElement('div');el.id='toast';el.className='toast';document.body.appendChild(el);}el.textContent=msg;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2300);}
 
+/* ===== 3.2：应用主题曲（设置 → 关于）=====
+   播放/暂停由用户点按钮决定；进入学习卡片（study / quiz）时自动压低音量，
+   打开设置面板时不压低，方便试听。音量平滑过渡，不突兀。 */
+function themeEl(){
+  if(themeAudio)return themeAudio;
+  if(!THEME_AUDIO)return null;
+  try{
+    themeAudio=new Audio(THEME_AUDIO);
+    themeAudio.loop=true;
+    themeAudio.preload='none';
+    themeAudio.volume=THEME_VOL;
+    themeAudio.addEventListener('play',()=>{themePlaying=true;});
+    themeAudio.addEventListener('pause',()=>{themePlaying=false;});
+  }catch(e){themeAudio=null;}
+  return themeAudio;
+}
+function themeDuckWanted(){
+  return !settingsOpen&&(view==='study'||view==='quiz');
+}
+function themeTargetVol(){return themeDuckWanted()?THEME_DUCK:THEME_VOL;}
+function applyThemeVolume(){
+  if(!themeAudio)return;
+  const want=themeTargetVol();
+  if(want===themeVolTarget)return;
+  themeVolTarget=want;
+  clearInterval(themeFadeTimer);
+  themeFadeTimer=setInterval(function(){
+    if(!themeAudio){clearInterval(themeFadeTimer);return;}
+    const cur=themeAudio.volume,diff=want-cur;
+    if(Math.abs(diff)<0.012){themeAudio.volume=want;clearInterval(themeFadeTimer);return;}
+    themeAudio.volume=Math.max(0,Math.min(1,cur+diff*0.22));
+  },40);
+}
+
+/* ===== 3.2：检查更新（每次打开检查一次；Gitee 优先，可选 GitHub）=====
+   启动时用 sessionStorage 记「本次会话已检查」，打开后不再重复检查；
+   关掉重开（新会话）会再查一次。中国大陆用户默认走 Gitee，海外可选 GitHub。 */
+const UPDATE_SESSION_KEY='yuban_upd_checked';
+function updVersionCmp(a,b){
+  /* 语义化版本比较：把 "3.2" / "v3.2" / "3.1.0" 都拆成数字段逐段比较 */
+  function parts(s){return String(s||'').replace(/^[vV]/,'').split(/[.\-_]/).map(function(x){const n=parseInt(x,10);return isNaN(n)?0:n;});}
+  const A=parts(a),B=parts(b),L=Math.max(A.length,B.length);
+  for(let i=0;i<L;i++){const x=A[i]||0,y=B[i]||0;if(x!==y)return x>y?1:-1;}
+  return 0;
+}
+function updFetchLatest(){
+  /* 返回 Promise<{tag,url}> 或 null；按 updateSource 选 Gitee / GitHub */
+  const src=state.updateSource||'gitee';
+  const giteeUrl='https://gitee.com/api/v5/repos/wlc_flies/yuban/releases?per_page=20';
+  const githubUrl='https://api.github.com/repos/WLC671/yuban/releases?per_page=20';
+  const url=src==='github'?githubUrl:giteeUrl;
+  const ac=new AbortController();const tm=setTimeout(function(){ac.abort();},8000);
+  return fetch(url,{signal:ac.signal}).then(function(r){
+    clearTimeout(tm);
+    if(!r.ok)return null;
+    return r.json();
+  }).then(function(arr){
+    if(!Array.isArray(arr)||!arr.length)return null;
+    /* 挑 tag 版本号最大的正式版（跳过 prerelease） */
+    let best=null,bestVer=null;
+    for(const rel of arr){
+      const tag=rel&&rel.tag_name;
+      if(!tag)continue;
+      if(rel.prerelease)continue;
+      if(!best||updVersionCmp(tag,bestVer)>0){best=rel;bestVer=tag;}
+    }
+    if(!best)return null;
+    let dl='';
+    try{
+      const a=(best.assets&&best.assets[0])||{};
+      dl=a.browser_download_url||best.html_url||'';
+    }catch(e){}
+    return {tag:best.tag_name,url:dl||best.html_url||''};
+  }).catch(function(){return null;});
+}
+function updCheck(auto){
+  /* auto=true 表示启动自动检查（静默、不弹「已是最新」）；false 是用户手动点按钮 */
+  try{window.sessionStorage.setItem(UPDATE_SESSION_KEY,'1');}catch(e){}
+  const src=state.updateSource||'gitee';
+  const srcName=(src==='github')?'GitHub':'Gitee';
+  if(!auto)toast(t('updateChecking'));
+  updFetchLatest().then(function(info){
+    if(!info){if(!auto)toast(t('updateFail'));return;}
+    const cmp=updVersionCmp(info.tag,VERSION);
+    if(cmp>0){
+      /* 有更新：弹确认，跳转下载页（站内 releases 或 html_url） */
+      const msg=t('updateFound',{v:info.tag});
+      if(confirm(msg+'\n\n'+srcName)){
+        let u=info.url;
+        if(!u){u=src==='github'
+          ?'https://github.com/WLC671/yuban/releases'
+          :'https://gitee.com/wlc_flies/yuban/releases';}
+        try{window.open(u,'_blank');}catch(e){}
+      }
+    }else if(!auto){
+      toast(t('updateLatest'));
+    }
+  });
+}
+function updAlreadyChecked(){try{return window.sessionStorage.getItem(UPDATE_SESSION_KEY)==='1';}catch(e){return false;}}
+
 /* ===== 阶段 =====
    2.1 模型：stages = 普通阶段数（含最后的「特级大师」），deepStages = 末尾 2 个深研阶段
    （「上帝」「上帝以上」），每个深研阶段的关卡数是普通阶段的 2 倍。
@@ -872,7 +1078,7 @@ function stageKey(s){
 }
 function stageName(s){
   const c=COURSES[state.target]||{};
-  if(c.science)return (c.grades&&c.grades[s||0]&&c.grades[s||0].name)||t('mathName');
+  if(c.science)return (c.grades&&c.grades[s||0]&&c.grades[s||0].name)||t(c.nameKey||'mathName');
   return t(stageKey(s));
 }
 function stageDesc(s){
@@ -995,7 +1201,7 @@ function applyLook(){
 }
 /* ===== 3.1 修订：应用图标（个性化）=====
    软件外部显示的应用图标由两个独立选项决定：
-     ① 图标文字（母语）：默认「语伴」，或换成其他语言写法的品牌名（LOGOS）
+     ① 图标文字（母语）：默认「语」，或换成其他语言写法的品牌名（LOGOS）
      ② 主题色：默认品牌紫，或任选一门语言的主题色 —— 图标底色与应用内主色一起变
    图标用 canvas 现画：渐变圆角方块 + 白色文字（文字不随主题色变化）。
    桌面端写 <link rel="icon">；Android 通过原生桥 window.YubanIcon.setIcon(lang,color)
@@ -1005,8 +1211,8 @@ function _hex2rgb(h){h=String(h||'').replace('#','');if(h.length===3)h=h[0]+h[0]
 function _mixHex(a,b,t){const A=_hex2rgb(a),B=_hex2rgb(b);
   return '#'+[0,1,2].map(function(i){return Math.round(A[i]+(B[i]-A[i])*t).toString(16).padStart(2,'0');}).join('');}
 function _hexA(h,al){const A=_hex2rgb(h);return 'rgba('+A[0]+','+A[1]+','+A[2]+','+al+')';}
-const ICON_TEXT_VARIANTS={'zh-CN':'语伴','zh-TW':'語伴','zh-SG':'语伴'};
-function iconTextOf(code){return code?((ICON_TEXT_VARIANTS[code])||(LOGOS&&LOGOS[code])||'语伴'):'语伴';}
+const ICON_TEXT_VARIANTS={'zh-CN':'语','zh-TW':'語','zh-SG':'语'};
+function iconTextOf(code){return code?((ICON_TEXT_VARIANTS[code])||(LOGOS&&LOGOS[code])||'语'):'语';}
 function iconColorOf(code){return (code&&ICON_COLORS[code])?ICON_COLORS[code]:ICON_DEFAULT_COLORS;}
 /* 主题色去重：同一种渐变只列第一个语言，避免 80 门语言刷屏 */
 function iconColorList(){
@@ -1133,8 +1339,10 @@ function render(){
   else if(view==='result')html=screenResult();
   if(view==='tools')html=screenTools();
   if(view==='translate')html=screenTranslate();
+  if(view==='compiler')html=screenCompiler();
   app.innerHTML=html+(settingsOpen?settingsHTML():'')+(saveModal?saveModalHTML():'');
   applyTheme();applyLook();
+  applyThemeVolume();          // 3.2：进入卡片 / 退出卡片时平滑调节主题曲音量
   document.documentElement.lang=uiLang();
   document.documentElement.setAttribute('data-vert',(state.target&&LANGS[state.target]&&LANGS[state.target].vert)?'1':'0');
   document.documentElement.dir='ltr';
@@ -1142,9 +1350,11 @@ function render(){
   if(settingsOpen){const m=document.querySelector('.modal');if(m)m.scrollTop=modalScroll;}
   window.scrollTo(0,winScroll);
 }
+/* 3.3 改名：顶栏品牌字样用「百语匣」；图标文字仍取 LOGOS/ICON_TEXT_VARIANTS 的首字「语」，图标不变 */
+const BRAND_LOGOS={'zh':'百语匣','yue':'百語匣','sh':'百语匣','sc':'百语匣','nan':'百语匣','hak':'百语匣','teo':'百语匣','wz':'百语匣','nt':'百语匣'};
 function logoInfo(){
   const lg=(state.target&&LOGOS[state.target])?state.target:uiLang();
-  const txt=LOGOS[lg]||t('logo');
+  const txt=BRAND_LOGOS[lg]||LOGOS[lg]||t('logo');
   const n=Array.from(txt).length;
   return {lang:lg,txt:txt,cls:n<=1?'one':(n<=2?'two':'many')};
 }
@@ -1159,6 +1369,7 @@ function topbar(showMap){
     (ADMIN?'<span class="admin-tag">'+esc(t('adminTag'))+'</span>':'')+
     (showMap?'<button class="btn sm ghost" data-action="go-map">'+esc(t('navMap'))+'</button>':'')+
     '<button class="btn sm" data-action="open-translate">'+esc(t('translateTitle'))+'</button>'+
+    '<button class="btn sm" data-action="open-compiler">'+esc(t('compilerTitle'))+'</button>'+
     '<button class="btn sm" data-action="open-tools">'+esc(t('navTools'))+'</button>'+
     '<button class="btn sm ghost" data-action="toggle-theme">'+esc(t(darkNow?'themeLight':'themeDark'))+'</button>'+
     '<button class="btn sm" data-action="open-settings">'+esc(t('settings'))+'</button></div></div>';
@@ -1172,7 +1383,7 @@ function langSub(k){
 }
 function courseRange(k){
   const c=COURSES[k]||{};
-  if(c.science)return t('mathRange');
+  if(c.science)return t(c.rangeKey||'mathRange');
   return t('stageRange',{s:c.totalStages||c.stages||5,u:(c.unitTopics||[]).length});
 }
 function langCard(k,sub){
@@ -1200,20 +1411,47 @@ function screenTarget(){
       '<p class="act-soon">'+esc(t('comingSoon'))+' '+ACTIVITY_SOON.map(esc).join(' · ')+'</p></div>';
   }
   /* 3.1：理科（数学）独立一栏，夹在正式语言与活动语言中间 */
+  /* 3.2：理科栏放 数学 / 物理 / 化学 / 生物；活动语言下方再开一栏「活动理科」放 小学科学 / 地理 */
+  /* 3.3：编程（Python / C++）是平级独立课程，另开「编程」一栏，卡片带「练习」跳编译器 */
+  const sciKeys=Object.keys(COURSES).filter(k=>COURSES[k].science&&!COURSES[k].activity&&!COURSES[k].coding);
+  const sciActKeys=Object.keys(COURSES).filter(k=>COURSES[k].science&&COURSES[k].activity&&!COURSES[k].coding);
+  const sciCard=function(k){const c=COURSES[k];
+    return '<button class="lang-card sci-card" data-action="pick-sci" data-sci="'+k+'"><div class="badge '+k+'">'+esc(c.icon||'∑')+'</div>'+
+      '<div class="lc-body"><div class="name-row"><div class="name">'+esc(langLabel(k))+'</div></div>'+
+      '<div class="en">'+esc(courseRange(k))+'</div></div></button>';};
   let sciHtml='';
-  if(COURSES.math){
+  if(sciKeys.length){
     sciHtml='<div class="act-block sci-block"><div class="act-head"><span class="act-tag sci">'+esc(t('scienceTag'))+'</span>'+
       '<span class="act-title">'+esc(t('scienceSection'))+'</span></div>'+
       '<p class="act-note">'+esc(t('scienceNote'))+'</p>'+
-      '<div class="lang-grid"><button class="lang-card sci-card" data-action="pick-math"><div class="badge math">∑</div>'+
-      '<div class="lc-body"><div class="name-row"><div class="name">'+esc(t('mathName'))+'</div></div>'+
-      '<div class="en">'+esc(t('mathRange'))+'</div></div></button></div></div>';
+      '<div class="lang-grid">'+sciKeys.map(sciCard).join('')+'</div></div>';
+  }
+  let actSciHtml='';
+  if(sciActKeys.length){
+    actSciHtml='<div class="act-block actsci-block"><div class="act-head"><span class="act-tag actsci">'+esc(t('actSciTag'))+'</span>'+
+      '<span class="act-title">'+esc(t('actSciSection'))+'</span></div>'+
+      '<p class="act-note">'+esc(t('actSciNote'))+'</p>'+
+      '<div class="lang-grid">'+sciActKeys.map(sciCard).join('')+'</div></div>';
+  }
+  /* 3.3：编程栏 —— Python / C++ 各一张卡，点卡片进课程、点「练习」进编译器 */
+  const codeKeys=Object.keys(COURSES).filter(k=>COURSES[k].coding);
+  const codeCard=function(k){const c=COURSES[k];
+    return '<button class="lang-card sci-card code-card" data-action="pick-sci" data-sci="'+k+'"><div class="badge '+k+'">'+esc(c.icon||'</>')+'</div>'+
+      '<div class="lc-body"><div class="name-row"><div class="name">'+esc(langLabel(k))+'</div></div>'+
+      '<div class="en">'+esc(courseRange(k))+'</div></div>'+
+      '<span class="code-practice" data-action="open-code" data-lang="'+k+'" data-stop="1">'+esc(t('codePractice'))+'</span></button>';};
+  let codeHtml='';
+  if(codeKeys.length){
+    codeHtml='<div class="act-block code-block"><div class="act-head"><span class="act-tag code">'+esc(t('codeTag'))+'</span>'+
+      '<span class="act-title">'+esc(t('codeSection'))+'</span></div>'+
+      '<p class="act-note">'+esc(t('codeNote'))+'</p>'+
+      '<div class="lang-grid">'+codeKeys.map(codeCard).join('')+'</div></div>';
   }
   return '<div class="wrap"><div class="center-screen"><div class="step-dots"><i class="on"></i><i class="on"></i><i></i></div>'+
     '<h1>'+esc(t('targetQ'))+'</h1><p class="sub">'+esc(t('targetSub'))+'</p>'+
     '<div class="lang-grid">'+main.map(k=>langCard(k,subOf(k))).join('')+'</div>'+
     '<p class="soon-note">'+esc(t('moreDialectsSoon'))+'</p>'+
-    sciHtml+actHtml+'</div></div>';
+    codeHtml+sciHtml+actHtml+actSciHtml+'</div></div>';
 }
 function screenMathStage(c){
   const lang=state.target,d=state.data[lang]||{},chosen=(d.stage!==undefined);
@@ -1223,7 +1461,7 @@ function screenMathStage(c){
     const ptxt=done>0?t('stageDone',{n:done,t:R.len}):t('stageNew');
     const preview=c.levels.slice(R.start,R.end).map(function(l){return (l.title||'').replace(/^\d+[.、]\s*/,'');}).slice(0,3).join(' · ');
     rows+='<button class="stage-card '+(d.stage===s?'active':'')+'" data-action="pick-stage" data-s="'+s+'">'+
-      '<div class="lv"><div class="n">'+esc(g.short)+'</div><div class="cefr">'+esc(t('mathCardTag'))+'</div></div>'+
+      '<div class="lv"><div class="n">'+esc(g.short)+'</div><div class="cefr">'+esc(t(c.tagKey||'mathCardTag'))+'</div></div>'+
       '<div class="body"><div class="t">'+esc(g.name)+'</div>'+
       '<div class="d">'+esc(g.desc)+'</div>'+
       '<div class="meta"><span class="tp">'+esc(preview)+'</span>'+
@@ -1231,7 +1469,7 @@ function screenMathStage(c){
   }
   return '<div class="wrap">'+(chosen?topbar(true):'')+
     '<div class="center-screen"><div class="step-dots"><i class="on"></i><i class="on"></i><i class="on"></i></div>'+
-    '<h1>'+esc(t('mathStageQ'))+'</h1><p class="sub">'+esc(t('mathStageSub'))+'</p>'+
+    '<h1>'+esc(t(c.stageQKey||'mathStageQ'))+'</h1><p class="sub">'+esc(t(c.stageSubKey||'mathStageSub'))+'</p>'+
     '<div class="stage-list">'+rows+'</div></div></div>';
 }
 function screenStage(){
@@ -1431,7 +1669,8 @@ function screenStudy(){
     /* 文言文浅出：字里行间自带复习，不显示「复习/新词」标签 */
     tags='<div class="tags"><span class="card-tag wy">'+esc(t('wyCardTag'))+'</span></div>';
   }else if(COURSES[state.target].science){
-    tags='<div class="tags"><span class="card-tag math">'+esc(t('mathCardTag'))+'</span></div>';
+    const _sc=COURSES[state.target];
+    tags='<div class="tags"><span class="card-tag '+esc(_sc.tagClass||'math')+'">'+esc(t(_sc.tagKey||'mathCardTag'))+'</span></div>';
   }else{
     tags='<div class="tags">'+(isPseudo(state.target)?'<span class="card-tag tpseudo">'+esc(t('pseudoTag'))+'</span>':'')+
       '<span class="card-tag '+tagClass(it)+'">'+esc(t(kindKey(it)))+'</span>'+
@@ -1681,6 +1920,15 @@ function settingsHTML(){
     const fontNames=['default'].concat(Object.keys(FONTS)).map(function(id){return FONTS[id]?FONTS[id].zh:t('fontDefault');}).join(' · ');
     body='<h3>'+esc(t('setAbout'))+'</h3><p class="win-sub">'+esc(t('aboutDesc'))+'</p>'+
       '<div class="set-row"><div><div class="label">'+esc(t('aboutVersion',{v:VERSION}))+'</div><div class="desc">'+esc(t('appFull'))+'</div></div></div>'+
+      '<div class="set-row"><div><div class="label">'+esc(t('updateCheck'))+'</div><div class="desc">'+esc(t('updateHint'))+'</div></div>'+
+        '<button class="btn sm" data-action="check-update">'+esc(t('updateCheck'))+'</button></div>'+
+      '<div class="set-row"><div><div class="label">'+esc(t('updateSource'))+'</div><div class="desc">'+esc(t('updateSourceGitee'))+' / '+esc(t('updateSourceGithub'))+'</div></div>'+
+        '<select class="set-select" data-action="update-source">'+
+          '<option value="gitee"'+(state.updateSource!=='github'?' selected':'')+'>'+esc(t('updateSourceGitee'))+'</option>'+
+          '<option value="github"'+(state.updateSource==='github'?' selected':'')+'>'+esc(t('updateSourceGithub'))+'</option>'+
+        '</select></div>'+
+      '<div class="set-row"><div><div class="label">'+esc(t('themeMusicLabel'))+'</div><div class="desc">'+esc(t('themeMusicDesc'))+'</div></div>'+
+        '<button class="btn sm '+(themePlaying?'primary':'')+'" data-action="toggle-theme-music">'+esc(t(themePlaying?'themeMusicPause':'themeMusicPlay'))+'</button></div>'+
       '<div class="set-row"><div><div class="label">'+esc(t('aboutStats'))+'</div><div class="desc">'+esc(t('aboutStatsVal',{l:st.l,lv:st.lv,c:st.c}))+'</div></div></div>'+
       '<div class="set-row"><div><div class="label">'+esc(t('aboutNative'))+'</div><div class="desc">'+esc(t('aboutNativeDesc'))+'</div></div></div>'+
       '<div class="set-row"><div><div class="label">'+esc(t('aboutFonts'))+'</div><div class="desc">'+esc(fontNames)+'<br>'+esc(t('aboutFontsDesc'))+'</div></div></div>'+
@@ -1695,7 +1943,7 @@ function ipaTable(rows){
     return '<tr><td class="sym">/'+esc(r[0])+'/</td><td class="word">'+esc(r[1])+'</td><td class="hint">'+esc(r[2])+'</td></tr>';
   }).join('')+'</tbody></table>';
 }
-/* ===== 语伴翻译（机翻）=====
+/* ===== 百语匣翻译（机翻）=====
    双向互译，任意两门上架语言之间都可互译（如 日语→德语、泰米尔→阿拉伯），
    不限于母语↔目标语。数据源：内置离线词典（课程语料），未命中时走联网翻译 API。 */
 function trDefaultFrom(){return nativeCourse(state.native||'zh');}
@@ -1728,6 +1976,23 @@ function trDictLookup(src, text){
     if(!loose&&qc&&trClean(f)===qc)loose={f:f,senses:senses,k:k};
   }
   return loose;
+}
+/* 3.2：专有名词归一化（去变音符号 + 小写），和 proper_nouns.py 的 _norm 保持一致 */
+function trPropNorm(s){
+  return String(s||'').toLowerCase().replace(/[\u00c0-\u00ff]/g,function(ch){
+    const m={'à':'a','á':'a','â':'a','ã':'a','ä':'a','å':'a','é':'e','è':'e','ê':'e','ë':'e',
+      'í':'i','ì':'i','î':'i','ï':'i','ó':'o','ò':'o','ô':'o','ö':'o','ú':'u','ù':'u','û':'u','ü':'u',
+      'ç':'c','ñ':'n','ß':'ss','ø':'o','æ':'ae','ł':'l','ž':'z','š':'s','č':'c','ć':'c','đ':'d',
+      'ā':'a','ē':'e','ī':'i','ō':'o','ū':'u','ý':'y'};
+    return m[ch]||ch;
+  });
+}
+/* 3.2：专有名词精确匹配 —— 地名 / 人名 / 机构名优先返回权威译名，
+   避免机翻给出「塞拉耶佛」这类逐音节劣质音译。未命中返回 null。 */
+function trProperLookup(text){
+  const q=trPropNorm(String(text||'').trim());
+  if(!q)return null;
+  return PROPER_NOUNS[q]||null;
 }
 /* 词典结果 -> 目标语言释义：词典的 zh/en 就是中文释义/英文释义。
    目标=中文 -> 中文释义；目标=英语 -> 英文释义；其他语言 -> 按界面母语优先中/英 */
@@ -1794,17 +2059,17 @@ function md5(str){
   function hex(n){let r='';for(let i=0;i<4;i++)r+=((n>>>(i*8))&255).toString(16).padStart(2,'0');return r;}
   return hex(a0)+hex(b0)+hex(c0)+hex(d0);
 }
-/* 语伴语言码 → 百度语言码（按百度开放平台语种表逐条核对）；没列出的语言（藏语、维吾尔语等）跳过百度，交给后面的服务 */
+/* 百语匣语言码 → 百度语言码（按百度开放平台语种表逐条核对）；没列出的语言（藏语、维吾尔语等）跳过百度，交给后面的服务 */
 const BD_LANGS={zh:'zh',yue:'yue',en:'en',ja:'jp',ko:'kor',es:'spa',fr:'fra',de:'de',ru:'ru',th:'th',ar:'ara',
   vi:'vie',id:'id',eo:'epo',ta:'tam',bn:'ben',gu:'guj',ur:'urd',fa:'per',ckb:'kur',fil:'tgl',am:'amh',sw:'swa',
   /* 方言沿用中文码；阿伊努语按日语、盲文按英语 */
   nan:'zh',hak:'zh',wz:'zh',nt:'zh',sh:'zh',sc:'zh',teo:'zh',kmc:'zh',tji:'zh',hea:'zh',ain:'jp',brl:'en'};
-/* 语伴语言码 → 微软 Azure AI Translator 语言码（130+ 语言；方言归简体中文） */
+/* 百语匣语言码 → 微软 Azure AI Translator 语言码（130+ 语言；方言归简体中文） */
 const AZ_LANGS={zh:'zh-Hans',yue:'yue',en:'en',ja:'ja',ko:'ko',es:'es',fr:'fr',de:'de',ru:'ru',th:'th',ar:'ar',
   bo:'bo',mn:'mn-Mong',ug:'ug',ta:'ta',bn:'bn',gu:'gu',mr:'mr',ur:'ur',vi:'vi',fa:'fa',ha:'ha',sw:'sw',yo:'yo',
   ig:'ig',am:'am',ps:'ps',id:'id',fil:'fil',jv:'jv',haw:'haw',
   nan:'zh-Hans',hak:'zh-Hans',wz:'zh-Hans',nt:'zh-Hans',sh:'zh-Hans',sc:'zh-Hans',teo:'zh-Hans',kmc:'zh-Hans',tji:'zh-Hans',hea:'zh-Hans',ain:'ja',brl:'en'};
-/* 语伴语言码 → LibreTranslate 语言码（自建实例，基本沿用 ISO 639-1；方言归中文） */
+/* 百语匣语言码 → LibreTranslate 语言码（自建实例，基本沿用 ISO 639-1；方言归中文） */
 const LB_LANGS={zh:'zh',yue:'yue',en:'en',ja:'ja',ko:'ko',es:'es',fr:'fr',de:'de',ru:'ru',th:'th',ar:'ar',
   vi:'vi',id:'id',eo:'eo',ta:'ta',bn:'bn',gu:'gu',ur:'ur',fa:'fa',sw:'sw',am:'am',mn:'mn',ug:'ug',bo:'bo',
   nan:'zh',hak:'zh',wz:'zh',nt:'zh',sh:'zh',sc:'zh',teo:'zh',kmc:'zh',tji:'zh',hea:'zh',ain:'ja',brl:'en'};
@@ -2024,6 +2289,15 @@ async function trDo(){
   const hit2=trDictLookup(dst,text);
   const back=(src==='zh'&&hit2&&trSenses(hit2,'zh').length)?trPickSense(hit2,'zh',text):(src==='en'&&hit2&&trSenses(hit2,'en').length)?trPickSense(hit2,'en',text):'';
   if(back){trResult=back;trSource='dict';return;}
+  /* 2.5) 专有名词精确匹配：地名/人名/机构名优先返回权威译名（如 Sarajevo → 萨拉热窝），
+         放在词典与反向词典之后、联网翻译之前，离线也能命中，且绝不被机翻劣质音译覆盖 */
+  const prop=trProperLookup(text);
+  if(prop){
+    if(dst==='zh'&&prop.zh){trResult=prop.zh;trSource='dict';return;}
+    if(dst==='en'&&prop.en){trResult=prop.en;trSource='dict';return;}
+    if(dst!=='zh'&&dst!=='en'&&uiIsZh()&&prop.zh){trResult=prop.zh;trSource='dict';return;}
+    if(dst!=='zh'&&dst!=='en'&&!uiIsZh()&&prop.en){trResult=prop.en;trSource='dict';return;}
+  }
   /* 词典释义兜底：一词多义全列出（总比空白强） */
   const useMeaning=()=>{
     if(hit&&trSenses(hit,dst).length){trResult=trRenderMeaning(hit,dst);trSource='dict';return true;}
@@ -2105,6 +2379,856 @@ function screenTranslate(){
       '<div class="row end" style="margin-top:10px"><button class="btn primary" data-action="tr-do">'+esc(t('translateBtn'))+'</button></div>'+
       resultHtml+
       '<div class="tr-hint">'+esc(t('translateHint'))+'</div>'+
+    '</div></div>';
+}
+/* ===== 3.2：编译器（迷你 Python 子集解释器，完全离线）=====
+   只覆盖入门教学用得到的语法：变量、数字/文字运算、if/elif/else、while、
+   for…in range()/文字/列表、列表、def/return、print 等常用内置函数。
+   不支持 import、class、字典、异常、文件、网络——「不要神通广大」。 */
+const PY_LESSONS=[
+  {t:'1. 你好，Python',d:'用 print() 把文字显示在屏幕上',tip:'文字要用一对引号包住，括号和引号都要用英文半角。',
+   code:'print("你好，百语匣！")\nprint("从今天开始学编程")'},
+  {t:'2. 变量',d:'把数据装进名字里，随时取出来用',tip:'str() 把数字变成文字，才能和文字用 + 拼在一起。',
+   code:'name = "小明"\nage = 12\nprint("我叫" + name)\nprint(name + "今年" + str(age) + "岁")'},
+  {t:'3. 数字与运算',d:'加、减、乘、除、整除、余数、乘方',tip:'/ 是普通除法，// 是整除取整数部分，% 是取余数，** 是乘方。',
+   code:'a = 7\nb = 3\nprint("和：", a + b)\nprint("商：", a / b)\nprint("整除：", a // b)\nprint("余数：", a % b)\nprint("乘方：", a ** b)'},
+  {t:'4. 字符串',d:'文字的长度、拼接、重复、大小写',tip:'len() 数长度，+ 拼接，* 可以重复文字，.upper() 变成大写。',
+   code:'s = "百语匣"\nprint(len(s))\nprint(s + "真好用")\nprint(s * 3)\nprint("hello".upper())'},
+  {t:'5. 判断：if / elif / else',d:'根据条件走不同的分支',tip:'冒号后面要换行，并缩进 4 个空格；比较相等用两个等号 ==。',
+   code:'score = 86\nif score >= 90:\n    print("优秀")\nelif score >= 60:\n    print("及格")\nelse:\n    print("继续加油")'},
+  {t:'6. 循环：for 和 while',d:'让一段代码重复执行',tip:'range(1, 101) 产生 1 到 100；while 要记得让条件有变化，否则停不下来。',
+   code:'total = 0\nfor i in range(1, 101):\n    total = total + i\nprint("1 加到 100 =", total)\nn = 3\nwhile n > 0:\n    print("倒计时", n)\n    n = n - 1\nprint("出发！")'},
+  {t:'7. 列表',d:'一排数据放在一起，可增可查可遍历',tip:'下标从 0 开始；append() 在末尾添加，len() 看长度；for 可以直接遍历列表。',
+   code:'fruits = ["苹果", "香蕉", "橘子"]\nprint(fruits[0])\nfruits.append("葡萄")\nprint(len(fruits))\nfor f in fruits:\n    print("我爱吃" + f)'},
+  {t:'8. 函数：def',d:'把一段代码包成可重复调用的名字',tip:'def 定义函数，return 把结果交回来；函数体内的缩进要保持一致。',
+   code:'def add(a, b):\n    return a + b\n\ndef square(x):\n    return x * x\n\nprint(add(3, 4))\nprint(square(5))'},
+  {t:'9. 综合：乘法口诀表',d:'循环套循环，把 99 乘法表打印出来',tip:'外循环控制行，内循环控制每行的列；line 用来一行一行拼接。',
+   code:'for i in range(1, 10):\n    line = ""\n    for j in range(1, i + 1):\n        line = line + str(i) + "×" + str(j) + "=" + str(i * j) + " "\n    print(line)'}
+];
+/* 3.2 修订：不再自动填入示例代码 —— 打开编译器就是空白编辑区。
+   代码按语言分别持久化（yuban_cmp_py / yuban_cmp_cpp），默认空字符串。 */
+function cmpStoreKey(){return 'yuban_cmp_'+(cmpLang==='cpp'?'cpp':'py');}
+try{const _pc=localStorage.getItem(cmpStoreKey());if(_pc!==null)cmpCode=_pc;}catch(e){}
+if(cmpCode===null||cmpCode===undefined)cmpCode='';
+
+function pyMakeErr(msg,line){const e=new Error(msg);e.py=true;e.line=line||0;return e;}
+function pyRun(source){
+  const out=[];
+  const KW={if:1,elif:1,else:1,while:1,for:1,in:1,def:1,return:1,break:1,continue:1,pass:1,and:1,or:1,not:1,True:1,False:1,None:1};
+  let steps=0,callDepth=0;
+  function bump(){if(++steps>400000)throw pyMakeErr('运行太久啦：可能是循环停不下来，检查一下 while 或 for 的条件',0);}
+  /* ---------- 词法 ---------- */
+  function tokenize(src){
+    src=String(src==null?'':src).replace(/\r\n?/g,'\n').replace(/\t/g,'    ');
+    const N=src.length,toks=[];let i=0,line=1,atStart=true,depth=0;
+    const indStack=[0];
+    function bad(msg){throw pyMakeErr(msg,line);}
+    while(i<N){
+      if(atStart){
+        let j=i,ind=0;
+        while(j<N&&(src[j]===' '||src[j]==='\t')){ind++;j++;}
+        if(j>=N)break;
+        if(src[j]==='\n'){i=j+1;line++;continue;}
+        if(src[j]==='#'){while(j<N&&src[j]!=='\n')j++;i=j+1;line++;continue;}
+        if(ind>indStack[indStack.length-1]){indStack.push(ind);toks.push({t:'INDENT',v:'',line:line});}
+        else if(ind<indStack[indStack.length-1]){
+          while(indStack.length>1&&ind<indStack[indStack.length-1]){indStack.pop();toks.push({t:'DEDENT',v:'',line:line});}
+          if(ind!==indStack[indStack.length-1])bad('缩进没有对齐，同一层的代码缩进要一样');
+        }
+        i=j;atStart=false;continue;
+      }
+      const c=src[i];
+      if(c===' '||c==='\t'||c==='\u3000'){i++;continue;}
+      if(c==='#'){while(i<N&&src[i]!=='\n')i++;continue;}
+      if(c==='\n'){if(depth>0){i++;line++;continue;}toks.push({t:'NL',v:'\n',line:line});i++;line++;atStart=true;continue;}
+      if(c==='"'||c==="'"){
+        const q=c;let j=i+1,s='';
+        while(j<N&&src[j]!==q){
+          if(src[j]==='\n')bad('文字要用同一对引号包住，不能跨行');
+          if(src[j]==='\\'){
+            const e=src[j+1];j+=2;
+            if(e==='n')s+='\n';else if(e==='t')s+='\t';else if(e==='\\')s+='\\';else if(e==="'")s+="'";else if(e==='"')s+='"';else s+=(e||'');
+          }else{s+=src[j];j++;}
+        }
+        if(j>=N)bad('有引号没有合上');
+        toks.push({t:'STR',v:s,line:line});i=j+1;continue;
+      }
+      if(/[0-9]/.test(c)||(c==='.'&&/[0-9]/.test(src[i+1]||''))){
+        let j=i;
+        while(j<N&&/[0-9]/.test(src[j]))j++;
+        if(src[j]==='.'){j++;while(j<N&&/[0-9]/.test(src[j]))j++;}
+        if(src[j]==='e'||src[j]==='E'){let k=j+1;if(src[k]==='+'||src[k]==='-')k++;if(/[0-9]/.test(src[k]||'')){k++;while(k<N&&/[0-9]/.test(src[k]))k++;j=k;}}
+        toks.push({t:'NUM',v:parseFloat(src.slice(i,j)),line:line});i=j;continue;
+      }
+      if(/[A-Za-z_]/.test(c)||c.charCodeAt(0)>127){
+        if('，。；：（）【】“”‘’、！？'.indexOf(c)>=0)bad('代码里请用英文半角标点，不要用「'+c+'」');
+        let j=i+1;
+        while(j<N&&(/[A-Za-z0-9_]/.test(src[j])||src.charCodeAt(j)>127))j++;
+        toks.push({t:'NAME',v:src.slice(i,j),line:line});i=j;continue;
+      }
+      const three=src.substr(i,3);
+      if(three==='**='||three==='//='){toks.push({t:'OP',v:three,line:line});i+=3;continue;}
+      const two=src.substr(i,2);
+      if(['**','//','==','!=','<=','>=','+=','-=','*=','/=','%='].indexOf(two)>=0){toks.push({t:'OP',v:two,line:line});i+=2;continue;}
+      if('+-*/%<>=()[],:.;'.indexOf(c)>=0){
+        if(c==='('||c==='[')depth++;
+        else if(c===')'||c===']')depth=Math.max(0,depth-1);
+        toks.push({t:'OP',v:c,line:line});i++;continue;
+      }
+      bad('看不懂这个符号「'+c+'」');
+    }
+    if(depth>0)bad('括号没有成对合上');
+    while(indStack.length>1){indStack.pop();toks.push({t:'DEDENT',v:'',line:line});}
+    if(toks.length&&toks[toks.length-1].t!=='NL')toks.push({t:'NL',v:'\n',line:line});
+    toks.push({t:'EOF',v:'',line:line});
+    return toks;
+  }
+  /* ---------- 语法 ---------- */
+  function parse(toks){
+    let p=0;
+    const T=()=>toks[p];
+    function isName(v){const k=toks[p];return k&&k.t==='NAME'&&k.v===v;}
+    function isOp(v){const k=toks[p];return k&&k.t==='OP'&&k.v===v;}
+    function syntax(msg){const k=toks[p]||{line:0,t:'EOF',v:''};const got=k.t==='NL'?'换行':(k.t==='EOF'?'结尾':(k.t==='INDENT'?'缩进':(k.t==='DEDENT'?'反缩进':String(k.v))));throw pyMakeErr(msg+'（看到的是「'+got+'」）',k.line);}
+    function eatName(v){if(!isName(v))syntax('这里应该写「'+v+'」');return toks[p++];}
+    function eatOp(v){if(!isOp(v))syntax('这里应该写「'+v+'」');return toks[p++];}
+    function skipNL(){while(toks[p].t==='NL')p++;}
+    function atEnd(){const k=toks[p];return k.t==='NL'||k.t==='EOF'||k.t==='DEDENT';}
+    function endSimple(){if(!atEnd())syntax('这一行写完了，后面多出来东西（是不是少了逗号或引号？）');}
+    function parseBlock(){
+      if(!isOp(':'))syntax('这里需要一个冒号「:」');
+      p++;skipNL();
+      if(toks[p].t!=='INDENT')syntax('冒号后面要换行，并把下一行缩进 4 个空格');
+      p++;
+      const body=[];skipNL();
+      while(toks[p].t!=='DEDENT'&&toks[p].t!=='EOF'){
+        body.push(parseStmt());skipNL();
+      }
+      if(toks[p].t==='DEDENT')p++;
+      if(!body.length)syntax('缩进的代码块里至少要有一行');
+      return body;
+    }
+    function parseStmt(){
+      const k=T();
+      if(k.t==='INDENT')syntax('这一行多缩进了，和上面同层的代码对齐再写');
+      if(k.t==='DEDENT')syntax('这一行缩进太少，和上面同层的代码对齐再写');
+      if(k.t==='NAME'){
+        if(k.v==='if'){
+          p++;const branches=[];branches.push({c:parseExpr(),b:parseBlock()});
+          while(isName('elif')){p++;branches.push({c:parseExpr(),b:parseBlock()});}
+          let ore=[];if(isName('else')){p++;ore=parseBlock();}
+          return {t:'if',branches:branches,orelse:ore,line:k.line};
+        }
+        if(k.v==='while'){p++;const c=parseExpr();const b=parseBlock();return {t:'while',c:c,b:b,line:k.line};}
+        if(k.v==='for'){
+          p++;const v=T();if(v.t!=='NAME'||KW[v.v])syntax('for 后面要跟一个变量名');p++;
+          eatName('in');const it=parseExpr();const b=parseBlock();return {t:'for',name:v.v,it:it,b:b,line:k.line};
+        }
+        if(k.v==='def'){
+          p++;const nm=T();if(nm.t!=='NAME'||KW[nm.v])syntax('def 后面要跟函数名');p++;
+          eatOp('(');const params=[];
+          if(!isOp(')')){
+            while(true){const a=T();if(a.t!=='NAME'||KW[a.v])syntax('参数名不对');p++;params.push(a.v);if(isOp(',')){p++;continue;}break;}
+          }
+          eatOp(')');const b=parseBlock();return {t:'def',name:nm.v,params:params,b:b,line:k.line};
+        }
+        if(k.v==='return'){p++;let v=null;if(!atEnd())v=parseExpr();endSimple();return {t:'return',v:v,line:k.line};}
+        if(k.v==='break'){p++;endSimple();return {t:'break',line:k.line};}
+        if(k.v==='continue'){p++;endSimple();return {t:'continue',line:k.line};}
+        if(k.v==='pass'){p++;endSimple();return {t:'pass',line:k.line};}
+      }
+      const e=parseExpr();
+      const cur=T();
+      if(isOp('=')||(cur.t==='OP'&&['+=','-=','*=','/=','//=','%=','**='].indexOf(cur.v)>=0)){
+        const op=cur.v;p++;const rhs=parseExpr();
+        if(e.t==='name'){endSimple();return {t:'assign',op:op,name:e.v,val:rhs,line:k.line};}
+        if(e.t==='index'){endSimple();return {t:'setidx',op:op,obj:e.obj,idx:e.idx,val:rhs,line:k.line};}
+        syntax('等号左边必须是变量名或列表元素');
+      }
+      endSimple();
+      return {t:'expr',e:e,line:k.line};
+    }
+    function parseExpr(){return parseOr();}
+    function parseOr(){let l=parseAnd();while(isName('or')){p++;l={t:'bool',op:'or',l:l,r:parseAnd(),line:l.line};}return l;}
+    function parseAnd(){let l=parseNot();while(isName('and')){p++;l={t:'bool',op:'and',l:l,r:parseNot(),line:l.line};}return l;}
+    function parseNot(){if(isName('not')){const k=toks[p++];return {t:'unary',op:'not',e:parseNot(),line:k.line};}return parseCmp();}
+    function parseCmp(){
+      let l=parseAdd();
+      while(true){
+        let op=null;
+        if(toks[p].t==='OP'&&['==','!=','<','>','<=','>='].indexOf(toks[p].v)>=0)op=toks[p++].v;
+        else if(isName('in')){op='in';p++;}
+        else if(isName('not')&&toks[p+1]&&toks[p+1].t==='NAME'&&toks[p+1].v==='in'){op='not in';p+=2;}
+        else break;
+        l={t:'cmp',op:op,l:l,r:parseAdd(),line:l.line};
+      }
+      return l;
+    }
+    function parseAdd(){let l=parseMul();while(toks[p].t==='OP'&&(toks[p].v==='+'||toks[p].v==='-')){const op=toks[p++].v;l={t:'bin',op:op,l:l,r:parseMul(),line:l.line};}return l;}
+    function parseMul(){let l=parseUnary();while(toks[p].t==='OP'&&['*','/','//','%'].indexOf(toks[p].v)>=0){const op=toks[p++].v;l={t:'bin',op:op,l:l,r:parseUnary(),line:l.line};}return l;}
+    function parseUnary(){if(toks[p].t==='OP'&&(toks[p].v==='-'||toks[p].v==='+')){const k=toks[p++];return {t:'unary',op:k.v,e:parseUnary(),line:k.line};}return parsePower();}
+    function parsePower(){const l=parsePostfix();if(toks[p].t==='OP'&&toks[p].v==='**'){p++;return {t:'bin',op:'**',l:l,r:parseUnary(),line:l.line};}return l;}
+    function parsePostfix(){
+      let e=parseAtom();
+      while(true){
+        if(isOp('(')){
+          const k=toks[p++];const args=[];
+          if(!isOp(')')){while(true){args.push(parseExpr());if(isOp(',')){p++;if(isOp(')'))break;continue;}break;}}
+          eatOp(')');e={t:'call',f:e,args:args,line:k.line};continue;
+        }
+        if(isOp('[')){const k=toks[p++];const idx=parseExpr();eatOp(']');e={t:'index',obj:e,idx:idx,line:k.line};continue;}
+        if(isOp('.')){const k=toks[p++];const nm=T();if(nm.t!=='NAME')syntax('点号后面要跟方法名');p++;e={t:'attr',obj:e,name:nm.v,line:k.line};continue;}
+        break;
+      }
+      return e;
+    }
+    function parseAtom(){
+      const k=T();
+      if(k.t==='NUM'){p++;return {t:'num',v:k.v,line:k.line};}
+      if(k.t==='STR'){p++;return {t:'str',v:k.v,line:k.line};}
+      if(k.t==='NAME'){
+        if(k.v==='True'){p++;return {t:'const',v:true,line:k.line};}
+        if(k.v==='False'){p++;return {t:'const',v:false,line:k.line};}
+        if(k.v==='None'){p++;return {t:'const',v:null,line:k.line};}
+        if(KW[k.v])syntax('关键字「'+k.v+'」不能单独放在这里');
+        p++;return {t:'name',v:k.v,line:k.line};
+      }
+      if(isOp('(')){p++;if(isOp(')'))syntax('空括号里缺少内容');const e2=parseExpr();if(isOp(','))p++;eatOp(')');return e2;}
+      if(isOp('[')){p++;const items=[];if(!isOp(']')){while(true){items.push(parseExpr());if(isOp(',')){p++;if(isOp(']'))break;continue;}break;}}eatOp(']');return {t:'list',items:items,line:k.line};}
+      syntax('这里缺少内容，或括号没有配对');
+    }
+    const body=[];skipNL();
+    while(toks[p].t!=='EOF'){body.push(parseStmt());skipNL();}
+    return body;
+  }
+  /* ---------- 运行 ---------- */
+  function Env(parent){this.v=Object.create(null);this.p=parent||null;}
+  Env.prototype.get=function(n,line){let e=this;while(e){if(Object.prototype.hasOwnProperty.call(e.v,n))return e.v[n];e=e.p;}throw pyMakeErr('变量「'+n+'」还没有定义，是不是名字写错或忘了赋值？',line);};
+  Env.prototype.set=function(n,val){let e=this;while(e){if(Object.prototype.hasOwnProperty.call(e.v,n)){e.v[n]=val;return;}e=e.p;}this.v[n]=val;};
+  function truthy(v){if(v===null||v===undefined)return false;if(typeof v==='boolean')return v;if(typeof v==='number')return v!==0;if(typeof v==='string')return v.length>0;if(Array.isArray(v))return v.length>0;return true;}
+  function pyRepr(v){if(typeof v==='string')return "'"+v+"'";return pyStr(v);}
+  function pyStr(v){
+    if(v===null||v===undefined)return 'None';
+    if(v===true)return 'True';
+    if(v===false)return 'False';
+    if(typeof v==='number'){if(Number.isInteger(v))return String(v);return String(Math.round(v*1e10)/1e10);}
+    if(typeof v==='string')return v;
+    if(Array.isArray(v))return '['+v.map(pyRepr).join(', ')+']';
+    if(v&&v.t==='fn')return '<函数 '+v.name+'>';
+    if(v&&v.__range)return 'range('+v.start+', '+v.stop+')';
+    return String(v);
+  }
+  function pyEq(a,b){if(Array.isArray(a)&&Array.isArray(b)){if(a.length!==b.length)return false;for(let i=0;i<a.length;i++)if(!pyEq(a[i],b[i]))return false;return true;}return a===b;}
+  function needNum(v,line,what){if(typeof v!=='number')throw pyMakeErr(what+'只能用在数字上，不能用「'+pyStr(v)+'」',line);return v;}
+  function applyBin(op,a,b,line){
+    if(op==='+'){
+      if(typeof a==='number'&&typeof b==='number')return a+b;
+      if(typeof a==='string'&&typeof b==='string')return a+b;
+      if(Array.isArray(a)&&Array.isArray(b))return a.concat(b);
+      if((typeof a==='string'&&typeof b==='number')||(typeof a==='number'&&typeof b==='string'))throw pyMakeErr('文字和数字不能直接用 + 相连，请用 str(数字) 把数字变成文字',line);
+      throw pyMakeErr('这两个东西不能用 + 相加',line);
+    }
+    if(op==='*'){
+      if(typeof a==='number'&&typeof b==='number')return a*b;
+      if(typeof a==='string'&&typeof b==='number')return a.repeat(Math.max(0,Math.floor(b)));
+      if(typeof a==='number'&&typeof b==='string')return b.repeat(Math.max(0,Math.floor(a)));
+      if(Array.isArray(a)&&typeof b==='number'){let r=[];for(let i=0;i<Math.floor(b);i++)r=r.concat(a);return r;}
+      throw pyMakeErr('这两个东西不能用 * 相乘',line);
+    }
+    a=needNum(a,line,'「'+op+'」运算');b=needNum(b,line,'「'+op+'」运算');
+    if(op==='-')return a-b;
+    if(op==='/'){if(b===0)throw pyMakeErr('不能除以 0',line);return a/b;}
+    if(op==='//'){if(b===0)throw pyMakeErr('不能除以 0',line);return Math.floor(a/b);}
+    if(op==='%'){if(b===0)throw pyMakeErr('不能除以 0',line);return ((a%b)+b)%b;}
+    if(op==='**'){const r=Math.pow(a,b);if(isNaN(r))throw pyMakeErr('乘方算不出来（负数不能开分数次方）',line);return r;}
+    throw pyMakeErr('不认识的运算「'+op+'」',line);
+  }
+  function pyIn(a,b,line){
+    if(typeof b==='string'){if(typeof a!=='string')throw pyMakeErr('判断「在不在文字里」时左边也要是文字',line);return b.indexOf(a)>=0;}
+    if(Array.isArray(b)){for(let i=0;i<b.length;i++)if(pyEq(b[i],a))return true;return false;}
+    throw pyMakeErr('in 只能用在文字或列表上',line);
+  }
+  function normIndex(i,len,line){
+    if(typeof i!=='number'||!Number.isInteger(i))throw pyMakeErr('下标要用整数',line);
+    if(i<0)i+=len;
+    if(i<0||i>=len)throw pyMakeErr('下标 '+i+' 超出范围了（长度是 '+len+'）',line);
+    return i;
+  }
+  function pyIndex(obj,idx,line){
+    if(typeof obj==='string'){const arr=Array.from(obj);return arr[normIndex(idx,arr.length,line)];}
+    if(Array.isArray(obj))return obj[normIndex(idx,obj.length,line)];
+    throw pyMakeErr('「'+pyStr(obj)+'」不能用下标取值',line);
+  }
+  function callMethod(obj,name,args,line){
+    if(typeof obj==='string'){
+      if(name==='upper')return obj.toUpperCase();
+      if(name==='lower')return obj.toLowerCase();
+      if(name==='strip')return obj.trim();
+      if(name==='replace'){if(args.length<2)throw pyMakeErr('replace 需要两个参数',line);return obj.split(String(args[0])).join(String(args[1]));}
+      if(name==='split'){if(!args.length)return obj.trim().split(/\s+/).filter(x=>x!=='');return obj.split(String(args[0]));}
+      if(name==='find'){if(!args.length)throw pyMakeErr('find 需要一个参数',line);return obj.indexOf(String(args[0]));}
+      if(name==='startswith'){return obj.indexOf(String(args[0]))===0;}
+      if(name==='endswith'){const s=String(args[0]);return obj.slice(obj.length-s.length)===s;}
+      if(name==='join'){if(!args.length||!Array.isArray(args[0]))throw pyMakeErr('join 需要传入一个列表',line);return args[0].map(pyStr).join(obj);}
+      throw pyMakeErr('文字没有「'+name+'」这个方法',line);
+    }
+    if(Array.isArray(obj)){
+      if(name==='append'){if(args.length<1)throw pyMakeErr('append 需要传入要添加的内容',line);obj.push(args[0]);return null;}
+      if(name==='pop'){if(!obj.length)throw pyMakeErr('列表是空的，pop 不出来',line);if(args.length){const i=normIndex(args[0],obj.length,line);return obj.splice(i,1)[0];}return obj.pop();}
+      if(name==='insert'){if(args.length<2)throw pyMakeErr('insert 需要下标和内容两个参数',line);const i=args[0];if(typeof i!=='number'||!Number.isInteger(i))throw pyMakeErr('insert 的下标要用整数',line);if(i<0)i+=obj.length;if(i<0)i=0;if(i>obj.length)i=obj.length;obj.splice(i,0,args[1]);return null;}
+      if(name==='remove'){const i=obj.findIndex(x=>pyEq(x,args[0]));if(i<0)throw pyMakeErr('列表里没有这个元素',line);obj.splice(i,1);return null;}
+      if(name==='sort'){if(obj.every(x=>typeof x==='number'))obj.sort((a,b)=>a-b);else obj.sort();return null;}
+      if(name==='reverse'){obj.reverse();return null;}
+      if(name==='count')return obj.filter(x=>pyEq(x,args[0])).length;
+      if(name==='index'){const i=obj.findIndex(x=>pyEq(x,args[0]));if(i<0)throw pyMakeErr('列表里没有这个元素',line);return i;}
+      throw pyMakeErr('列表没有「'+name+'」这个方法',line);
+    }
+    throw pyMakeErr('「'+pyStr(obj)+'」没有「'+name+'」这个方法',line);
+  }
+  function makeRange(r){const a=[];for(let i=r.start;r.step>0?i<r.stop:i>r.stop;i+=r.step)a.push(i);return a;}
+  function iterItems(it,line){
+    if(it&&it.__range)return makeRange(it);
+    if(typeof it==='string')return Array.from(it);
+    if(Array.isArray(it))return it.slice();
+    throw pyMakeErr('for 只能用在 range()、文字或列表上，不能用「'+pyStr(it)+'」',line);
+  }
+  let env=null;
+  function execBlock(stmts,e){for(let i=0;i<stmts.length;i++)execStmt(stmts[i],e);}
+  function execStmt(s,e){
+    bump();
+    switch(s.t){
+      case 'assign':{
+        let val=evalExpr(s.val,e);
+        if(s.op!=='='){const cur=e.get(s.name,s.line);val=applyBin(s.op.slice(0,-1),cur,val,s.line);}
+        e.set(s.name,val);break;
+      }
+      case 'setidx':{
+        const obj=evalExpr(s.obj,e);const idx=evalExpr(s.idx,e);
+        if(!Array.isArray(obj))throw pyMakeErr('只有列表可以用下标修改元素',s.line);
+        const i=normIndex(idx,obj.length,s.line);
+        let val=evalExpr(s.val,e);
+        if(s.op!=='='){val=applyBin(s.op.slice(0,-1),obj[i],val,s.line);}
+        obj[i]=val;break;
+      }
+      case 'expr':evalExpr(s.e,e);break;
+      case 'if':{
+        let done=false;
+        for(let k=0;k<s.branches.length;k++){if(truthy(evalExpr(s.branches[k].c,e))){execBlock(s.branches[k].b,e);done=true;break;}}
+        if(!done&&s.orelse.length)execBlock(s.orelse,e);
+        break;
+      }
+      case 'while':{
+        while(truthy(evalExpr(s.c,e))){
+          bump();
+          try{execBlock(s.b,e);}catch(err){if(err&&err.sig==='break')break;if(err&&err.sig==='continue')continue;throw err;}
+        }
+        break;
+      }
+      case 'for':{
+        const it=evalExpr(s.it,e);const items=iterItems(it,s.line);
+        for(let k=0;k<items.length;k++){
+          bump();e.set(s.name,items[k]);
+          try{execBlock(s.b,e);}catch(err){if(err&&err.sig==='break')break;if(err&&err.sig==='continue')continue;throw err;}
+        }
+        break;
+      }
+      case 'def':e.set(s.name,{t:'fn',name:s.name,params:s.params,b:s.b,env:e});break;
+      case 'return':throw {sig:'return',v:s.v?evalExpr(s.v,e):null};
+      case 'break':throw {sig:'break'};
+      case 'continue':throw {sig:'continue'};
+      case 'pass':break;
+    }
+  }
+  function evalExpr(e,ev){
+    bump();
+    switch(e.t){
+      case 'num':case 'str':case 'const':return e.v;
+      case 'name':return ev.get(e.v,e.line);
+      case 'list':return e.items.map(x=>evalExpr(x,ev));
+      case 'unary':{
+        if(e.op==='not')return !truthy(evalExpr(e.e,ev));
+        const v=evalExpr(e.e,ev);needNum(v,e.line,'正负号');
+        return e.op==='-'?-v:+v;
+      }
+      case 'bool':{
+        if(e.op==='and'){const l=evalExpr(e.l,ev);return truthy(l)?evalExpr(e.r,ev):l;}
+        const l=evalExpr(e.l,ev);return truthy(l)?l:evalExpr(e.r,ev);
+      }
+      case 'bin':{
+        const l=evalExpr(e.l,ev);const r=evalExpr(e.r,ev);return applyBin(e.op,l,r,e.line);
+      }
+      case 'cmp':{
+        const l=evalExpr(e.l,ev);const r=evalExpr(e.r,ev);
+        if(e.op==='==')return pyEq(l,r);
+        if(e.op==='!=')return !pyEq(l,r);
+        if(e.op==='in')return pyIn(l,r,e.line);
+        if(e.op==='not in')return !pyIn(l,r,e.line);
+        if(typeof l==='number'&&typeof r==='number'){if(e.op==='<')return l<r;if(e.op==='>')return l>r;if(e.op==='<=')return l<=r;return l>=r;}
+        if(typeof l==='string'&&typeof r==='string'){if(e.op==='<')return l<r;if(e.op==='>')return l>r;if(e.op==='<=')return l<=r;return l>=r;}
+        throw pyMakeErr('这两个东西不能比大小：'+pyStr(l)+' 和 '+pyStr(r),e.line);
+      }
+      case 'index':{const obj=evalExpr(e.obj,ev);const idx=evalExpr(e.idx,ev);return pyIndex(obj,idx,e.line);}
+      case 'attr':{const obj=evalExpr(e.obj,ev);return {__attr:true,obj:obj,name:e.name};}
+      case 'call':return evalCall(e,ev);
+    }
+    throw pyMakeErr('看不懂这段代码',e.line);
+  }
+  function evalCall(e,ev){
+    const f=evalExpr(e.f,ev);
+    const args=e.args.map(a=>evalExpr(a,ev));
+    if(f&&f.__attr)return callMethod(f.obj,f.name,args,e.line);
+    if(typeof f==='function'){
+      try{return f.apply(null,args);}catch(err){if(err&&err.py&&!err.line)err.line=e.line;throw err;}
+    }
+    if(f&&f.t==='fn'){
+      if(args.length!==f.params.length)throw pyMakeErr('函数 '+f.name+' 需要 '+f.params.length+' 个参数，但给了 '+args.length+' 个',e.line);
+      if(++callDepth>120){callDepth--;throw pyMakeErr('函数调用层数太多，检查一下有没有结束条件',e.line);}
+      const scope=new Env(f.env);
+      for(let i=0;i<f.params.length;i++)scope.v[f.params[i]]=args[i];
+      try{execBlock(f.b,scope);}catch(err){if(err&&err.sig==='return')return err.v;throw err;}finally{callDepth--;}
+      return null;
+    }
+    throw pyMakeErr('「'+pyStr(f)+'」不是函数，不能在后面加括号',e.line);
+  }
+  try{
+    const prog=parse(tokenize(source));
+    env=new Env(null);
+    function def(n,fn){env.v[n]=fn;}
+    def('print',function(){const s=[];for(let i=0;i<arguments.length;i++)s.push(pyStr(arguments[i]));out.push(s.join(' '));if(out.length>3000)throw pyMakeErr('输出太多啦（超过 3000 行）',0);return null;});
+    def('len',function(x){if(typeof x==='string')return Array.from(x).length;if(Array.isArray(x))return x.length;throw pyMakeErr('len() 只能用在文字或列表上',0);});
+    def('range',function(a,b,c){
+      let start=0,stop=0,step=1;
+      if(arguments.length===1)stop=+a;
+      else if(arguments.length===2){start=+a;stop=+b;}
+      else if(arguments.length===3){start=+a;stop=+b;step=+c;}
+      else throw pyMakeErr('range() 需要 1～3 个参数',0);
+      if(!isFinite(start)||!isFinite(stop)||!isFinite(step)||step===0)throw pyMakeErr('range() 的参数不对',0);
+      const len=Math.max(0,Math.ceil((stop-start)/step));
+      if(len>100000)throw pyMakeErr('range 太大了，教学用不到这么大的范围',0);
+      return {__range:true,start:start,stop:stop,step:step};
+    });
+    def('str',function(x){return pyStr(x);});
+    def('int',function(x){if(typeof x==='number')return Math.trunc(x);if(typeof x==='string'){const n=parseInt(x,10);if(isNaN(n))throw pyMakeErr('「'+x+'」变不成整数',0);return n;}if(typeof x==='boolean')return x?1:0;throw pyMakeErr('int() 不能转换这个值',0);});
+    def('float',function(x){if(typeof x==='number')return x;if(typeof x==='string'){const n=parseFloat(x);if(isNaN(n))throw pyMakeErr('「'+x+'」变不成小数',0);return n;}if(typeof x==='boolean')return x?1:0;throw pyMakeErr('float() 不能转换这个值',0);});
+    def('bool',function(x){return truthy(x);});
+    def('abs',function(x){return Math.abs(needNum(x,0,'abs() '));});
+    def('min',function(){let a=[];for(let i=0;i<arguments.length;i++){if(Array.isArray(arguments[i]))a=a.concat(arguments[i]);else a.push(arguments[i]);}if(!a.length)throw pyMakeErr('min() 没有可比较的数',0);if(!a.every(x=>typeof x==='number'))throw pyMakeErr('min() 只能比较数字',0);return Math.min.apply(null,a);});
+    def('max',function(){let a=[];for(let i=0;i<arguments.length;i++){if(Array.isArray(arguments[i]))a=a.concat(arguments[i]);else a.push(arguments[i]);}if(!a.length)throw pyMakeErr('max() 没有可比较的数',0);if(!a.every(x=>typeof x==='number'))throw pyMakeErr('max() 只能比较数字',0);return Math.max.apply(null,a);});
+    def('sum',function(x){if(!Array.isArray(x))throw pyMakeErr('sum() 需要一个数字列表',0);let s=0;for(let i=0;i<x.length;i++)s+=needNum(x[i],0,'sum() 的列表元素');return s;});
+    def('round',function(x,n){needNum(x,0,'round() ');const m=Math.pow(10,n===undefined?0:n);const v=Math.round(x*m)/m;return (n===undefined||n===0)?Math.round(x):v;});
+    def('sorted',function(x){if(!Array.isArray(x))throw pyMakeErr('sorted() 需要一个列表',0);const a=x.slice();if(a.every(v=>typeof v==='number'))a.sort((p,q)=>p-q);else a.sort();return a;});
+    def('list',function(x){if(Array.isArray(x))return x.slice();if(typeof x==='string')return Array.from(x);if(x&&x.__range)return makeRange(x);throw pyMakeErr('list() 只能转换文字、列表或 range',0);});
+    execBlock(prog,env);
+    return {ok:true,out:out};
+  }catch(err){
+    if(err&&err.sig)return {ok:true,out:out};
+    if(err&&err.py)return {ok:false,out:out,err:'出错了'+(err.line?'（第 '+err.line+' 行）':'')+'：'+err.message};
+    if(err&&err instanceof RangeError)return {ok:false,out:out,err:'出错了：程序套得太深了（是不是忘了写结束条件？）'};
+    return {ok:false,out:out,err:'出错了：'+(err&&err.message?err.message:String(err))};
+  }
+}
+/* ===== 3.2 修订：C++ 子集解释器（离线，供编程课「自由编译」使用）=====
+   覆盖入门语法：变量(int/double/string/bool)、cout 输出、if/else、for/while、
+   数组、函数；忽略 #include 与 using namespace std。真 C++ 需全套工具链，
+   这里用解释器近似执行入门示例，足够教学。 */
+const CPP_LESSONS=[
+  {t:'1. 你好，C++',d:'用 cout 把文字显示出来，endl 表示换行',tip:'cout 和 << 之间不用加逗号；文字用一对双引号。',
+   code:'#include <iostream>\nusing namespace std;\nint main() {\n    cout << "你好，百语匣！" << endl;\n    return 0;\n}'},
+  {t:'2. 变量',d:'先声明类型，再给变量赋值',tip:'int 是整数，double 是小数，string 是文字，bool 是真/假。',
+   code:'#include <iostream>\nusing namespace std;\nint main() {\n    int age = 12;\n    string name = "小明";\n    cout << name << "今年" << age << "岁" << endl;\n    return 0;\n}'},
+  {t:'3. 运算',d:'加、减、乘、除、取余',tip:'两个整数相除结果仍是整数；% 只能用在整数上。',
+   code:'#include <iostream>\nusing namespace std;\nint main() {\n    int a = 7, b = 3;\n    cout << a + b << endl;\n    cout << a * b << endl;\n    cout << a % b << endl;\n    return 0;\n}'},
+  {t:'4. 判断 if / else',d:'根据条件走不同分支',tip:'比较相等用两个等号 ==；条件要用小括号包住。',
+   code:'#include <iostream>\nusing namespace std;\nint main() {\n    int score = 86;\n    if (score >= 60) {\n        cout << "及格" << endl;\n    } else {\n        cout << "继续加油" << endl;\n    }\n    return 0;\n}'},
+  {t:'5. 循环 for',d:'让一段代码重复执行',tip:'for(初始化; 条件; 变化) 三段用分号隔开。',
+   code:'#include <iostream>\nusing namespace std;\nint main() {\n    for (int i = 1; i <= 5; i = i + 1) {\n        cout << i << " ";\n    }\n    cout << endl;\n    return 0;\n}'},
+  {t:'6. 循环 while',d:'条件成立就一直重复',tip:'记得让条件有变化，否则停不下来。',
+   code:'#include <iostream>\nusing namespace std;\nint main() {\n    int n = 3;\n    while (n > 0) {\n        cout << "倒计时 " << n << endl;\n        n = n - 1;\n    }\n    return 0;\n}'},
+  {t:'7. 数组',d:'一排同类数据放在一起',tip:'下标从 0 开始；int a[5] 是 5 个整数的数组。',
+   code:'#include <iostream>\nusing namespace std;\nint main() {\n    int a[3];\n    a[0] = 10; a[1] = 20; a[2] = 30;\n    cout << a[0] + a[1] + a[2] << endl;\n    return 0;\n}'},
+  {t:'8. 函数',d:'把一段代码包成可重复调用的名字',tip:'函数要声明返回类型和参数类型；return 交回结果。',
+   code:'#include <iostream>\nusing namespace std;\nint add(int a, int b) {\n    return a + b;\n}\nint main() {\n    cout << add(3, 4) << endl;\n    return 0;\n}'}
+];
+function cppMakeErr(msg,line){const e=new Error(msg);e.cpp=true;e.line=line||0;return e;}
+function cppRun(source){
+  const out=[];
+  let steps=0,callDepth=0;
+  function bump(){if(++steps>500000)throw cppMakeErr('运行太久啦：可能是循环停不下来，检查 while / for 的条件',0);}
+  /* ---- 预处理：去注释、去 #include / using namespace std ---- */
+  function pre(src){
+    src=String(src==null?'':src).replace(/\r\n?/g,'\n');
+    src=src.replace(/\/\*[\s\S]*?\*\//g,'');
+    src=src.split('\n').map(function(ln){return ln.replace(/\/\/.*$/,'');}).join('\n');
+    src=src.replace(/^\s*#.*$/gm,'').replace(/^\s*using\s+namespace\s+std\s*;.*$/gm,'');
+    return src;
+  }
+  /* ---- 词法 ---- */
+  function tokenize(src){
+    const N=src.length,toks=[];let i=0,line=1;
+    function bad(m){throw cppMakeErr(m,line);}
+    while(i<N){
+      const c=src[i];
+      if(c==='\n'){toks.push({t:'NL',v:'\n',line:line});i++;line++;continue;}
+      if(c===' '||c==='\t'||c==='\u3000'){i++;continue;}
+      if(c==='"'||c==="'"){
+        const q=c;let j=i+1,s='';
+        while(j<N&&src[j]!==q){
+          if(src[j]==='\\'){const e=src[j+1];j+=2;if(e==='n')s+='\n';else if(e==='t')s+='\t';else if(e==='\\')s+='\\';else if(e==='"')s+='"';else if(e==="'")s+="'";else s+=(e||'');}
+          else{s+=src[j];j++;}
+        }
+        if(j>=N)bad('有引号没有合上');
+        toks.push({t:'STR',v:s,line:line});i=j+1;continue;
+      }
+      if(/[0-9]/.test(c)||(c==='.'&&/[0-9]/.test(src[i+1]||''))){
+        let j=i;while(j<N&&/[0-9]/.test(src[j]))j++;
+        if(src[j]==='.'){j++;while(j<N&&/[0-9]/.test(src[j]))j++;}
+        toks.push({t:'NUM',v:parseFloat(src.slice(i,j)),line:line});i=j;continue;
+      }
+      if(/[A-Za-z_]/.test(c)||c.charCodeAt(0)>127){
+        let j=i+1;while(j<N&&(/[A-Za-z0-9_]/.test(src[j])||src.charCodeAt(j)>127))j++;
+        toks.push({t:'NAME',v:src.slice(i,j),line:line});i=j;continue;
+      }
+      const two=src.substr(i,2);
+      if(['==','!=','<=','>=','&&','||','++','--','+=','-=','*=','/=','<<','>>'].indexOf(two)>=0){toks.push({t:'OP',v:two,line:line});i+=2;continue;}
+      if('+-*/%<>=!(){}[],;:'.indexOf(c)>=0){toks.push({t:'OP',v:c,line:line});i++;continue;}
+      bad('看不懂这个符号「'+c+'」');
+    }
+    toks.push({t:'EOF',v:'',line:line});
+    return toks;
+  }
+  /* ---- 两遍式：先解析成 AST，再执行（while/for 循环体可重复执行） ---- */
+  const KW={int:1,double:1,string:1,bool:1,char:1,void:1,if:1,else:1,for:1,while:1,return:1,true:1,false:1,break:1,continue:1};
+  function Parser(toks){
+    let p=0;
+    function T(){return toks[p];}
+    function isName(v){const k=toks[p];return k&&k.t==='NAME'&&k.v===v;}
+    function isOp(v){const k=toks[p];return k&&k.t==='OP'&&k.v===v;}
+    function eatName(v){if(!isName(v))throw cppMakeErr('这里应该写「'+v+'」',T().line);return toks[p++];}
+    function eatOp(v){if(!isOp(v))throw cppMakeErr('这里应该写「'+v+'」',T().line);return toks[p++];}
+    function skipNL(){while(T().t==='NL')p++;}
+    function parsePrimary(){
+      const k=T();
+      if(k.t==='NUM'){p++;return {t:'num',v:k.v,line:k.line};}
+      if(k.t==='STR'){p++;return {t:'str',v:k.v,line:k.line};}
+      if(k.t==='NAME'){
+        if(k.v==='true'){p++;return {t:'const',v:true,line:k.line};}
+        if(k.v==='false'){p++;return {t:'const',v:false,line:k.line};}
+        const name=k.v,line=k.line;p++;
+        if(isOp('(')){p++;const args=[];if(!isOp(')')){while(true){args.push(parseExpr());if(isOp(',')){p++;continue;}break;}}eatOp(')');return {t:'call',name:name,args:args,line:line};}
+        if(isOp('[')){p++;const idx=parseExpr();eatOp(']');return {t:'index',name:name,idx:idx,line:line};}
+        return {t:'var',name:name,line:line};
+      }
+      if(isOp('(')){p++;const e=parseExpr();eatOp(')');return e;}
+      throw cppMakeErr('这里缺少内容',k.line);
+    }
+    function parseUnary(){
+      if(isOp('-')){const k=toks[p++];return {t:'unary',op:'-',e:parseUnary(),line:k.line};}
+      if(isOp('!')){const k=toks[p++];return {t:'unary',op:'!',e:parseUnary(),line:k.line};}
+      return parsePrimary();
+    }
+    function parseMul(){let l=parseUnary();while(isOp('*')||isOp('/')||isOp('%')){const op=toks[p++].v;l={t:'bin',op:op,l:l,r:parseUnary(),line:l.line};}return l;}
+    function parseAdd(){let l=parseMul();while(isOp('+')||isOp('-')){const op=toks[p++].v;l={t:'bin',op:op,l:l,r:parseMul(),line:l.line};}return l;}
+    function parseCmp(){let l=parseAdd();while(isOp('<')||isOp('>')||isOp('<=')||isOp('>=')){const op=toks[p++].v;l={t:'cmp',op:op,l:l,r:parseAdd(),line:l.line};}return l;}
+    function parseEq(){let l=parseCmp();while(isOp('==')||isOp('!=')){const op=toks[p++].v;l={t:'cmp',op:op,l:l,r:parseCmp(),line:l.line};}return l;}
+    function parseAnd(){let l=parseEq();while(isOp('&&')){const k=toks[p++];l={t:'bool',op:'and',l:l,r:parseEq(),line:k.line};}return l;}
+    function parseExpr(){let l=parseAnd();while(isOp('||')){const k=toks[p++];l={t:'bool',op:'or',l:l,r:parseAnd(),line:k.line};}return l;}
+    function parseBlock(){
+      eatOp('{');skipNL();
+      const stmts=[];
+      while(!isOp('}')&&T().t!=='EOF'){stmts.push(parseStmt());skipNL();}
+      eatOp('}');
+      return stmts;
+    }
+    function parseStmt(){
+      const k=T();
+      if(k.t==='NL'){skipNL();return {t:'empty'};}
+      /* 类型名开头：可能是「函数定义 int f(...) {...}」或「变量声明 int x = 1;」 */
+      if(k.t==='NAME'&&(k.v==='int'||k.v==='double'||k.v==='string'||k.v==='bool'||k.v==='void')){
+        const type=k.v;
+        /* peek：类型名后若是「名字 (」，就是函数定义 */
+        const nm1=toks[p+1];
+        if(nm1&&nm1.t==='NAME'&&toks[p+2]&&toks[p+2].t==='OP'&&toks[p+2].v==='('){
+          p++;
+          const nm=T();const fname=nm.v;p++;
+          eatOp('(');const params=[];
+          if(!isOp(')')){while(true){const pt=T();if(pt.t!=='NAME'||!KW[pt.v])throw cppMakeErr('参数类型不对',pt.line);const pttype=pt.v;p++;const pn=T();if(pn.t!=='NAME')throw cppMakeErr('参数名不对',pn.line);p++;params.push({type:pttype,name:pn.v});if(isOp(',')){p++;continue;}break;}}
+          eatOp(')');
+          const body=parseBlock();
+          return {t:'funcdef',name:fname,type:type,params:params,body:body,line:k.line};
+        }
+        /* 否则是变量声明 */
+        p++;
+        const decls=[];
+        while(true){
+          const nm=T();if(nm.t!=='NAME'||KW[nm.v])throw cppMakeErr('变量名不对',nm.line);const name=nm.v,line=nm.line;p++;
+          if(isOp('[')){p++;const sz=parseExpr();eatOp(']');decls.push({name:name,type:type,isArr:true,size:sz,init:null,line:line});}
+          else if(isOp('=')){p++;decls.push({name:name,type:type,isArr:false,init:parseExpr(),line:line});}
+          else{decls.push({name:name,type:type,isArr:false,init:null,line:line});}
+          if(isOp(',')){p++;continue;}
+          break;
+        }
+        eatOp(';');return {t:'decl',decls:decls,line:k.line};
+      }
+      if(k.t==='NAME'&&k.v==='if'){
+        p++;eatOp('(');const cond=parseExpr();eatOp(')');const then=parseBlock();skipNL();
+        let elifs=[],orelse=null;
+        while(isName('else')){p++;skipNL();if(isName('if')){p++;eatOp('(');const c=parseExpr();eatOp(')');elifs.push({c:c,b:parseBlock()});skipNL();}else{orelse=parseBlock();break;}}
+        return {t:'if',cond:cond,then:then,elifs:elifs,orelse:orelse,line:k.line};
+      }
+      if(k.t==='NAME'&&k.v==='while'){
+        p++;eatOp('(');const cond=parseExpr();eatOp(')');const body=parseBlock();
+        return {t:'while',cond:cond,body:body,line:k.line};
+      }
+      if(k.t==='NAME'&&k.v==='for'){
+        p++;eatOp('(');
+        /* init：声明（int i=1）或赋值（i=0）或 i++；声明/赋值不在此吃分号 */
+        let init=null;
+        if(isName('int')||isName('double')||isName('string')||isName('bool')){
+          const type=toks[p++].v;
+          const decls=[];
+          while(true){
+            const nm=T();if(nm.t!=='NAME'||KW[nm.v])throw cppMakeErr('变量名不对',nm.line);const name=nm.v,line=nm.line;p++;
+            if(isOp('=')){p++;decls.push({name:name,type:type,isArr:false,init:parseExpr(),line:line});}
+            else{decls.push({name:name,type:type,isArr:false,init:null,line:line});}
+            if(isOp(',')){p++;continue;}
+            break;
+          }
+          init={t:'decl',decls:decls,line:k.line};
+        }
+        else if(!isOp(';')){
+          const nm=T();
+          if(nm.t==='NAME'&&(isOp('=')||isOp('++')||isOp('--')||toks[p+1]&&toks[p+1].t==='OP'&&['+=','-=','*=','/='].indexOf(toks[p+1].v)>=0)){
+            /* 赋值/自增类：构造 assign/inc/compound 语句 */
+            const name=nm.v,line=nm.line;p++;
+            if(isOp('=')){p++;init={t:'assign',name:name,v:parseExpr(),line:line};}
+            else if(isOp('++')||isOp('--')){const op=toks[p++].v;init={t:'inc',name:name,op:op,line:line};}
+            else{const op=toks[p++].v.slice(0,1);init={t:'compound',name:name,op:op,v:parseExpr(),line:line};}
+          }else{
+            const e=parseExpr();init={t:'expr',e:e};
+          }
+        }
+        eatOp(';');
+        let cond=null;if(!isOp(';'))cond=parseExpr();eatOp(';');
+        /* step：i=i+1 / i++ / i+=2 */
+        let step=null;
+        if(!isOp(')')){
+          const nm=T();
+          if(nm.t==='NAME'&&(toks[p+1]&&(toks[p+1].t==='OP'&&(toks[p+1].v==='++'||toks[p+1].v==='--'||toks[p+1].v==='+='||toks[p+1].v==='-='||toks[p+1].v==='*='||toks[p+1].v==='/='||toks[p+1].v==='=')))){
+            const name=nm.v,line=nm.line;p++;
+            const opv=toks[p].v;
+            if(opv==='++'||opv==='--'){p++;step={t:'inc',name:name,op:opv,line:line};}
+            else if(opv==='='){p++;step={t:'assign',name:name,v:parseExpr(),line:line};}
+            else{p++;step={t:'compound',name:name,op:opv.slice(0,1),v:parseExpr(),line:line};}
+          }else{
+            step=parseExpr();
+          }
+        }
+        eatOp(')');
+        const body=parseBlock();
+        return {t:'for',init:init,cond:cond,step:step,body:body,line:k.line};
+      }
+      if(k.t==='NAME'&&k.v==='return'){
+        p++;let v=null;if(!isOp(';'))v=parseExpr();eatOp(';');return {t:'return',v:v,line:k.line};
+      }
+      if(k.t==='NAME'&&k.v==='break'){p++;eatOp(';');return {t:'break',line:k.line};}
+      if(k.t==='NAME'&&k.v==='continue'){p++;eatOp(';');return {t:'continue',line:k.line};}
+      if(k.t==='NAME'&&k.v==='cout'){
+        p++;const parts=[];
+        while(isOp('<<')){p++;if(isName('endl')){parts.push({endl:true});p++;}else{parts.push({e:parseExpr()});}}
+        eatOp(';');return {t:'cout',parts:parts,line:k.line};
+      }
+      if(k.t==='NAME'&&k.v==='cin'){throw cppMakeErr('cin（键盘输入）在离线编译器里不支持，请直接给变量赋值',k.line);}
+      /* 赋值 / 自增自减 / 数组赋值 / 表达式语句 */
+      if(k.t==='NAME'){
+        const name=k.v,line=k.line;p++;
+        if(isOp('=')){p++;const v=parseExpr();eatOp(';');return {t:'assign',name:name,v:v,line:line};}
+        if(isOp('[')){p++;const idx=parseExpr();eatOp(']');eatOp('=');const v=parseExpr();eatOp(';');return {t:'setidx',name:name,idx:idx,v:v,line:line};}
+        if(isOp('++')||isOp('--')){const op=toks[p++].v;eatOp(';');return {t:'inc',name:name,op:op,line:line};}
+        if(isOp('+=')||isOp('-=')||isOp('*=')||isOp('/=')){const op=toks[p++].v.slice(0,1);const v=parseExpr();eatOp(';');return {t:'compound',name:name,op:op,v:v,line:line};}
+        const e=parseExpr();eatOp(';');return {t:'expr',e:e,line:line};
+      }
+      /* 表达式语句 */
+      const e=parseExpr();eatOp(';');return {t:'expr',e:e,line:k.line};
+    }
+    this.parseProgram=function(){
+      skipNL();
+      const stmts=[];
+      while(T().t!=='EOF'){stmts.push(parseStmt());skipNL();}
+      return stmts;
+    };
+  }
+  /* ---- 执行器 ---- */
+  function Executor(){
+    const funcs={};
+    let mainBody=null;
+    function Env(parent){this.v=Object.create(null);this.p=parent||null;this.types=Object.create(null);}
+    Env.prototype.get=function(n,l){let e=this;while(e){if(Object.prototype.hasOwnProperty.call(e.v,n))return e.v[n];e=e.p;}throw cppMakeErr('变量「'+n+'」还没有定义（要先声明类型再使用）',l);};
+    Env.prototype.set=function(n,val){let e=this;while(e){if(Object.prototype.hasOwnProperty.call(e.v,n)){e.v[n]=val;return;}e=e.p;}this.v[n]=val;};
+    function dflt(type){if(type==='int')return 0;if(type==='double')return 0;if(type==='string')return '';if(type==='bool')return false;return 0;}
+    function cppStr(v){if(v===null||v===undefined)return '';if(v===true)return 'true';if(v===false)return 'false';if(typeof v==='number'){if(Number.isInteger(v))return String(v);return String(Math.round(v*1e10)/1e10);}return String(v);}
+    function truthy(v){return v!==null&&v!==undefined&&v!==false&&v!==0&&v!=='';}
+    function needNum(v,l,w){if(typeof v!=='number')throw cppMakeErr((w||'运算')+'只能用在数字上',l);return v;}
+    function evalExpr(e,env){
+      bump();
+      switch(e.t){
+        case 'num':case 'str':case 'const':return e.v;
+        case 'var':return env.get(e.name,e.line);
+        case 'index':{const a=env.get(e.name,e.line);if(!Array.isArray(a))throw cppMakeErr('「'+e.name+'」不是数组',e.line);return a[needNum(evalExpr(e.idx,env),e.line,'下标')|0];}
+        case 'unary':{const v=evalExpr(e.e,env);if(e.op==='!')return !truthy(v);return -needNum(v,e.line,'负号');}
+        case 'bin':{
+          const l=evalExpr(e.l,env),r=evalExpr(e.r,env);
+          if(e.op==='+'){if(typeof l==='string'||typeof r==='string')return cppStr(l)+cppStr(r);return needNum(l,e.line)+needNum(r,e.line);}
+          if(e.op==='-')return needNum(l,e.line)-needNum(r,e.line);
+          if(e.op==='*')return needNum(l,e.line)*needNum(r,e.line);
+          if(e.op==='/'){const d=needNum(r,e.line);if(d===0)throw cppMakeErr('不能除以 0',e.line);return needNum(l,e.line)/d;}
+          if(e.op==='%'){const d=needNum(r,e.line);if(d===0)throw cppMakeErr('不能除以 0',e.line);return needNum(l,e.line)%d;}
+          throw cppMakeErr('不认识的运算',e.line);
+        }
+        case 'cmp':{
+          const l=evalExpr(e.l,env),r=evalExpr(e.r,env);
+          if(e.op==='==')return l===r;if(e.op==='!=')return l!==r;
+          if(e.op==='<')return l<r;if(e.op==='>')return l>r;if(e.op==='<=')return l<=r;if(e.op==='>=')return l>=r;
+          throw cppMakeErr('不认识的比较',e.line);
+        }
+        case 'bool':{const l=evalExpr(e.l,env);if(e.op==='and')return truthy(l)?truthy(evalExpr(e.r,env)):false;return truthy(l)?true:truthy(evalExpr(e.r,env));}
+        case 'call':return callFunc(e,env);
+      }
+      throw cppMakeErr('看不懂这段代码',e.line||0);
+    }
+    function callFunc(e,env){
+      const f=funcs[e.name];
+      if(!f)throw cppMakeErr('函数「'+e.name+'」还没有定义',e.line);
+      const args=e.args.map(function(a){return evalExpr(a,env);});
+      if(args.length!==f.params.length)throw cppMakeErr('函数 '+e.name+' 需要 '+f.params.length+' 个参数，但给了 '+args.length+' 个',e.line);
+      if(++callDepth>120){callDepth--;throw cppMakeErr('函数调用层数太多',e.line);}
+      const scope=new Env(env);
+      for(let i=0;i<f.params.length;i++){scope.types[f.params[i].name]=f.params[i].type;scope.v[f.params[i].name]=args[i];}
+      let ret=0,hasRet=false;
+      try{execBlock(f.body,scope);}catch(err){if(err&&err.ret){ret=err.v;hasRet=true;}else throw err;}finally{callDepth--;}
+      return hasRet?ret:0;
+    }
+    function execBlock(stmts,env){
+      for(const s of stmts)execStmt(s,env);
+    }
+    function execStmt(s,env){
+      bump();
+      switch(s.t){
+        case 'empty':return;
+        case 'decl':{
+          for(const d of s.decls){
+            if(d.isArr){const n=needNum(evalExpr(d.size,env),d.line,'数组大小')|0;const arr=[];for(let i=0;i<n;i++)arr.push(dflt(d.type));env.types[d.name]=d.type;env.v[d.name]=arr;}
+            else{env.types[d.name]=d.type;env.v[d.name]=d.init?evalExpr(d.init,env):dflt(d.type);}
+          }
+          return;
+        }
+        case 'funcdef':{funcs[s.name]={params:s.params,body:s.body,type:s.type};return;}
+        case 'expr':{evalExpr(s.e,env);return;}
+        case 'assign':{env.set(s.name,evalExpr(s.v,env));return;}
+        case 'setidx':{const a=env.get(s.name,s.line);if(!Array.isArray(a))throw cppMakeErr('「'+s.name+'」不是数组',s.line);a[needNum(evalExpr(s.idx,env),s.line,'下标')|0]=evalExpr(s.v,env);return;}
+        case 'inc':{const cur=env.get(s.name,s.line);env.set(s.name,needNum(cur,s.line)+(s.op==='++'?1:-1));return;}
+        case 'compound':{const cur=env.get(s.name,s.line);const r=evalExpr(s.v,env);const op=s.op;let nv;if(op==='+')nv=needNum(cur,s.line)+needNum(r,s.line);else if(op==='-')nv=needNum(cur,s.line)-needNum(r,s.line);else if(op==='*')nv=needNum(cur,s.line)*needNum(r,s.line);else{const d=needNum(r,s.line);if(d===0)throw cppMakeErr('不能除以 0',s.line);nv=needNum(cur,s.line)/d;}env.set(s.name,nv);return;}
+        case 'cout':{
+          for(const pt of s.parts){if(pt.endl)out.push('');else out.push(cppStr(evalExpr(pt.e,env)));}
+          return;
+        }
+        case 'if':{
+          if(truthy(evalExpr(s.cond,env))){execBlock(s.then,env);return;}
+          for(const el of s.elifs){if(truthy(evalExpr(el.c,env))){execBlock(el.b,env);return;}}
+          if(s.orelse)execBlock(s.orelse,env);
+          return;
+        }
+        case 'while':{
+          while(truthy(evalExpr(s.cond,env))){bump();try{execBlock(s.body,env);}catch(err){if(err&&err.sig==='break')break;if(err&&err.sig==='continue')continue;throw err;}}
+          return;
+        }
+        case 'for':{
+          const scope=new Env(env);
+          if(s.init)execStmt(s.init,scope);
+          while(true){
+            bump();
+            if(s.cond&&!truthy(evalExpr(s.cond,scope)))break;
+            try{execBlock(s.body,scope);}catch(err){if(err&&err.sig==='break')break;if(err&&err.sig==='continue'){/* 继续 */}else throw err;}
+            if(s.step)execStmt(s.step,scope);
+          }
+          return;
+        }
+        case 'return':{throw {ret:true,v:s.v?evalExpr(s.v,env):0};}
+        case 'break':{throw {sig:'break'};}
+        case 'continue':{throw {sig:'continue'};}
+      }
+      throw cppMakeErr('看不懂这一行',s.line||0);
+    }
+    this.run=function(prog){
+      /* 第一遍：收集所有函数定义，找到 main */
+      const top=[];
+      for(const s of prog){if(s.t==='funcdef'){funcs[s.name]={params:s.params,body:s.body,type:s.type};if(s.name==='main')mainBody=s.body;}else{top.push(s);}}
+      const env=new Env(null);
+      if(mainBody){execBlock(mainBody,env);}
+      else{execBlock(top,env);}
+    };
+  }
+  try{
+    const src=pre(source);
+    const toks=tokenize(src);
+    const parser=new Parser(toks);
+    const prog=parser.parseProgram();
+    const ex=new Executor();
+    ex.run(prog);
+    return {ok:true,out:out};
+  }catch(err){
+    if(err&&err.ret){return {ok:true,out:out};}
+    if(err&&err.cpp)return {ok:false,out:out,err:'出错了'+(err.line?'（第 '+err.line+' 行）':'')+'：'+err.message};
+    return {ok:false,out:out,err:'出错了：'+(err&&err.message?err.message:String(err))};
+  }
+}
+
+function cmpOutHTML(){
+  if(!cmpRan)return '<span class="cmp-muted">'+esc(t('compilerEmpty'))+'</span>';
+  const txt=cmpOut||'';
+  if(cmpErr)return '<span class="cmp-err">'+esc(txt)+'</span>';
+  return '<span class="cmp-ok">'+esc(txt||t('compilerNoOut'))+'</span>';
+}
+/* 运行：只更新输出区，不整页重绘 —— 编辑器的光标位置和滚动位置都保留 */
+function runCompiler(){
+  const ta=document.getElementById('cmpEditor');
+  if(ta)cmpCode=ta.value;
+  try{localStorage.setItem(cmpStoreKey(),cmpCode||'');}catch(e){}
+  const r=(cmpLang==='cpp')?cppRun(cmpCode||''):pyRun(cmpCode||'');
+  cmpRan=true;cmpErr=!r.ok;
+  cmpOut=r.ok?r.out.join('\n'):r.err;
+  const pre=document.getElementById('cmpOut');
+  if(pre){pre.innerHTML=cmpOutHTML();
+    /* 手机上输出区常在屏幕下方：运行后把它带到视野里，免得以为没反应 */
+    try{const r=pre.getBoundingClientRect();if(r.bottom>window.innerHeight||r.top<0)pre.scrollIntoView({behavior:'smooth',block:'nearest'});}catch(e){}
+  }
+  else render();
+}
+function screenCompiler(){
+  const outHtml=cmpOutHTML();
+  const langSel='<select class="set-select" data-action="cmp-lang">'+
+    '<option value="py"'+(cmpLang!=='cpp'?' selected':'')+'>Python</option>'+
+    '<option value="cpp"'+(cmpLang==='cpp'?' selected':'')+'>C++</option>'+
+    '</select>';
+  /* 帮助抽屉：默认收起，点开显示该语言的示例与语法提示 */
+  const lessons=(cmpLang==='cpp')?CPP_LESSONS:PY_LESSONS;
+  const helpBody='<div class="cmp-help-body">'+lessons.map(function(x){
+    return '<div class="cmp-help-item"><b>'+esc(x.t)+'</b><span>'+esc(x.d)+'</span>'+
+      (x.tip?'<em>'+esc(x.tip)+'</em>':'')+
+      '<pre class="cmp-help-code">'+esc(x.code)+'</pre></div>';
+  }).join('')+'</div>';
+  return '<div class="wrap">'+topbar(true)+
+    '<div class="tools-head"><div><h1>'+esc(t('compilerTitle'))+'</h1><p>'+esc(t('compilerSub'))+'</p></div></div>'+
+    '<div class="tool-card cmp-card">'+
+      '<div class="cmp-topbar"><span class="cmp-langlabel">'+esc(t('compilerLang'))+'</span>'+langSel+
+      '<button class="btn sm '+(cmpHelpOpen?'':'')+'" data-action="cmp-help">'+esc(t('compilerHelp'))+'</button></div>'+
+      (cmpHelpOpen?('<div class="cmp-help"><div class="cmp-help-head">'+esc(t('compilerHelpTitle'))+'</div>'+helpBody+'</div>'):'')+
+      '<textarea class="cmp-editor" id="cmpEditor" data-action="cmp-code" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off" placeholder="'+esc(t('compilerPlaceholder'))+'">'+esc(cmpCode)+'</textarea>'+
+      '<div class="cmp-bar"><button class="btn primary" data-action="cmp-run">▶ '+esc(t('compilerRun'))+'</button>'+
+      '<button class="btn" data-action="cmp-reset">'+esc(t('compilerReset'))+'</button>'+
+      '<span class="cmp-scroll">'+esc(t('compilerHint'))+'</span></div>'+
+      '<div class="cmp-outwrap"><div class="cmp-outhead">'+esc(t('compilerOut'))+'</div>'+
+      '<pre class="cmp-out" id="cmpOut">'+outHtml+'</pre></div>'+
+      '<div class="tr-hint">'+esc(t('compilerNote'))+'</div>'+
     '</div></div>';
 }
 function screenTools(){
@@ -2403,6 +3527,15 @@ app.addEventListener('click',e=>{
       view=(dm.stage===undefined)?'stage':'map';
       save();render();break;
     }
+    case 'pick-sci':{
+      /* 3.2：理科 / 活动理科各学科统一入口，逻辑与 3.1 的数学完全一致 */
+      const sk=el.dataset.sci;
+      if(!COURSES[sk])break;
+      state.target=sk;
+      const ds=prog();cardIdx=ds.card||0;openUnits={};wyRead=false;
+      view=(ds.stage===undefined)?'stage':'map';
+      save();render();break;
+    }
     case 'pick-stage':{
       const dd=prog(),ns=+el.dataset.s;
       /* 母语课程只开深研两档：常规阶段一律拦下 */
@@ -2487,6 +3620,42 @@ app.addEventListener('click',e=>{
     case 'open-tools':view='tools';render();window.scrollTo(0,0);break;
     case 'tool-tab':toolsTab=el.dataset.tab||'kana';render();break;
     case 'open-translate':view='translate';render();window.scrollTo(0,0);break;
+    case 'open-compiler':view='compiler';render();window.scrollTo(0,0);break;
+    case 'open-code':{
+      /* 3.3：编程课程卡片上的「练习」—— 切到对应语言并打开空白编译器 */
+      const lk=el.dataset.lang;
+      const target=(lk==='cpp')?'cpp':'py';
+      if(cmpLang!==target){
+        try{localStorage.setItem(cmpStoreKey(),cmpCode||'');}catch(e){}
+        cmpLang=target;
+        try{const _c=localStorage.getItem(cmpStoreKey());cmpCode=(_c!==null)?_c:'';}catch(e){}
+      }
+      cmpRan=false;cmpOut='';cmpErr=false;cmpHelpOpen=false;
+      view='compiler';render();window.scrollTo(0,0);break;
+    }
+    case 'toggle-theme-music':{
+      const ta=themeEl();
+      if(!ta){toast(t('themeMusicFail'));break;}
+      if(ta.paused){
+        themePlaying=true;
+        try{const pr=ta.play();if(pr&&pr.catch)pr.catch(()=>{themePlaying=false;render();toast(t('themeMusicFail'));});}catch(e){themePlaying=false;toast(t('themeMusicFail'));}
+      }else{ta.pause();themePlaying=false;}
+      applyThemeVolume();render();break;
+    }
+    case 'check-update':{
+      updCheck(false);break;
+    }
+    case 'cmp-help':{
+      cmpHelpOpen=!cmpHelpOpen;render();break;
+    }
+    case 'cmp-reset':{
+      cmpCode='';cmpRan=false;cmpOut='';cmpErr=false;
+      try{localStorage.setItem(cmpStoreKey(),'');}catch(e){}
+      render();break;
+    }
+    case 'cmp-run':{
+      runCompiler();break;
+    }
     case 'tr-swap':{const a=trFrom(),b=trTo();trFromLang=b;trToLang=a;trResult=null;trSource=null;trApiNote='';trOffNote='';render();break;}
     case 'bd-test':case 'az-test':case 'libre-test':{
       if(el.dataset.busy)break;
@@ -2604,6 +3773,7 @@ app.addEventListener('input',e=>{
   if(!el)return;
   const a=el.dataset.action;
   if(a==='tr-input'){trInput=el.value;trResult=null;trSource=null;trApiNote='';trOffNote='';}
+  else if(a==='cmp-code'){cmpCode=el.value;try{localStorage.setItem(cmpStoreKey(),cmpCode);}catch(e){}}
   else if(a==='bd-appid'){state.trBdAppId=el.value||'';save();}
   else if(a==='bd-key'){state.trBdKey=el.value||'';save();}
   else if(a==='az-key'){state.trAzKey=el.value||'';save();}
@@ -2619,6 +3789,16 @@ app.addEventListener('change',e=>{
   if(a==='tr-from'){trFromLang=el.value;trResult=null;trSource=null;trApiNote='';trOffNote='';render();}
   else if(a==='tr-to'){trToLang=el.value;trResult=null;trSource=null;trApiNote='';trOffNote='';render();}
   else if(a==='tr-offline-first'){state.trOfflineFirst=!!el.checked;save();if(view==='translate'){trResult=null;trSource=null;trApiNote='';trOffNote='';}render();}
+  else if(a==='update-source'){state.updateSource=(el.value==='github')?'github':'gitee';save();render();}
+  else if(a==='cmp-lang'){
+    /* 切换编程语言：保存当前代码到当前语言，读取目标语言的代码，清空输出 */
+    const old=document.getElementById('cmpEditor');
+    if(old)cmpCode=old.value;
+    try{localStorage.setItem(cmpStoreKey(),cmpCode||'');}catch(e){}
+    cmpLang=(el.value==='cpp')?'cpp':'py';
+    try{const _c=localStorage.getItem(cmpStoreKey());cmpCode=(_c!==null)?_c:'';}catch(e){}
+    cmpRan=false;cmpOut='';cmpErr=false;render();
+  }
 });
 /* 网络状态变化：翻译页 / 设置页重新渲染，离线提示条随之出现或消失 */
 window.addEventListener('online',()=>{if(view==='translate')render();});
@@ -2626,7 +3806,44 @@ window.addEventListener('offline',()=>{if(view==='translate')render();});
 /* 从后台回到前台时顺手再同步一次外部图标（Android 原生桥 / 浏览器 favicon） */
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)applyAppIcon();});
 document.addEventListener('keydown',e=>{
+  /* 3.2：编译器编辑器 —— Tab 缩进 4 格、回车自动续缩进、Ctrl/Cmd+Enter 运行 */
+  if(e.target&&e.target.id==='cmpEditor'){
+    const ta=e.target;
+    if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();runCompiler();return;}
+    if(e.key==='Tab'){
+      e.preventDefault();
+      const s=ta.selectionStart,en=ta.selectionEnd,v=ta.value;
+      if(s===en){ta.value=v.slice(0,s)+'    '+v.slice(en);ta.selectionStart=ta.selectionEnd=s+4;}
+      else{
+        const ls=v.lastIndexOf('\n',s-1)+1;
+        let le=v.indexOf('\n',en);if(le<0)le=v.length;
+        const block=v.slice(ls,le).split('\n').map(x=>'    '+x).join('\n');
+        ta.value=v.slice(0,ls)+block+v.slice(le);
+        ta.selectionStart=ls;ta.selectionEnd=ls+block.length;
+      }
+      cmpCode=ta.value;try{localStorage.setItem(cmpStoreKey(),cmpCode);}catch(err){}
+      return;
+    }
+    if(e.key==='Enter'&&!e.shiftKey){
+      e.preventDefault();
+      const s=ta.selectionStart,en=ta.selectionEnd,v=ta.value;
+      const ls=v.lastIndexOf('\n',s-1)+1;
+      const cur=v.slice(ls,s);
+      let ind=(cur.match(/^[ ]*/)||[''])[0];
+      if(/:\s*$/.test(cur))ind+='    ';
+      const ins='\n'+ind;
+      ta.value=v.slice(0,s)+ins+v.slice(en);
+      ta.selectionStart=ta.selectionEnd=s+ins.length;
+      cmpCode=ta.value;try{localStorage.setItem(cmpStoreKey(),cmpCode);}catch(err){}
+      return;
+    }
+    return;
+  }
   if(settingsOpen)return;
+  if(view==='compiler'){
+    if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();runCompiler();}
+    return;
+  }
   if(view==='study'){
     if(e.key==='ArrowLeft'&&cardIdx>0){cardIdx--;prog().card=cardIdx;save();render();}
     else if(e.key==='ArrowRight'&&cardIdx<currentLevel().items.length-1){cardIdx++;prog().card=cardIdx;bumpDaily();save();render();}
@@ -2634,6 +3851,13 @@ document.addEventListener('keydown',e=>{
 });
 if(window.matchMedia)window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{if(state.theme==='system')applyTheme();});
 render();
+/* 3.2：每次打开检查一次更新（本会话内只查这一次，关掉重开再查） */
+try{
+  if(!updAlreadyChecked()){
+    const tm=setTimeout(function(){updCheck(true);},1200);
+    /* 首次启动引导期间不打断；1.2 秒后静默检查 */
+  }
+}catch(e){}
 /* 启动磁盘存档桥：先试一次，再轮询兜底（最多 20 秒） */
 let bridgeTries=0;
 const bridgeTimer=setInterval(()=>{bridgeTries++;if(tryBridge()||bridgeTries>80)clearInterval(bridgeTimer);},250);

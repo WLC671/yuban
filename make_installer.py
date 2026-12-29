@@ -10,14 +10,14 @@
   * 卸载器只删自己的 EXE、快捷方式、开始菜单项和注册表卸载项，保留学习数据。
 
 用法：python make_installer.py [--nsis <makensis.exe 路径>]
-依赖：dist/ 下已有两个 2.1 版 EXE；NSIS 便携版解压在 .tmp/nsis/nsis-3.10/。
+依赖：dist/ 下已有两个最新版 EXE；NSIS 便携版解压在 .tmp/nsis/nsis-3.10/。
 """
 import os
 import shutil
 import subprocess
 import sys
 
-VERSION = "3.1"
+VERSION = "3.3"
 ROOT = os.path.dirname(os.path.abspath(__file__))
 DIST = os.path.join(ROOT, "dist")
 STAGE = os.path.join(ROOT, ".tmp", "nsis_stage")
@@ -27,29 +27,29 @@ OUT = os.path.join(ROOT, ".tmp", "nsis_out")
 APPS = [
     dict(
         id="normal",
-        display="语伴",
-        exe="语伴.exe",
-        src=os.path.join(DIST, "语伴-从零到会.exe"),
+        display="百语匣",
+        exe="百语匣.exe",
+        src=os.path.join(DIST, "百语匣-从零到会.exe"),
         subdir="Yuban",
         regkey="Yuban",
         uninst="Yuban",
         datadir=r"%USERPROFILE%\.yuban",
-        out=os.path.join(DIST, "语伴-%s-安装包.exe" % VERSION),
-        run_desc="现在启动语伴",
-        shortcut="语伴",
+        out=os.path.join(DIST, "百语匣-%s-安装包.exe" % VERSION),
+        run_desc="现在启动百语匣",
+        shortcut="百语匣",
     ),
     dict(
         id="admin",
-        display="语伴 · 管理员版",
-        exe="语伴-管理员破解版.exe",
-        src=os.path.join(DIST, "语伴-管理员破解版.exe"),
+        display="百语匣 · 管理员版",
+        exe="百语匣-管理员破解版.exe",
+        src=os.path.join(DIST, "百语匣-管理员破解版.exe"),
         subdir="YubanAdmin",
         regkey="YubanAdmin",
         uninst="YubanAdmin",
         datadir=r"%USERPROFILE%\.yuban-admin",
-        out=os.path.join(DIST, "语伴-管理员版-%s-安装包.exe" % VERSION),
-        run_desc="现在启动语伴 · 管理员版",
-        shortcut="语伴 · 管理员版",
+        out=os.path.join(DIST, "百语匣-管理员版-%s-安装包.exe" % VERSION),
+        run_desc="现在启动百语匣 · 管理员版",
+        shortcut="百语匣 · 管理员版",
     ),
 ]
 

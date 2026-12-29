@@ -145,7 +145,7 @@ _PROGRAMS = (0xA77F5D77, 0x2E2B, 0x44C3, (0xA6, 0xA2, 0xAB, 0xA6, 0x01, 0x05, 0x
 def find_shortcuts(admin=False):
     """返回需要更新的快捷方式路径列表：桌面 + 开始菜单。"""
     import os
-    name = "语伴 · 管理员版" if admin else "语伴"
+    name = "百语匣 · 管理员版" if admin else "百语匣"
     results = []
     # 桌面（用已知文件夹，兼容重定向到 D 盘等）
     desktop = _known_folder(_DESKTOP) or os.path.join(os.path.expanduser("~"), "Desktop")

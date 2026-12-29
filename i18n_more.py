@@ -12,7 +12,7 @@ build_app 会把它们叠在底稿上：
 MORE = {}
 
 MORE["yue"] = {
-    "appName": "語伴", "appFull": "語伴 · 由零到識", "logo": "語",
+    "appName": "百語匣", "appFull": "百語匣 · 由零到識", "logo": "語",
     "navMap": "課程地圖", "navTools": "工具", "settings": "設定",
     "welcome": "歡迎用 {app}", "targetQ": "想學邊種語言？",
     "levelNum": "第 {n} 關", "stPassed": "已通過", "stCurrent": "而家呢關 · 撳入去",

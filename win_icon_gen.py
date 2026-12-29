@@ -100,7 +100,7 @@ _ROOT = os.path.dirname(os.path.abspath(__file__))
 # 逐一指定能正确渲染它的字体，避免字形落到 .notdef 方框。
 # 顺序 = 优先（存在则用），后面的作为兜底。
 _FONT_TABLE = {
-    # 汉字「语伴」「語伴」
+    # 汉字「百语匣」「百語匣」
     "zh": [r"C:\Windows\Fonts\msyh.ttc", r"C:\Windows\Fonts\msyhbd.ttc", r"C:\Windows\Fonts\simhei.ttf"],
     # 日文假名「ゴバン」「ユバン」
     "ja": [r"C:\Windows\Fonts\msyh.ttc", r"C:\Windows\Fonts\meiryo.ttc", r"C:\Windows\Fonts\malgun.ttf"],
@@ -129,7 +129,7 @@ _FONT_TABLE = {
     "khmr": [r"C:\Windows\Fonts\LeelawUI.ttf"],
     "mymr": [r"C:\Windows\Fonts\mmrtext.ttf"],
     "brai": [r"C:\Windows\Fonts\seguisym.ttf"],
-    # 拉丁 / 默认「yuban」「语伴」
+    # 拉丁 / 默认「yuban」「百语匣」
     "_": [r"C:\Windows\Fonts\msyh.ttc", r"C:\Windows\Fonts\segoeui.ttf", r"C:\Windows\Fonts\arial.ttf"],
 }
 

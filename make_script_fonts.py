@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """下载 Noto Sans 各文字系统的 woff2 切片，供 build_app 按“实际用到的字符”内嵌。
 
-不管用户选什么母语、系统装没装对应文字字体，语伴里这些语言的文字都能显示。
+不管用户选什么母语、系统装没装对应文字字体，百语匣里这些语言的文字都能显示。
 用法：python make_script_fonts.py
 """
 import hashlib

@@ -231,6 +231,7 @@ SIDE_UNITS.update(V31_UNITS)
 
 from wenyan_data import WENYAN
 from ain_ko import ain_to_hangul
+from yue_phon import yue_to_hangul
 
 # ===== 每单元的"词组 + 语法 + 句子"扩展内容 =====
 # 单元 3-20：九门语言通用；21-30：只有英语课程会用到
@@ -1113,6 +1114,29 @@ COURSES = build()
 from math_data import build_math_course
 COURSES["math"] = build_math_course()
 
+# 3.2：理科扩科（物理 / 化学 / 生物，初中）+ 活动理科（小学科学 / 地理）——同样不属于语言
+from physics_data import build_physics_course
+from chemistry_data import build_chemistry_course
+from biology_data import build_biology_course
+from primary_science_data import build_primary_science_course
+from geography_data import build_geography_course
+COURSES["phy"] = build_physics_course()
+COURSES["chem"] = build_chemistry_course()
+COURSES["bio"] = build_biology_course()
+COURSES["sci"] = build_primary_science_course()
+COURSES["geo"] = build_geography_course()
+
+# 3.2：编程课（Python 与 C++，两门平级的独立课程，互不从属）——同样不属于语言
+from coding_data import build_python_course, build_cpp_course
+_py = build_python_course()
+_cpp = build_cpp_course()
+_py["coding"] = True
+_py["compilerLang"] = "py"
+_cpp["coding"] = True
+_cpp["compilerLang"] = "cpp"
+COURSES["py"] = _py
+COURSES["cpp"] = _cpp
+
 
 def audio_jobs():
     """返回 [(aid, 朗读文本, 语言)]，同 aid 只出现一次。语法卡没有自己的朗读文本，跳过。"""
@@ -1129,6 +1153,8 @@ def audio_jobs():
                     continue
                 if lang == "ain":
                     text = ain_to_hangul(text)     # 阿伊努语片假名转韩文谚文后交韩语语音库朗读
+                elif lang == "yue":
+                    text = yue_to_hangul(text)     # 粤语粤拼转韩文谚文，避免单字母被读成字母名
                 seen.add(it["aid"])
                 jobs.append((it["aid"], text, lang))
     return jobs

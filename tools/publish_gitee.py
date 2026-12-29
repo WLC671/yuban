@@ -61,20 +61,40 @@ VERSION_SPECS = {
     "v2.2": [
         ("dist/语伴-2.2-安装包.exe", "Windows 10/11 64 位"),
         ("dist/语伴-管理员版-2.2-安装包.exe", "Windows 10/11 64 位（管理员版）"),
-        ("dist/语伴-从零到会.exe", "Windows 10/11 64 位（免安装）"),
-        ("dist/语伴-管理员破解版.exe", "Windows 10/11 64 位（免安装·管理员版）"),
+        ("dist/百语匣-从零到会.exe", "Windows 10/11 64 位（免安装）"),
+        ("dist/百语匣-管理员破解版.exe", "Windows 10/11 64 位（免安装·管理员版）"),
         ("dist-android/语伴-2.2.apk", "Android 7.0+"),
     ],
     "v3.1": [
         ("dist/语伴-3.1-安装包.exe", "Windows 10/11 64 位"),
         ("dist/语伴-管理员版-3.1-安装包.exe", "Windows 10/11 64 位（管理员版）"),
-        ("dist/语伴-从零到会.exe", "Windows 10/11 64 位（免安装）"),
-        ("dist/语伴-管理员破解版.exe", "Windows 10/11 64 位（免安装·管理员版）"),
+        ("dist/百语匣-从零到会.exe", "Windows 10/11 64 位（免安装）"),
+        ("dist/百语匣-管理员破解版.exe", "Windows 10/11 64 位（免安装·管理员版）"),
         ("dist-android/语伴-3.1.apk", "Android 7.0+"),
         ("release/宣传素材/语伴3.1-宣传视频.mp4", "宣传片 · 2 分 30 秒 · 1080p（3.0 + 3.1 融合版）"),
     ],
+    "v3.2": [
+        ("dist/百语匣-3.2-安装包.exe", "Windows 10/11 64 位"),
+        ("dist/百语匣-管理员版-3.2-安装包.exe", "Windows 10/11 64 位（管理员版）"),
+        ("dist-android/百语匣-3.2.apk", "Android 7.0+"),
+    ],
+    "v3.3": [
+        ("dist/百语匣-3.3-安装包.exe", "Windows 10/11 64 位"),
+        ("dist/百语匣-管理员版-3.3-安装包.exe", "Windows 10/11 64 位（管理员版）"),
+        ("dist/百语匣-从零到会.exe", "Windows 10/11 64 位（免安装）"),
+        ("dist/百语匣-管理员破解版.exe", "Windows 10/11 64 位（免安装·管理员版）"),
+        ("dist-android/百语匣-3.3.apk", "Android 7.0+"),
+    ],
 }
-ORDER = ["v1.2", "v1.3", "v1.4", "v2.0", "v2.1", "v2.2", "v3.1"]
+ORDER = ["v1.2", "v1.3", "v1.4", "v2.0", "v2.1", "v2.2", "v3.1", "v3.2", "v3.3"]
+
+# 发行版标题里的软件名：v3.2 起对外改叫「百语匣」，更早的版本保持历史名称「语伴」
+BRAND_DEFAULT = "语伴"
+BRAND_OVERRIDE = {"v3.2": "百语匣", "v3.3": "百语匣"}
+
+
+def brand_of(tag):
+    return BRAND_OVERRIDE.get(tag, BRAND_DEFAULT)
 
 
 def die(msg):
@@ -204,13 +224,13 @@ def publish(tag, token, dry_run=False, update_notes=False):
         print("· 发行版 %s 已存在（id %s）" % (tag, rel["id"]))
         if update_notes:
             code, rel = request_json("PATCH", "/repos/%s/%s/releases/%s" % (OWNER, REPO, rel["id"]),
-                                     token, {"name": "语伴 %s" % tag.lstrip("v"), "body": notes})
+                                     token, {"name": "%s %s" % (brand_of(tag), tag.lstrip("v")), "body": notes})
             if code not in (200, 201):
                 print("  ! 更新说明失败：%s %s" % (code, rel.get("message")))
     elif code == 404:
         code, rel = request_json("POST", "/repos/%s/%s/releases" % (OWNER, REPO), token, {
             "tag_name": tag,
-            "name": "语伴 %s" % tag.lstrip("v"),
+            "name": "%s %s" % (brand_of(tag), tag.lstrip("v")),
             "body": notes,
             "prerelease": False,
         })

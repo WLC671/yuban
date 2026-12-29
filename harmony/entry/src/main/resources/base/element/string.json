@@ -2,15 +2,15 @@
   "string": [
     {
       "name": "module_desc",
-      "value": "语伴主模块"
+      "value": "百语匣主模块"
     },
     {
       "name": "EntryAbility_desc",
-      "value": "语伴 · 从零到会"
+      "value": "百语匣 · 从零到会"
     },
     {
       "name": "EntryAbility_label",
-      "value": "语伴"
+      "value": "百语匣"
     }
   ]
 }

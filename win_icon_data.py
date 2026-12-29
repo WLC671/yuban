@@ -4,7 +4,7 @@
 与前端保持严格一致：
   * 配色表从 app_template.html 的 `.badge.<lang>` CSS 抽取（和 build_app.py 同款正则），
     每个语言对应一个两色渐变 [起色, 止色]。
-  * 图标文字（母语）映射 = LOGOS（build_app.py 里的 LOGOS 字典），空代码 = 默认「语伴」。
+  * 图标文字（母语）映射 = LOGOS（build_app.py 里的 LOGOS 字典），空代码 = 默认「百语匣」。
   * 默认品牌紫 = ['#6366f1', '#a855f7']（对应前端 ICON_DEFAULT_COLORS）。
 
 本模块只做数据，不依赖 curriculum / i18n 等重型依赖，PyInstaller 打包时也能轻量导入。
@@ -18,9 +18,9 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 DEFAULT_COLORS = ["#6366f1", "#a855f7"]
 
 
-# 与 build_app.py 的 LOGOS 完全一致（各语言「语伴 / yuban」的本语言写法）
+# 与 build_app.py 的 LOGOS 完全一致（各语言「百语匣 / yuban」的本语言写法）
 LOGOS = {
-    "zh": "语伴", "yue": "語伴", "en": "yuban", "ja": "ゴバン", "ko": "어반",
+    "zh": "语", "yue": "語", "en": "yuban", "ja": "ゴバン", "ko": "어반",
     "es": "yuban", "de": "yuban", "fr": "yuban", "ru": "юбан", "th": "ยูบาน",
     "eo": "yuban",
     "ain": "ユバン", "bo": "ཡུ་བན", "mn": "юбан", "ug": "يۇبان",
@@ -31,8 +31,8 @@ LOGOS = {
     "ps": "یوبان", "sw": "yuban", "yo": "yuban", "ig": "yuban", "am": "ዩባን",
     "gn": "yuban", "qu": "yuban", "id": "yuban", "fil": "yuban", "jv": "yuban",
     "haw": "yuban",
-    "sh": "语伴", "sc": "语伴", "nan": "语伴", "hak": "语伴",
-    "teo": "语伴", "wz": "语伴", "nt": "语伴", "brl": "⠽⠥⠃⠁⠝",
+    "sh": "语", "sc": "语", "nan": "语", "hak": "语",
+    "teo": "语", "wz": "语", "nt": "语", "brl": "⠽⠥⠃⠁⠝",
     "is": "yuban", "fo": "yuban", "cy": "yuban", "ga": "yuban", "gd": "yuban",
     "eu": "yuban", "ca": "yuban", "gl": "yuban", "sl": "yuban", "lt": "yuban",
     "lv": "yuban", "et": "yuban", "fi": "yuban", "hu": "yuban", "mt": "yuban",
@@ -42,7 +42,7 @@ LOGOS = {
 }
 
 
-# 图标文字（母语）候选：空 = 默认「语伴」；其余覆盖应用内全部语言（含简繁变体）。
+# 图标文字（母语）候选：空 = 默认「百语匣」；其余覆盖应用内全部语言（含简繁变体）。
 ICON_TEXTS = ["", "zh-CN", "zh-TW", "zh-SG"] + [k for k in LOGOS if k != "zh"]
 
 def load_icon_colors():
@@ -79,7 +79,7 @@ _FALLBACK_COLORS = {
 }
 
 # 图标文字（母语）的简繁变体
-VARIANT_LOGOS = {"zh-CN": "语伴", "zh-TW": "語伴", "zh-SG": "语伴"}
+VARIANT_LOGOS = {"zh-CN": "语", "zh-TW": "語", "zh-SG": "语"}
 
 # 模块加载时一次性算好，供多次调用复用：
 # 以静态表为底，源码运行时再用模板里的最新 CSS 覆盖一遍（保证两边永远一致）。
@@ -95,13 +95,13 @@ def icon_color_of(code):
 
 
 def icon_text_of(code):
-    """图标文字（母语）：code 为空 -> 默认「语伴」，否则取变体或 LOGOS[code]。"""
+    """图标文字（母语）：code 为空 -> 默认「语」（图标只画这一个字），否则取变体或 LOGOS[code]。"""
     if code:
         if code in VARIANT_LOGOS:
             return VARIANT_LOGOS[code]
         if code in LOGOS:
             return LOGOS[code]
-    return "语伴"
+    return "语"
 
 
 if __name__ == "__main__":

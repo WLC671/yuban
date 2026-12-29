@@ -7,8 +7,8 @@ UI_LANGS = ["zh", "en", "ja", "ko", "es", "de"]
 # 每个 key 对应 [中文, English, 日本語, 한국어, Español, Deutsch]
 UI = {
     # —— 品牌与通用 ——
-    "appName":   ["语伴", "LingoPal", "語伴", "말동무", "LingoAmigo", "Sprachfreund"],
-    "appFull":   ["语伴 · 从零到会", "LingoPal · Zero to Fluent", "語伴 · ゼロから上達",
+    "appName":   ["百语匣", "LingoPal", "百語匣", "말동무", "LingoAmigo", "Sprachfreund"],
+    "appFull":   ["百语匣 · 从零到会", "LingoPal · Zero to Fluent", "百語匣 · ゼロから上達",
                   "말동무 · 기초부터 마스터", "LingoAmigo · De cero a experto",
                   "Sprachfreund · Von null zur Meisterschaft"],
     "logo":      ["语", "L", "語", "말", "L", "S"],
@@ -199,6 +199,18 @@ UI = {
     "reviewToast":["复习模式：从第一张卡片重新学起", "Review mode: restart from the first card",
                    "復習モード：最初のカードから学習", "복습 모드: 첫 카드부터 다시 학습",
                    "Modo repaso: empieza desde la primera tarjeta", "Wiederholung: ab der ersten Karte"],
+
+    # —— 检查更新（3.2）——
+    "updateCheck":["检查更新", "Check for updates", "更新を確認", "업데이트 확인", "Buscar actualizaciones", "Nach Updates suchen"],
+    "updateChecking":["正在检查更新…", "Checking for updates…", "更新を確認中…", "업데이트 확인 중…", "Buscando actualizaciones…", "Suche nach Updates…"],
+    "updateLatest":["已是最新版本", "You're up to date", "最新バージョンです", "최신 버전입니다", "Ya estás al día", "Auf dem neuesten Stand"],
+    "updateFound":["发现新版本 {v}", "New version {v} available", "新バージョン {v} があります", "새 버전 {v} 사용 가능", "Nueva versión {v} disponible", "Neue Version {v} verfügbar"],
+    "updateGoDownload":["去下载", "Download", "ダウンロード", "다운로드", "Descargar", "Herunterladen"],
+    "updateFail":["检查失败，请检查网络", "Update check failed — check your connection", "確認に失敗しました（ネットワークを確認）", "확인 실패, 네트워크 확인", "Falló la búsqueda — revisa la conexión", "Suche fehlgeschlagen — Verbindung prüfen"],
+    "updateSource":["更新源", "Update source", "更新ソース", "업데이트 소스", "Fuente de actualización", "Update-Quelle"],
+    "updateSourceGitee":["Gitee（中国推荐）", "Gitee (recommended in China)", "Gitee（中国で推奨）", "Gitee（중국 권장）", "Gitee (recomendado en China)", "Gitee (in China empfohlen)"],
+    "updateSourceGithub":["GitHub（中国不建议，海外推荐）", "GitHub (not recommended in China; recommended overseas)", "GitHub（中国では非推奨、海外で推奨）", "GitHub（중국 비권장, 해외 권장）", "GitHub (no recomendado en China; recomendado en el extranjero)", "GitHub (in China nicht empfohlen, im Ausland empfohlen)"],
+    "updateHint":["每次打开应用检查一次更新。中国大陆用户请优先使用 Gitee。", "Checks once each time the app opens. Users in China should prefer Gitee.", "アプリ起動時に毎回一度更新を確認します。中国の方は Gitee を推奨します。", "앱을 열 때마다 한 번씩 업데이트를 확인합니다. 중국 사용자는 Gitee를 권장합니다.", "Comprueba una vez al abrir la app. En China, preferir Gitee.", "Prüft bei jedem Öffnen einmal. Nutzer in China sollten Gitee bevorzugen."],
 }
 
 # 关卡标题/描述英文对照（界面非中文时用英文显示关卡名，让 British / 其他语言用户看得懂）

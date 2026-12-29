@@ -12,17 +12,18 @@ from i18n_v2 import V2
 from i18n_v21 import V21
 from i18n_more import MORE
 from lang_names import LOCAL_NAMES
+from proper_nouns import NORM_PROPER as PROPER_NOUNS
 from translate_data import build_dict as _build_dict
 
-VERSION = "3.1"
+VERSION = "3.3"
 
 # 之后陆续上线的活动语言（只显示名字，做一门加一门）；夏威夷语已在 2.1 正式上线
 ACTIVITY_SOON = ["Kernewek"]
 
-# 2.1 顶栏 logo：随当前目标语言变字样（用该语言自己的文字写“语伴 / yuban”），
+# 2.1 顶栏 logo：随当前目标语言变字样（用该语言自己的文字写品牌字样，如 yuban / 语伴）；图标文字取首字「语」
 # 底色沿用选语言界面 .badge.<lang> 的渐变，所以图标和卡片一眼对得上。
 LOGOS = {
-    "zh": "语伴", "yue": "語伴", "en": "yuban", "ja": "ゴバン", "ko": "어반",
+    "zh": "语", "yue": "語", "en": "yuban", "ja": "ゴバン", "ko": "어반",
     "es": "yuban", "de": "yuban", "fr": "yuban", "ru": "юбан", "th": "ยูบาน",
     "eo": "yuban",
     "ain": "ユバン", "bo": "ཡུ་བན", "mn": "юбан", "ug": "يۇبان",
@@ -34,8 +35,8 @@ LOGOS = {
     "gn": "yuban", "qu": "yuban", "id": "yuban", "fil": "yuban", "jv": "yuban",
     "haw": "yuban",
     # 3.0 新增：方言与盲文
-    "sh": "语伴", "sc": "语伴", "nan": "语伴", "hak": "语伴",
-    "teo": "语伴", "wz": "语伴", "nt": "语伴", "brl": "⠽⠥⠃⠁⠝",
+    "sh": "语", "sc": "语", "nan": "语", "hak": "语",
+    "teo": "语", "wz": "语", "nt": "语", "brl": "⠽⠥⠃⠁⠝",
     # 3.1 追加：30 门欧洲 / 中亚 / 东南亚 / 原住民语言
     "is": "yuban", "fo": "yuban", "cy": "yuban", "ga": "yuban", "gd": "yuban",
     "eu": "yuban", "ca": "yuban", "gl": "yuban", "sl": "yuban", "lt": "yuban",
@@ -261,13 +262,18 @@ EXTRA = {
                       "Importieren überschreibt den gesamten Fortschritt. Fortfahren?"],
     # —— 3.1 修订：理科·数学 / 文言文深研 / 方言说明 ——
     "scienceTag":   ["理科", "Science", "理科", "이과", "Ciencias", "Naturwissenschaften"],
-    "scienceSection": ["理科", "Science", "理科", "이과", "Ciencias", "Naturwissenschaften"],
-    "scienceNote":  ["只开数学：按人教版教材，从小学一年级到高中三年级共 12 个阶段",
-                     "Mathematics only: PEP textbooks, 12 stages from Grade 1 to Senior 3",
-                     "数学のみ：人教版教材に沿って小学 1 年から高校 3 年まで全 12 段階",
-                     "수학만: 인민교육판 교재에 따라 초등 1학년부터 고등 3학년까지 12단계",
-                     "Solo matemáticas: edición PEP, 12 cursos de primaria a bachillerato",
-                     "Nur Mathematik: PEP-Lehrplan, 12 Stufen von Klasse 1 bis zur Oberstufe"],
+    "scienceSection": ["数学 · 物理 · 化学 · 生物",
+                       "Maths · Physics · Chemistry · Biology",
+                       "数学・物理・化学・生物",
+                       "수학 · 물리 · 화학 · 생물",
+                       "Matemáticas · Física · Química · Biología",
+                       "Mathematik · Physik · Chemie · Biologie"],
+    "scienceNote":  ["数学（小学—高中）· 物理 / 化学 / 生物（初中）：按人教版教材编排",
+                     "Math (Grades 1–12), Physics / Chemistry / Biology (junior high): based on PEP textbooks",
+                     "数学（小 1〜高 3）・物理／化学／生物（中学校）：人教版教材に沿って編成",
+                     "수학(초1~고3) · 물리/화학/생물(중학): 인민교육판 교재에 맞춰 구성",
+                     "Matemáticas (1.º primaria–3.º bachillerato), Física / Química / Biología (ESO): según libros PEP",
+                     "Mathematik (Klasse 1–12), Physik / Chemie / Biologie (Sek I): nach PEP-Lehrbüchern"],
     "mathName":     ["数学", "Mathematics", "数学", "수학", "Matemáticas", "Mathematik"],
     "mathRange":    ["人教版 · 12 个年级", "PEP edition · 12 grades", "人教版・12 学年",
                      "인민교육판 · 12개 학년", "Edición PEP · 12 cursos", "PEP-Ausgabe · 12 Schulstufen"],
@@ -298,6 +304,124 @@ EXTRA = {
     "wyCardTag":    ["文言字词", "Classical word", "文語の語句", "문언 어휘", "Palabra clásica", "Klassisches Wort"],
     "wyCardsCount": ["文言抽卡 · 8 张", "Classical cards · 8", "文語カード・8 枚", "문언 카드 · 8장", "Tarjetas clásicas · 8", "Klassische Karten · 8"],
     "mathCardTag":  ["数学", "Math", "数学", "수학", "Matemáticas", "Mathe"],
+
+    # —— 3.2：理科扩科（物理 / 化学 / 生物）+ 活动理科（小学科学 / 地理）——
+    "phyName":      ["物理", "Physics", "物理", "물리", "Física", "Physik"],
+    "phyRange":     ["人教版 · 初中 3 学段", "PEP · 3 junior stages", "人教版・中学 3 段階",
+                     "인민교육판 · 중학 3단계", "PEP · 3 cursos de ESO", "PEP · 3 Stufen Sekundarstufe"],
+    "phyTag":       ["物理", "Physics", "物理", "물리", "Física", "Physik"],
+    "chemName":     ["化学", "Chemistry", "化学", "화학", "Química", "Chemie"],
+    "chemRange":    ["人教版 · 初中 2 学段", "PEP · 2 junior stages", "人教版・中学 2 段階",
+                     "인민교육판 · 중학 2단계", "PEP · 2 cursos de ESO", "PEP · 2 Stufen Sekundarstufe"],
+    "chemTag":      ["化学", "Chemistry", "化学", "화학", "Química", "Chemie"],
+    "bioName":      ["生物", "Biology", "生物", "생물", "Biología", "Biologie"],
+    "bioRange":     ["人教版 · 初中 4 学段", "PEP · 4 junior stages", "人教版・中学 4 段階",
+                     "인민교육판 · 중학 4단계", "PEP · 4 cursos de ESO", "PEP · 4 Stufen Sekundarstufe"],
+    "bioTag":       ["生物", "Biology", "生物", "생물", "Biología", "Biologie"],
+    "sciName":      ["小学科学", "Primary Science", "小学校理科", "초등 과학",
+                     "Ciencia de primaria", "Naturwissenschaft (Grundschule)"],
+    "sciRange":     ["小学 1–6 年级 · 6 学段", "Grades 1–6 · 6 stages", "小学 1〜6 年・6 段階",
+                     "초등 1~6학년 · 6단계", "1.º–6.º de primaria · 6 cursos", "Klasse 1–6 · 6 Stufen"],
+    "sciTag":       ["小学科学", "Primary Science", "小学校理科", "초등 과학", "Ciencia de primaria", "Sachkunde"],
+    "geoName":      ["地理", "Geography", "地理", "지리", "Geografía", "Geografie"],
+    "geoRange":     ["看风景懂原理 · 2 个主题", "Scenery & why · 2 themes", "風景としくみ・2 テーマ",
+                     "풍경과 원리 · 2테마", "Paisajes y por qué · 2 temas", "Landschaften & warum · 2 Themen"],
+    "geoTag":       ["地理", "Geography", "地理", "지리", "Geografía", "Geografie"],
+    "sciStageQ":    ["选择学段", "Choose a stage", "段階を選ぶ", "단계 선택", "Elige una etapa", "Stufe wählen"],
+    "sciStageSub":  ["按人教版教材编排，选一个学段开始，各学段独立记进度",
+                     "Based on the PEP textbooks. Pick a stage to start; each keeps its own progress",
+                     "人教版教材に沿って構成。段階を選んで開始、段階ごとに進捗を保存",
+                     "인민교육판 교재에 맞춰 구성. 단계를 골라 시작하고 단계별로 진도를 저장",
+                     "Según los libros PEP. Elige una etapa para empezar; cada una guarda su progreso",
+                     "Nach den PEP-Lehrbüchern. Wähle eine Stufe; jede speichert ihren Fortschritt"],
+    "actSciTag":    ["活动", "Event", "イベント", "이벤트", "Evento", "Event"],
+    "actSciSection": ["活动理科", "Science Activities", "活動理科", "활동 이과", "Ciencias activas", "Naturwissenschaft zum Einstieg"],
+    "actSciNote":   ["小学科学 · 地理：给理化生打底，看风景懂原理，轻松入门",
+                     "Primary Science · Geography: a friendly start for physics, chemistry and biology — learn by scenery and why",
+                     "小学校理科・地理：理科の土台づくり。風景からしくみを学ぶ入門",
+                     "초등 과학 · 지리: 이과의 기초를 쌓고 풍경으로 원리를 배우는 입문",
+                     "Ciencia de primaria · Geografía: una base amable para física, química y biología",
+                     "Naturwissenschaft (Grundschule) · Geografie: ein sanfter Einstieg in Physik, Chemie und Biologie"],
+
+    # —— 3.2：编程课（Python / C++，两门平级独立课程）——
+    "codeTag":      ["编程", "Coding", "プログラミング", "코딩", "Programación", "Programmieren"],
+    "codeSection":  ["编程 · Python · C++", "Coding · Python · C++", "プログラミング・Python・C++",
+                     "코딩 · Python · C++", "Programación · Python · C++", "Programmieren · Python · C++"],
+    "codeNote":     ["两门独立的编程课：各学各的，互不从属。点「练习」打开空白编译器自由写代码。",
+                     "Two separate coding courses — independent of each other. Tap Practice to open the blank compiler.",
+                     "2つの独立したプログラミングコース。それぞれ独立。練習で空のコンパイラを開いて自由に書けます。",
+                     "서로 독립된 두 코딩 과정. 연습을 눌러 빈 컴파일러를 열고 자유롭게 작성하세요.",
+                     "Dos cursos de programación independientes. Toca Practicar para abrir el compilador en blanco.",
+                     "Zwei eigenständige Programmierkurse. Tippe Üben, um den leeren Compiler zu öffnen."],
+    "codePractice": ["练习", "Practice", "練習", "연습", "Practicar", "Üben"],
+    "pyName":       ["Python", "Python", "Python", "Python", "Python", "Python"],
+    "pyRange":      ["入门 · 2 学段", "Basics · 2 stages", "入門・2 段階", "입문 · 2단계", "Básico · 2 cursos", "Grundlagen · 2 Stufen"],
+    "pyTag":        ["Python", "Python", "Python", "Python", "Python", "Python"],
+    "cppName":      ["C++", "C++", "C++", "C++", "C++", "C++"],
+    "cppRange":     ["入门 · 2 学段", "Basics · 2 stages", "入門・2 段階", "입문 · 2단계", "Básico · 2 cursos", "Grundlagen · 2 Stufen"],
+    "cppTag":       ["C++", "C++", "C++", "C++", "C++", "C++"],
+    "codeStageQ":   ["选择阶段", "Choose a stage", "段階を選ぶ", "단계 선택", "Elige una etapa", "Stufe wählen"],
+    "codeStageSub": ["基础 → 进阶，选一个阶段开始，各阶段独立记进度",
+                     "Basics → Advanced. Pick a stage to start; each keeps its own progress",
+                     "基礎→応用。段階を選んで開始、段階ごとに進捗を保存",
+                     "기초 → 심화. 단계를 골라 시작하고 단계별로 진도를 저장",
+                     "Básico → Avanzado. Elige una etapa; cada una guarda su progreso",
+                     "Grundlagen → Fortgeschritten. Wähle eine Stufe; jede speichert ihren Fortschritt"],
+
+    # —— 3.2：编译器（百语匣翻译旁边）——
+    "compilerTitle": ["编译器", "Compiler", "コンパイラ", "컴파일러", "Compilador", "Compiler"],
+    "compilerSub":  ["打开即空白编辑区，自由写代码、点运行：支持 Python 与 C++ 入门语法",
+                     "A blank editor that's yours to fill — write and run Python or C++ basics",
+                     "開くとまっさらな編集エリア。自由にコードを書いて実行：Python と C++ の基本文法に対応",
+                     "열면 빈 편집기. 자유롭게 코드를 쓰고 실행: Python과 C++ 기본 문법 지원",
+                     "Un editor en blanco para ti: escribe y ejecuta Python o C++ básico",
+                     "Ein leerer Editor für dich – schreibe und starte Python- oder C++-Grundlagen"],
+    "compilerRun":  ["运行", "Run", "実行", "실행", "Ejecutar", "Ausführen"],
+    "compilerReset": ["清空", "Clear", "クリア", "비우기", "Limpiar", "Leeren"],
+    "compilerOut":  ["输出", "Output", "出力", "출력", "Salida", "Ausgabe"],
+    "compilerLang": ["语言", "Language", "言語", "언어", "Idioma", "Sprache"],
+    "compilerHelp": ["帮助", "Help", "ヘルプ", "도움말", "Ayuda", "Hilfe"],
+    "compilerHelpTitle": ["示例与语法提示", "Examples & syntax tips", "例と文法のヒント", "예제 및 문법 팁", "Ejemplos y consejos de sintaxis", "Beispiele & Syntax-Tipps"],
+    "compilerPlaceholder": ["在这里自由编写代码…", "Write your code here freely…", "ここに自由にコードを書いてください…", "여기에 자유롭게 코드를 작성하세요…", "Escribe tu código aquí…", "Schreibe hier deinen Code…"],
+    "compilerLesson": ["小课", "Mini lessons", "ミニレッスン", "미니 레슨", "Lecciones", "Lektionen"],
+    "compilerHint": ["支持入门基础语法（变量、运算、判断、循环、列表/数组、函数），出错会提示第几行。",
+                     "Supports the basics (variables, maths, if, loops, lists/arrays, functions); errors show the line number.",
+                     "基本文法のみ対応（変数・計算・条件分岐・繰り返し・リスト／配列・関数）。エラーは行番号付き。",
+                     "기본 문법만 지원(변수, 연산, 조건문, 반복문, 리스트/배열, 함수). 오류는 줄 번호로 표시.",
+                     "Soporta lo básico (variables, cálculo, if, bucles, listas/matrices, funciones); los errores muestran la línea.",
+                     "Unterstützt die Grundlagen (Variablen, Rechnen, if, Schleifen, Listen/Arrays, Funktionen); Fehler nennen die Zeile."],
+    "compilerEmpty": ["还没有输出，改一改代码再点「运行」。",
+                      "No output yet — edit the code and press Run.",
+                      "まだ出力がありません。コードを変えて「実行」を押してください。",
+                      "아직 출력이 없습니다. 코드를 고치고 '실행'을 누르세요.",
+                      "Aún no hay salida: edita el código y pulsa Ejecutar.",
+                      "Noch keine Ausgabe – Code ändern und „Ausführen“ drücken."],
+    "compilerNote": ["语法由应用自带的迷你解释器执行，完全离线，不联网。",
+                     "Runs on a built-in mini interpreter — fully offline, nothing leaves your device.",
+                     "アプリ内蔵のミニインタプリタで実行。完全オフラインで通信しません。",
+                     "앱 내장 미니 인터프리터로 실행. 완전 오프라인이며 통신하지 않습니다.",
+                     "Se ejecuta en un mini intérprete integrado, totalmente sin conexión.",
+                     "Läuft in einem eingebauten Mini-Interpreter – völlig offline."],
+    "compilerNoOut": ["（程序运行结束，没有输出）",
+                      "(Program finished with no output)",
+                      "（プログラムは終了しましたが、出力はありません）",
+                      "(프로그램이 끝났지만 출력이 없습니다)",
+                      "(El programa terminó sin salida)",
+                      "(Programm beendet, keine Ausgabe)"],
+
+    # —— 3.2：主题曲播放（设置 → 关于）——
+    "themeMusicLabel": ["主题曲", "Theme song", "テーマ曲", "테마곡", "Tema musical", "Titellied"],
+    "themeMusicDesc": ["《Companion of Languages》（语言的伴侣）· 4 分 09 秒纯音乐 · 进入学习卡片时自动降低音量",
+                       "“Companion of Languages” · 4:09 instrumental · lowers automatically when you open study cards",
+                       "「Companion of Languages」・4 分 09 秒のインストゥルメンタル・学習カードを開くと自動で音量を下げます",
+                       "《Companion of Languages》· 4분 09초 연주곡 · 학습 카드를 열면 자동으로 볼륨이 줄어듭니다",
+                       "«Companion of Languages» · 4:09 instrumental · baja el volumen al abrir las tarjetas",
+                       "„Companion of Languages“ · 4:09 Instrumental · leiser, sobald Lernkarten geöffnet sind"],
+    "themeMusicPlay": ["播放主题曲", "Play theme song", "テーマ曲を再生", "테마곡 재생", "Reproducir tema", "Titellied abspielen"],
+    "themeMusicPause": ["暂停主题曲", "Pause theme song", "テーマ曲を一時停止", "테마곡 일시정지", "Pausar tema", "Titellied pausieren"],
+    "themeMusicFail": ["浏览器暂时不允许播放，请再点一次", "The browser blocked playback — tap again",
+                       "ブラウザが再生を止めました。もう一度押してください", "브라우저가 재생을 막았습니다. 다시 눌러 주세요",
+                       "El navegador bloqueó la reproducción: pulsa otra vez", "Der Browser hat die Wiedergabe blockiert – noch einmal drücken"],
     "saveNote":     ["进度存在本机；换设备或卸载重装前，先导出一份",
                      "Progress is stored on this device — export before switching devices or reinstalling",
                      "進捗は端末内に保存されます。機種変更や再インストールの前に書き出しておくと安心",
@@ -434,11 +558,27 @@ if MOBILE or PREVIEW:
     if missing:
         print("警告：%d 条音频缺失，例如 %s" % (len(missing), missing[:3]))
     audio_bytes = sum(os.path.getsize(os.path.join(dst_dir, v)) for v in au.values())
+    # 3.2：主题曲单独作为音频文件放同目录（不塞进 HTML，省体积）
+    _theme_src = os.path.join("docs", "media", "companion-of-languages.m4a")
+    if os.path.exists(_theme_src):
+        shutil.copyfile(_theme_src, os.path.join(dst_dir, "theme.m4a"))
+        THEME_AUDIO = "audio/theme.m4a"
+    else:
+        THEME_AUDIO = ""
+        print("警告：缺少主题曲文件 docs/media/companion-of-languages.m4a")
 else:
     with open("audio_data.json", encoding="utf-8") as f:
         audio = json.load(f)
     out_path = "language-learning-admin.html" if ADMIN else "language-learning.html"
     audio_bytes = sum(len(x) for x in audio["audio"].values())
+    # 3.2：桌面端单文件自包含——主题曲以 data URI 内嵌
+    _theme_src = os.path.join("docs", "media", "companion-of-languages.m4a")
+    if os.path.exists(_theme_src):
+        with open(_theme_src, "rb") as _f:
+            THEME_AUDIO = "data:audio/mp4;base64," + base64.b64encode(_f.read()).decode()
+    else:
+        THEME_AUDIO = ""
+        print("警告：缺少主题曲文件 docs/media/companion-of-languages.m4a")
 
 # —— 注入工具页 / 字体 / 背景 ——
 from tools_data import kana as _kana, ipa as _ipa
@@ -458,7 +598,7 @@ for _k, _v in _cur.SYMBOLS.items():
                   "u2": [{"f": x["f"], "p": x.get("p", "")} for x in _v.get("u2", [])]}
 TOOLS = {"kana": _kana(), "pinyin": _pinyin, "ipa": _ipa(), "alpha": _alpha}
 
-# 语伴翻译 · 离线词典（从课程语料抽取，原文 -> 中英释义）
+# 百语匣翻译 · 离线词典（从课程语料抽取，原文 -> 中英释义）
 DICT = _build_dict()
 
 # 背景图：用户提供的五张图，转成 jpg 后内嵌
@@ -523,6 +663,7 @@ for _ph, _val in (("__COURSES__", json.dumps(COURSES, ensure_ascii=False)),
                   ("__LOGOS__", json.dumps(LOGOS, ensure_ascii=False)),
                   ("__LOCAL_NAMES__", json.dumps(LOCAL_NAMES, ensure_ascii=False)),
                   ("__AUDIO__", json.dumps(audio, ensure_ascii=False)),
+                  ("__THEME_AUDIO__", json.dumps(THEME_AUDIO)),
                   ("__UI__", json.dumps(UI_BY_LANG, ensure_ascii=False)),
                   ("__UI_LANGS__", json.dumps(UI_LANGS, ensure_ascii=False)),
                   ("__NATIVE_LANGS__", json.dumps(NATIVE_LANGS, ensure_ascii=False)),
@@ -532,6 +673,7 @@ for _ph, _val in (("__COURSES__", json.dumps(COURSES, ensure_ascii=False)),
                   ("__SOON__", json.dumps(ACTIVITY_SOON, ensure_ascii=False)),
                   ("__TOOLS__", json.dumps(TOOLS, ensure_ascii=False, separators=(",", ":"))),
                   ("__DICT__", json.dumps(DICT, ensure_ascii=False, separators=(",", ":"))),
+                  ("__PROPER_NOUNS__", json.dumps(PROPER_NOUNS, ensure_ascii=False, separators=(",", ":"))),
                   ("__BG__", json.dumps(BG, ensure_ascii=False, separators=(",", ":"))),
                   ("__ICON_COLORS__", json.dumps(_ICON_COLORS, ensure_ascii=False, separators=(",", ":"))),
                   ("__APP_ICON__", json.dumps(_APP_ICON)),

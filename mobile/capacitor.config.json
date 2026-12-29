@@ -1,6 +1,6 @@
 {
   "appId": "com.yuban.lingopal",
-  "appName": "语伴",
+  "appName": "百语匣",
   "webDir": "www",
   "android": {
     "allowMixedContent": false,

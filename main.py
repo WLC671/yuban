@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""语伴 EXE 启动器：用本机 Chrome / Edge 的应用窗口模式打开内置 HTML 应用。
+"""百语匣 EXE 启动器：用本机 Chrome / Edge 的应用窗口模式打开内置 HTML 应用。
 
 早期版本用 pywebview（WebView2）。部分电脑上的 WebView2 运行时会崩溃
 （msedgewebview2.exe 在 msedge.dll 里 0xc0000005），窗口一片空白。
