@@ -17,7 +17,7 @@ import shutil
 import subprocess
 import sys
 
-VERSION = "3.3"
+VERSION = "3.4"
 ROOT = os.path.dirname(os.path.abspath(__file__))
 DIST = os.path.join(ROOT, "dist")
 STAGE = os.path.join(ROOT, ".tmp", "nsis_stage")
@@ -209,6 +209,35 @@ Section "!${APP_NAME}" SEC_MAIN
   File "/oname=${APP_EXE}" "@STAGED_EXE@"
   WriteUninstaller "$INSTDIR\uninstall.exe"
 
+  ; —— 3.4：接管「语伴」旧版的快捷方式 ——
+  ; 旧版（3.1 及以前）装的是 语伴.exe，快捷方式叫「语伴」/「语伴 · 管理员版」。
+  ; 升级时要先把它们清干净，再按原来的习惯补上「百语匣」的快捷方式，不能只留一堆打不开的旧图标。
+  ${If} ${FileExists} "$DESKTOP\语伴.lnk"
+    Delete "$DESKTOP\语伴.lnk"
+    CreateShortcut "$DESKTOP\@SHORTCUT@.lnk" "$INSTDIR\${APP_EXE}" "" "$INSTDIR\${APP_EXE}" 0
+  ${EndIf}
+  ${If} ${FileExists} "$DESKTOP\语伴 · 管理员版.lnk"
+    Delete "$DESKTOP\语伴 · 管理员版.lnk"
+    CreateShortcut "$DESKTOP\@SHORTCUT@.lnk" "$INSTDIR\${APP_EXE}" "" "$INSTDIR\${APP_EXE}" 0
+  ${EndIf}
+  Delete "$DESKTOP\语伴 - 快捷方式.lnk"
+  ${If} ${FileExists} "$SMPROGRAMS\语伴"
+    RMDir /r "$SMPROGRAMS\语伴"
+  ${EndIf}
+  ${If} ${FileExists} "$SMPROGRAMS\语伴 · 管理员版"
+    RMDir /r "$SMPROGRAMS\语伴 · 管理员版"
+  ${EndIf}
+  ; 旧版程序文件（升级后已改名为 百语匣.exe / 百语匣-管理员破解版.exe）
+  ${If} ${FileExists} "$INSTDIR\语伴.exe"
+    Delete "$INSTDIR\语伴.exe"
+  ${EndIf}
+  ${If} ${FileExists} "$INSTDIR\语伴-管理员破解版.exe"
+    Delete "$INSTDIR\语伴-管理员破解版.exe"
+  ${EndIf}
+  ${If} ${FileExists} "$INSTDIR\语伴-管理员版.exe"
+    Delete "$INSTDIR\语伴-管理员版.exe"
+  ${EndIf}
+
   ; 开始菜单快捷方式（始终创建；桌面快捷方式见下方可选组件）
   CreateDirectory "$SMPROGRAMS\${APP_NAME}"
   CreateShortcut "$SMPROGRAMS\${APP_NAME}\${APP_NAME}.lnk" "$INSTDIR\${APP_EXE}" "" "$INSTDIR\${APP_EXE}" 0
@@ -245,6 +274,13 @@ Section "Uninstall"
   Delete "$INSTDIR\uninstall.exe"
   Delete "$INSTDIR\app.old"
   Delete "$DESKTOP\@SHORTCUT@.lnk"
+  Delete "$DESKTOP\语伴.lnk"
+  Delete "$DESKTOP\语伴 · 管理员版.lnk"
+  RMDir /r "$SMPROGRAMS\语伴"
+  RMDir /r "$SMPROGRAMS\语伴 · 管理员版"
+  Delete "$INSTDIR\语伴.exe"
+  Delete "$INSTDIR\语伴-管理员破解版.exe"
+  Delete "$INSTDIR\语伴-管理员版.exe"
   RMDir /r "$SMPROGRAMS\${APP_NAME}"
   ; 目录不递归删，里面若还有别的文件不会误伤
   RMDir "$INSTDIR"

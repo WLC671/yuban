@@ -65,3 +65,12 @@ desktop.ini
 __pycache__/
 *.pyc
 *.log
+
+# ===== 3.4 起：本地大目录 / 交付物 / 个人截图，不进仓库 =====
+.pages-build/
+.work-src/
+website/
+website-downloads/
+output/
+.wbapp_*
+/语伴3.0*.png

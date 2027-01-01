@@ -98,7 +98,22 @@ def main():
             return sorted(lst)[0][1]
         return anyc.get((base, tone), "")
 
-    bases = sorted({b for (b, t) in anyc})
+    # 3.4：只保留合乎普通话拼音的音节（声母 + 合法韵母），避免 kMandarin 里混进的怪音节（如 tunwa）进表
+    INITIALS = ["zh", "ch", "sh", "b", "p", "m", "f", "d", "t", "n", "l", "g", "k", "h",
+                "j", "q", "x", "r", "z", "c", "s", "y", "w"]
+    FINALS = set("""a o e i u v ai ei ui ao ou iu ie ve er an en in un vn ang eng ing ong
+        ia iao ian iang iong ua uai uan uang uo ue ueng""".split())
+    SPECIAL = {"m", "ng", "n", "hm", "hng", "ê"}     # 叹词/拟声词的成音节写法
+
+    def valid_syllable(base):
+        if base in SPECIAL:
+            return True
+        for ini in INITIALS:
+            if base.startswith(ini) and base[len(ini):] in FINALS:
+                return True
+        return base in FINALS or base in ("yo", "lo", "me", "ne", "dei", "kei", "ei", "o", "e")
+
+    bases = sorted({b for (b, t) in anyc if valid_syllable(b)})
     groups = {}
     for base in bases:
         chars = [pick(base, t) for t in (1, 2, 3, 4)]

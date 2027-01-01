@@ -15,7 +15,7 @@ from lang_names import LOCAL_NAMES
 from proper_nouns import NORM_PROPER as PROPER_NOUNS
 from translate_data import build_dict as _build_dict
 
-VERSION = "3.3"
+VERSION = "3.4"
 
 # 之后陆续上线的活动语言（只显示名字，做一门加一门）；夏威夷语已在 2.1 正式上线
 ACTIVITY_SOON = ["Kernewek"]
@@ -26,7 +26,7 @@ LOGOS = {
     "zh": "语", "yue": "語", "en": "yuban", "ja": "ゴバン", "ko": "어반",
     "es": "yuban", "de": "yuban", "fr": "yuban", "ru": "юбан", "th": "ยูบาน",
     "eo": "yuban",
-    "ain": "ユバン", "bo": "ཡུ་བན", "mn": "юбан", "ug": "يۇبان",
+    "ain": "ユバン", "bo": "ཡུ་བན", "mn": "ᠶᠤᠪᠠᠨ", "ug": "يۇبان",
     "za": "yuban", "ii": "yuban", "khb": "yuban", "hea": "yuban", "kmc": "yuban",
     "tji": "yuban",
     "ta": "யுபான்", "bn": "যুবান", "gu": "યુબાન", "mr": "युबान", "ur": "یوبان",
@@ -428,6 +428,34 @@ EXTRA = {
                      "진행도는 이 기기에 저장됩니다. 기기 변경이나 재설치 전에 내보내 두세요",
                      "El progreso se guarda aquí: expórtalo antes de cambiar de equipo o reinstalar",
                      "Fortschritt liegt lokal – vor Gerätewechsel oder Neuinstallation exportieren"],
+    # —— 3.4：历史地图（工具页新标签）——
+    "tabHistory":   ["历史地图", "History map", "歴史地図", "역사 지도", "Mapa histórico", "Geschichtskarte"],
+    "histSub":      ["拖动下方时间轴或点 ▶ 播放，看四千年政权分合与疆域伸缩（夏 — 2027）",
+                     "Drag the timeline or press play to watch four millennia of rising and falling powers (Xia — 2027)",
+                     "下のタイムラインを動かすか再生して、四千年の政権興亡と版図の変遷を見る（夏 — 2027）",
+                     "아래 시간축을 움직이거나 재생하여 4천 년 권력 흥망과 영토 변화 보기 (하 — 2027)",
+                     "Arrastra la línea de tiempo o pulsa reproducir para ver cuatro milenios de potencias (Xia — 2027)",
+                     "Zeitleiste ziehen oder abspielen: vier Jahrtausende Reiche und Grenzen (Xia — 2027)"],
+    "histLegCap":   ["都城", "Capital", "都城", "수도", "Capital", "Hauptstadt"],
+    "histLegOld":   ["古海岸 · 古湖沼", "Palaeo-coast & lakes", "古海岸・古湖沼", "옛 해안·호소", "Paleocostas y lagos", "Alte Küsten & Seen"],
+    "histLegWater": ["今水系", "Rivers & lakes", "現在の水系", "현재 수계", "Ríos y lagos actuales", "Heutige Gewässer"],
+    "histLegLand":  ["今陆地（未纳入）", "Modern land (not held)", "現在の陸地（版図外）", "현재 육지(판도 밖)", "Tierra actual (fuera)", "Heutiges Land (außerhalb)"],
+    "histLegSea":   ["今海域", "Modern sea", "現在の海域", "현재 해역", "Mar actual", "Heutiges Meer"],
+    "histPols":     ["政权与部族", "Powers & peoples", "政権と部族", "정권과 부족", "Poderes y pueblos", "Reiche & Völker"],
+    "histRoleM":    ["主政权", "Main power", "主政権", "주요 정권", "Potencia principal", "Hauptmacht"],
+    "histRoleR":    ["并立政权", "Rival state", "並立政権", "병립 정권", "Estado rival", "Nebenstaat"],
+    "histRoleP":    ["藩属 · 羁縻", "Vassal / protectorate", "藩属・羈縻", "번속·기미", "Vasallo / protectorado", "Vasall / Protektorat"],
+    "histRoleN":    ["周边 · 部族", "Neighbour / people", "周辺・部族", "주변·부족", "Vecino / pueblo", "Nachbar / Volk"],
+    "histCap":      ["都城", "Capital", "都城", "수도", "Capital", "Hauptstadt"],
+    "histEv":       ["大事记", "Key events", "主な出来事", "주요 사건", "Hechos clave", "Ereignisse"],
+    "histDrag":     ["拖动时间轴", "Drag the timeline", "タイムラインをドラッグ", "시간축 드래그", "Arrastra la línea de tiempo", "Zeitleiste ziehen"],
+    "histPlay":     ["自动播放", "Play", "自動再生", "자동 재생", "Reproducir", "Abspielen"],
+    "histNote":     ["底图山影为今地貌（公开高程数据）；河道、湖沼与古海岸按各期代表年份切换（历代黄河故道、云梦泽、洪泽湖、古长江口等）；疆域按今地级单元着色，各政权独立分色、不透明填色配同色系国界；历代疆域与周边政权均为教学示意，非标准历史地图。",
+                     "Terrain shading shows present-day relief (open elevation data); rivers, lakes and palaeo-coastlines switch with each period's reference year (historical Yellow River courses, Yunmeng marshes, Hongze Lake, old Yangtze estuary). Territories are coloured by today's prefecture-level units, each power with its own opaque colour and matching border; historical extents and neighbouring powers are schematic for study only.",
+                     "地形は現在の起伏（公開標高データ）、河道・湖沼・古海岸は各期の代表年で切り替え（歴代黄河河道、雲夢沢、洪沢湖、古長江口など）。版図は現在の地級単位で着色し、各政権に独自の不透明色と同系色の国界を与えています。学習用の概略図であり、標準的な歴史地図ではありません。",
+                     "지형은 현재의 기복(공개 표고 데이터)이며, 하천·호소·옛 해안은 각 시기 대표 연도에 따라 전환됩니다(역대 황허 하도, 윈멍택, 훙쩌호, 옛 창강 하구 등). 영토는 현재 지급 단위로 착색하며, 각 정권에 독립된 불투명 색과 같은 계열의 국경선을 적용했습니다. 학습용 개략도입니다.",
+                     "El relieve muestra la topografía actual (datos abiertos de elevación); ríos, lagos y paleocostas cambian según el año de cada periodo (cursos históricos del río Amarillo, marismas de Yunmeng, lago Hongze, antiguo estuario del Yangtsé). Los territorios se colorean por unidades prefecturales actuales, con color opaco propio y frontera del mismo tono para cada potencia; son esquemas para el estudio.",
+                     "Die Geländeschattierung zeigt das heutige Relief (offene Höhendaten); Flüsse, Seen und alte Küstenlinien wechseln mit dem Bezugsjahr der Epoche (historische Gelbe-Fluss-Läufe, Yunmeng-Sümpfe, Hongze-See, altes Jangtse-Delta). Gebiete sind nach heutigen Präfekturen gefärbt, jede Macht mit eigener deckender Farbe und passender Grenze; historische Ausdehnungen und Nachbarreiche sind Lernskizzen."],
 }
 
 # 20 个单元主题文案
@@ -656,13 +684,33 @@ import re as _re
 _ICON_COLORS = {m.group(1): [m.group(2), m.group(3)] for m in _re.finditer(
     r"\.badge\.([a-z]+),\.brand \.logo\.\1\{background:linear-gradient\(135deg,(#[0-9a-fA-F]+),(#[0-9a-fA-F]+)\);\}", tpl)}
 _APP_ICON = "data:image/png;base64," + base64.b64encode(open("icon256.png", "rb").read()).decode()
+# 3.4：历史地图 —— 22 期政权时间轴 + 441 地级单元 + 历代水系/古海岸 + 今山影 + 世界国界
+from history_data import build_history as _build_history
+_HISTORY = _build_history()
+with open("history_cities.json", encoding="utf-8") as _hf:
+    _HCITY = json.load(_hf)
+with open("history_hydro.json", encoding="utf-8") as _hf2:
+    _HYDRO = json.load(_hf2)
+with open("history_world.json", encoding="utf-8") as _wf:
+    _WMAP = json.load(_wf)
+
+
+def _datauri(_path, _mime):
+    with open(_path, "rb") as _f:
+        return "data:%s;base64,%s" % (_mime, base64.b64encode(_f.read()).decode())
+
+
+_RELIEF = {"light": _datauri("assets/history/relief_light.webp", "image/webp"),
+           "dark": _datauri("assets/history/relief_dark.webp", "image/webp"),
+           "shade": _datauri("assets/history/relief_shade.webp", "image/webp")}
 # 先替换数据占位符，再按"实际用到的字符"筛字体切片（整套四套字体 11MB，
 # 只内嵌用得到的切片，体积小很多）
 for _ph, _val in (("__COURSES__", json.dumps(COURSES, ensure_ascii=False)),
                   ("__LANGS__", json.dumps(LANGS, ensure_ascii=False)),
                   ("__LOGOS__", json.dumps(LOGOS, ensure_ascii=False)),
                   ("__LOCAL_NAMES__", json.dumps(LOCAL_NAMES, ensure_ascii=False)),
-                  ("__AUDIO__", json.dumps(audio, ensure_ascii=False)),
+                  ("__AUDIO__", json.dumps({"map": audio["map"], "base": audio.get("base", "")}, ensure_ascii=False, separators=(",", ":"))),
+                  ("__AUDIO_BLOB__", json.dumps(audio["audio"], ensure_ascii=False, separators=(",", ":"))),
                   ("__THEME_AUDIO__", json.dumps(THEME_AUDIO)),
                   ("__UI__", json.dumps(UI_BY_LANG, ensure_ascii=False)),
                   ("__UI_LANGS__", json.dumps(UI_LANGS, ensure_ascii=False)),
@@ -676,6 +724,11 @@ for _ph, _val in (("__COURSES__", json.dumps(COURSES, ensure_ascii=False)),
                   ("__PROPER_NOUNS__", json.dumps(PROPER_NOUNS, ensure_ascii=False, separators=(",", ":"))),
                   ("__BG__", json.dumps(BG, ensure_ascii=False, separators=(",", ":"))),
                   ("__ICON_COLORS__", json.dumps(_ICON_COLORS, ensure_ascii=False, separators=(",", ":"))),
+                  ("__HISTORY__", json.dumps(_HISTORY, ensure_ascii=False, separators=(",", ":"))),
+                  ("__HCITY__", json.dumps(_HCITY, ensure_ascii=False, separators=(",", ":"))),
+                  ("__HYDRO__", json.dumps(_HYDRO, ensure_ascii=False, separators=(",", ":"))),
+                  ("__RELIEF__", json.dumps(_RELIEF, ensure_ascii=False, separators=(",", ":"))),
+                  ("__WMAP__", json.dumps(_WMAP, ensure_ascii=False, separators=(",", ":"))),
                   ("__APP_ICON__", json.dumps(_APP_ICON)),
                   ("__VERSION__", VERSION)):
     tpl = tpl.replace(_ph, _val)

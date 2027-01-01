@@ -15,13 +15,17 @@
   --bg:#f4f6fb;--bg2:#eef1f8;--card:#fff;--card2:#f8fafc;--text:#1e293b;--muted:#64748b;
   --border:#e2e8f0;--primary:#6366f1;--primary2:#818cf8;--soft:#eef2ff;--grad2:#a855f7;--accent:#f43f5e;
   --green:#10b981;--red:#ef4444;--amber:#f59e0b;--shadow:0 10px 30px rgba(15,23,42,.08);
-  --radius:18px;
+  --radius:18px;--sea:#cfe1ef;--land:#e9e4d8;--hm-line:rgba(30,41,59,.16);--hm-halo:#ffffff;
+  /* 周边政权配色：参考 jiangshan-map 的朱砂 / 靛蓝 / 松绿 / 紫檀 / 秋香 / 石青 / 赭石 / 朱红 */
+  --np0:#9e3a26;--np1:#355470;--np2:#3d6654;--np3:#6e435c;--np4:#9c6317;--np5:#2c5d8f;--np6:#7a4b2a;--np7:#b5452f;
   --font-ui:"PingFang SC","Microsoft YaHei","Hiragino Sans","Malgun Gothic","Segoe UI",system-ui,sans-serif;
 }
 [data-theme="dark"]{
   --bg:#0b1220;--bg2:#111a2e;--card:#16213a;--card2:#1d2b47;--text:#e2e8f0;--muted:#94a3b8;
   --border:#2b3b5c;--primary:#818cf8;--primary2:#a5b4fc;--soft:#1e2a52;--accent:#fb7185;
-  --green:#34d399;--red:#f87171;--amber:#fbbf24;--shadow:0 10px 30px rgba(0,0,0,.35);
+  --green:#34d399;--red:#f87171;--amber:#fbbf24;--shadow:0 10px 30px rgba(0,0,0,.35);--sea:#0c1b30;--land:#26375a;
+  --hm-line:rgba(226,232,240,.13);--hm-halo:#16213a;
+  --np0:#d97b66;--np1:#6f9bc4;--np2:#76b39b;--np3:#b28bb5;--np4:#d1a34f;--np5:#6fa3d6;--np6:#b58a5f;--np7:#e08a6f;
 }
 *{box-sizing:border-box;}
 /* 字号是真调：改 html 的 font-size，全站用 rem 的尺寸跟着一起缩放 */
@@ -709,17 +713,106 @@ html[data-vert="1"] .g-tok,html[data-vert="1"] .g-toks{font-family:"Yuban Mongol
   .cmp-bar .btn{font-size:.86rem;padding:9px 10px;min-height:44px;}
   .cmp-editor{font-size:.82rem;}
 }
+
+/* ===== 3.4：历史地图 · 政权分合时间轴（夏—2027，纯离线 SVG，无声音） ===== */
+:root{--hm-sea:#c3d8e8;--hm-land:#e7e1d3;--hm-water:#2c6b8f;--hm-lake:#a9cbdf;--hm-rivcase:#f2f6f9;
+  --hm-ink:#2b2520;--hm-halo:#f7f3ea;--hm-tribe:#7c4a2a;--hm-grat:#cfc7b5;--hm-lakebrd:rgba(44,107,143,.45);}
+[data-theme="dark"]{--hm-sea:#0a1526;--hm-land:#1d2a42;--hm-water:#6fb0d4;--hm-lake:#193650;--hm-rivcase:#0d1a2c;
+  --hm-ink:#ece7dc;--hm-halo:#111a2e;--hm-tribe:#dda87f;--hm-grat:#2b3b5c;--hm-lakebrd:rgba(111,176,212,.4);}
+.hm-card{padding:16px 16px 14px;}
+.hm-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;}
+.hm-head .tc-t{margin:0 0 4px;}
+.hm-now{display:flex;align-items:baseline;gap:10px;}
+.hm-name{font-size:1.45rem;font-weight:800;color:var(--primary);}
+.hm-era{font-size:.85rem;color:var(--muted);font-weight:700;}
+.hm-main{display:flex;gap:14px;margin-top:12px;align-items:stretch;}
+.hm-map{flex:1.45 1 0;min-width:0;background:var(--hm-sea);border:1px solid var(--border);border-radius:16px;padding:6px;position:relative;overflow:hidden;}
+.hm-svg{width:100%;height:auto;display:block;max-height:620px;border-radius:11px;background:var(--hm-sea);}
+.hm-sea{fill:var(--hm-sea);}
+.hm-land{fill:var(--hm-land);}
+.hm-relief,.hm-shade{pointer-events:none;}
+.hm-relief-l{display:inline;}
+.hm-relief-d{display:none;}
+[data-theme="dark"] .hm-relief-l{display:none;}
+[data-theme="dark"] .hm-relief-d{display:inline;}
+[data-theme="dark"] .hm-relief-d{opacity:.62;}
+[data-theme="dark"] .hm-shade{opacity:.6;}
+.hm-shade{opacity:.8;}
+.hm-foreign path{stroke-width:1.6;stroke-linejoin:round;stroke-opacity:1;}
+.hm-rim{fill:none;stroke-width:4.2;stroke-linejoin:round;stroke-opacity:1;}
+.hm-cfill{stroke-width:1.2;stroke-linejoin:round;stroke-opacity:1;}
+.hm-paleo{fill:var(--hm-sea);stroke:var(--hm-lakebrd);stroke-width:1;}
+.hm-riv{fill:none;stroke:var(--hm-water);stroke-linecap:round;stroke-linejoin:round;stroke-opacity:.88;}
+.hm-riv.r1{stroke-width:5;}
+.hm-riv.r2{stroke-width:3.4;}
+.hm-riv.r3,.hm-riv.r0{stroke-width:2.4;}
+.hm-rivcase{fill:none;stroke:var(--hm-rivcase);stroke-linecap:round;stroke-linejoin:round;stroke-opacity:.55;}
+.hm-lake{fill:var(--hm-lake);stroke:var(--hm-lakebrd);stroke-width:1;}
+.hm-hl{font-family:Georgia,"Songti SC","Noto Serif SC",serif;fill:var(--hm-water);paint-order:stroke;stroke:var(--hm-halo);stroke-width:3.6;stroke-linejoin:round;pointer-events:none;opacity:.9;}
+.hm-hl.h-k-trunk{font-size:19px;font-weight:700;letter-spacing:2px;}
+.hm-hl.h-k-river{font-size:14px;font-style:italic;opacity:.82;}
+.hm-hl.h-k-lake{font-size:14px;opacity:.85;}
+.hm-hl.h-k-paleo{font-size:14px;fill:var(--hm-water);opacity:.75;font-style:italic;}
+.hm-hl.h-k-range,.hm-hl.h-k-desert{font-family:var(--font-ui);fill:var(--hm-tribe);font-size:15px;letter-spacing:3px;font-weight:600;opacity:.72;}
+.hm-pl{font-family:Georgia,"Songti SC","Noto Serif SC",serif;font-weight:700;fill:var(--hm-ink);paint-order:stroke;stroke:var(--hm-halo);stroke-linejoin:round;stroke-width:7px;pointer-events:none;}
+.hm-r-m{font-size:40px;letter-spacing:4px;stroke-width:8px;}
+.hm-r-r{font-size:30px;letter-spacing:2px;stroke-width:7px;}
+.hm-r-p{font-size:24px;letter-spacing:1px;stroke-width:6px;fill:var(--hm-ink);opacity:.92;}
+.hm-r-n{font-size:21px;font-weight:600;letter-spacing:1px;stroke-width:6px;fill:var(--hm-tribe);opacity:.95;}
+.hm-tb{font-family:Georgia,"Songti SC","Noto Serif SC",serif;font-size:20px;fill:var(--hm-tribe);paint-order:stroke;stroke:var(--hm-halo);stroke-width:5px;stroke-linejoin:round;pointer-events:none;opacity:.88;}
+.hm-ct circle{fill:var(--hm-ink);stroke:var(--hm-halo);stroke-width:2.4;}
+.hm-ct text{font-family:var(--font-ui);font-size:17px;font-weight:600;fill:var(--hm-ink);paint-order:stroke;stroke:var(--hm-halo);stroke-width:4.5px;stroke-linejoin:round;pointer-events:none;}
+.hm-ct-cap circle{fill:#c0392b;stroke:#fff;stroke-width:4;}
+[data-theme="dark"] .hm-ct-cap circle{stroke:#f6f2e8;}
+.hm-ct-cap text{font-size:19px;font-weight:800;}
+.hm-legend{position:absolute;left:12px;bottom:10px;display:flex;gap:10px;flex-wrap:wrap;font-size:.7rem;color:var(--muted);background:var(--card);border:1px solid var(--border);border-radius:10px;padding:4px 9px;max-width:calc(100% - 24px);box-shadow:var(--shadow);}
+.hm-sw{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:4px;vertical-align:-1px;border:1px solid var(--border);}
+.hm-sw.cap{border-radius:50%;background:#c0392b;border-color:#fff;}
+.hm-sw.old{background:var(--hm-sea);border-color:var(--hm-lakebrd);}
+.hm-sw.rv{background:var(--hm-water);border-color:var(--hm-water);}
+.hm-sw.ld{background:var(--hm-land);}
+.hm-sw.sea{background:var(--hm-sea);}
+.hm-side{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:8px;}
+.hm-note{font-size:.9rem;line-height:1.7;color:var(--text);background:var(--card2);border-left:3px solid var(--primary);border-radius:0 12px 12px 0;padding:8px 12px;}
+.hm-meta{font-size:.8rem;color:var(--muted);}
+.hm-meta b{color:var(--text);}
+.hm-evh{font-size:.74rem;font-weight:800;letter-spacing:.6px;color:var(--muted);margin-top:2px;}
+.hm-events{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px;max-height:200px;overflow:auto;}
+.hm-events li{display:flex;gap:8px;align-items:flex-start;font-size:.82rem;line-height:1.45;background:var(--card2);border:1px solid var(--border);border-radius:9px;padding:5px 8px;}
+.hm-yr{flex:0 0 auto;min-width:64px;text-align:center;font-weight:800;color:var(--accent);font-size:.72rem;border:1px solid currentColor;border-radius:8px;padding:1px 4px;white-space:nowrap;}
+.hm-pls{list-style:none;margin:0;padding:0 2px 0 0;display:flex;flex-direction:column;gap:5px;max-height:240px;overflow:auto;}
+.hm-pls li{font-size:.78rem;line-height:1.5;color:var(--muted);border-left:3px solid transparent;padding:2px 0 2px 6px;}
+.hm-pls b{color:var(--text);margin-right:6px;font-size:.84rem;}
+.hm-pls span{display:block;}
+.hm-chip2{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px;border:1.5px solid rgba(0,0,0,.25);}
+.hm-rg{font-style:normal;font-size:.66rem;font-weight:700;border-radius:6px;padding:0 5px;margin-left:2px;border:1px solid var(--border);color:var(--muted);}
+.hm-rg-m{color:var(--primary);border-color:var(--primary);}
+.hm-rg-p{color:var(--amber);border-color:var(--amber);}
+.hm-time{margin-top:12px;}
+.hm-bands{display:flex;gap:3px;height:34px;overflow-x:auto;overflow-y:hidden;padding-bottom:2px;scrollbar-width:thin;}
+.hm-band{flex:1 0 auto;min-width:44px;border:1px solid var(--border);border-radius:8px;background:var(--card2);color:var(--muted);font-size:.72rem;font-weight:700;padding:0 7px;white-space:nowrap;cursor:pointer;}
+.hm-band.on{background:var(--primary);color:#fff;border-color:transparent;}
+.hm-ctl{display:flex;align-items:center;gap:8px;margin:8px 0 2px;}
+.hm-play{flex:0 0 auto;width:34px;height:34px;border-radius:50%;border:1px solid var(--border);background:var(--card2);color:var(--text);font-size:.85rem;cursor:pointer;display:flex;align-items:center;justify-content:center;}
+.hm-play:hover{border-color:var(--primary);color:var(--primary);}
+.hm-range{flex:1 1 auto;min-width:0;accent-color:var(--primary);}
+.hm-axis{display:flex;justify-content:space-between;font-size:.72rem;color:var(--muted);}
+.hm-discl{font-size:.7rem;color:var(--muted);margin:8px 0 0;line-height:1.6;}
+@media(max-width:860px){.hm-main{flex-direction:column;}.hm-map,.hm-side{flex:0 0 auto;}.hm-svg{max-height:60vh;}.hm-pls{max-height:200px;}}
 </style>
 </head>
 <body>
 <div id="app"></div>
+<!-- 3.4：发音音频大表（几十 MB 的 base64）不放进 JS 字面量，浏览器不必在启动时解析它；
+     首次点发音时才 JSON.parse 一次，启动速度明显变快 -->
+<script type="application/json" id="audioPayload">__AUDIO_BLOB__</script>
 <script>
 /* ===== 注入的数据 ===== */
 const COURSES = __COURSES__;
 const LANGS = __LANGS__;
 const LOGOS = __LOGOS__;            // 2.1：目标语言的 logo 字样
 const LOCAL_NAMES = __LOCAL_NAMES__; // 2.1：按界面语言（母语）给出的语言名称
-const AUDIO = __AUDIO__;
+const AUDIO = __AUDIO__;            // 3.4：只含 map / base；音频正文在 #audioPayload 里按需解析
 const UI = __UI__;
 const UI_LANGS = __UI_LANGS__;
 const NATIVE_LANGS = __NATIVE_LANGS__;
@@ -733,6 +826,11 @@ const TOOLS = __TOOLS__;            // 工具页数据：五十音 / 拼音表 /
 const DICT = __DICT__;              // 百语匣翻译 · 离线词典（原文 -> 中英释义）
 const PROPER_NOUNS = __PROPER_NOUNS__;   // 3.2：内置专有名词对照表（地名/人名/机构名 -> 权威中文译名）
 const VERSION = "__VERSION__";
+const HISTORY = __HISTORY__;        // 3.4：历史地图（历代疆域时间轴）
+const HCITY = __HCITY__;            // 3.4：地级单元路径（441 个，含台港澳）
+const HYDRO = __HYDRO__;            // 3.4：历代河湖、古海岸（带始现/消失年份）
+const RELIEF = __RELIEF__;          // 3.4：今地貌山影（浅/深底图 + 阴影层 data URI）
+const WMAP = __WMAP__;              // 3.4：外国陆地与国界 SVG 路径（周边政权示意底图）
 const THEME_AUDIO = __THEME_AUDIO__;   // 3.2：应用主题曲（桌面端内嵌 data URI，移动端为 audio/theme.m4a）
 const APP_ICON_DEFAULT = __APP_ICON__;     // 3.1：默认应用图标（原品牌图标，data URI）
 const ICON_COLORS = __ICON_COLORS__;        // 3.1：各语言徽章主题色 [起色, 止色]，构建时从 CSS 提取
@@ -1147,12 +1245,30 @@ let audioUnlocked=!MOBILE_MODE;
 ['pointerdown','touchstart','keydown'].forEach(function(ev){
   document.addEventListener(ev,function(){audioUnlocked=true;},{once:true,capture:true,passive:true});
 });
+let _audioDict=null;
+function audioDict(){
+  if(_audioDict)return _audioDict;
+  const el=document.getElementById('audioPayload');
+  if(!el){_audioDict={};return _audioDict;}
+  try{_audioDict=JSON.parse(el.textContent||'{}');}catch(e){_audioDict={};}
+  el.textContent='';            // 解析完就释放这几十 MB 的文本，别一直占着内存
+  return _audioDict;
+}
 function audioSrc(aid){
-  const v=AUDIO.audio[aid];
+  const v=audioDict()[aid];
   if(!v)return null;
   return AUDIO_BASE?AUDIO_BASE+v:'data:audio/mp3;base64,'+v;
 }
+/* 3.4：只有真正带语音的语言课程才允许发声；理科 / 编程 / 文言文一律静音 */
+function soundAllowed(){
+  const c=COURSES[state.target];
+  if(!c||c.science||c.coding)return false;
+  const lv=(typeof currentLevel==='function')?currentLevel():null;
+  if(lv&&lv.wy)return false;
+  return true;
+}
 function playAudio(key,item,btn){
+  if(!soundAllowed())return;
   const aid=AUDIO.map[key];
   const src=aid?audioSrc(aid):null;
   if(src){
@@ -1167,10 +1283,41 @@ function playAudio(key,item,btn){
   }
   fallbackSpeak(item);
 }
+/* 3.4：字母卡的「呼读音」（按音素读，不读字母名）
+   英语是例外：大写字母直接读字母名（A / B / C…）是正确的；其余语言读字母名都是错的 */
+const PHON_ZH={'b':'玻','p':'坡','m':'摸','f':'佛','d':'得','t':'特','n':'讷','l':'勒','g':'哥','k':'科','h':'喝',
+  'j':'鸡','q':'七','x':'西','zh':'知','ch':'吃','sh':'诗','r':'日','z':'资','c':'雌','s':'思','y':'衣','w':'乌',
+  'a':'啊','o':'哦','e':'鹅','i':'衣','u':'乌','v':'迂','ü':'迂','ng':'嗯','ê':'欸','er':'儿',
+  'ɓ':'玻','ɗ':'得','ɠ':'哥','ɸ':'佛','β':'佛','θ':'思','ð':'资','ʃ':'诗','ʒ':'日','ŋ':'嗯','ɣ':'喝','χ':'喝',
+  'ɲ':'你','ʎ':'勒','ɹ':'若','ɾ':'了','ʀ':'勒','ɬ':'思','ɮ':'兹','ʋ':'乌','ɥ':'迂','ɰ':'嗯','ʕ':'啊','ħ':'喝',
+  'ts':'资','dz':'资','tʃ':'吃','dʒ':'知','pf':'佛','kx':'喝','qʰ':'七','tʰ':'特','pʰ':'坡','kʰ':'科'};
+function phonRead(txt){
+  const t=String(txt||'').trim();
+  if(!t||t.length>4)return null;
+  if(/[A-Z]/.test(t)&&state.target==='en')return null;   // 英语大写字母：读字母名
+  if(/[^A-Za-z\u00c0-\u024f\u0250-\u02ff\u02b0-\u02ff'' ]/.test(t))return null;
+  const key=t.toLowerCase();
+  if(PHON_ZH[key])return {text:PHON_ZH[key],lang:'zh-CN'};
+  let out='',ok=true;
+  for(const ch of Array.from(key)){
+    const m=PHON_ZH[ch];
+    if(!m){ok=false;break;}
+    out+=m;
+  }
+  return ok&&out?{text:out,lang:'zh-CN'}:null;
+}
 function fallbackSpeak(item){
+  if(!soundAllowed())return;
   if(!('speechSynthesis' in window))return;
-  const txt=(item&&item.sp)||(item&&item.f)||'';
-  try{const u=new SpeechSynthesisUtterance(txt);u.lang=LANGS[state.target]?LANGS[state.target].locale:(isScience(state.target)?'zh-CN':'en-US');u.rate=state.rate==='slow'?0.6:0.85;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}
+  let txt=(item&&item.sp)||(item&&item.f)||'';
+  let lang=LANGS[state.target]?LANGS[state.target].locale:'en-US';
+  /* 字母卡（声母/韵母/字母）改按音素呼读，别让系统语音把 b 念成 /biː/ */
+  const dz=(item&&item.d&&item.d.zh)||'';
+  if(state.target!=='en'&&/声母|韵母|字母|音素|元音|辅音|letter|initial|vowel|consonant|phoneme/i.test(dz)){
+    const ph=phonRead(item.p||item.f||txt);
+    if(ph){txt=ph.text;lang=ph.lang;}
+  }
+  try{const u=new SpeechSynthesisUtterance(txt);u.lang=lang;u.rate=state.rate==='slow'?0.6:0.85;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}
 }
 
 /* ===== 渲染 ===== */
@@ -1354,9 +1501,10 @@ function render(){
 const BRAND_LOGOS={'zh':'百语匣','yue':'百語匣','sh':'百语匣','sc':'百语匣','nan':'百语匣','hak':'百语匣','teo':'百语匣','wz':'百语匣','nt':'百语匣'};
 function logoInfo(){
   const lg=(state.target&&LOGOS[state.target])?state.target:uiLang();
-  const txt=BRAND_LOGOS[lg]||LOGOS[lg]||t('logo');
-  const n=Array.from(txt).length;
-  return {lang:lg,txt:txt,cls:n<=1?'one':(n<=2?'two':'many')};
+  /* 3.4：顶栏品牌一律「百语匣 / 百語匣」，不再随目标语言显示旧名（yuban / юбан / ゴバン 等） */
+  const trad=(lg==='yue'||lg==='zh-TW'||lg==='zh-HK'||uiLang()==='yue'||uiLang()==='zh-TW');
+  const txt=trad?'百語匣':'百语匣';
+  return {lang:lg,txt:txt,cls:'many'};
 }
 function topbar(showMap){
   const lo=logoInfo();
@@ -1652,17 +1800,17 @@ function screenStudy(){
       '<div class="g-ex">'+esc(it.ex)+'</div>'+
       ((it.toks&&it.toks.length>1)?'<div class="g-toks">'+
         it.toks.map(x=>'<span class="g-tok">'+esc(x)+'</span>').join('')+'</div>':'')+
-      (aud?'<button class="speak-btn" data-action="speak-card" title="'+esc(t('listen'))+'">🔊</button>':'')+'</div>';
+      (aud&&!lv.wy?'<button class="speak-btn" data-action="speak-card" title="'+esc(t('listen'))+'">🔊</button>':'')+'</div>';
   }else if(k==='s'){
     body='<div class="main sent"'+dirAttr(it)+'>'+esc(it.f)+'</div>'+
       '<div class="def">'+esc(defOf(it))+'</div>'+
-      (aud?'<button class="speak-btn" data-action="speak-card" title="'+esc(t('listen'))+'">🔊</button>':'');
+      (aud&&!lv.wy?'<button class="speak-btn" data-action="speak-card" title="'+esc(t('listen'))+'">🔊</button>':'');
   }else{
     body='<div class="main"'+dirAttr(it)+'>'+faceHTML(it)+'</div>'+
       /* 拼音文字（壮文、苗文、侗文…）的注音就是原文，没必要再重复一行 */
       ((it.p&&it.p!==it.f)?'<div class="p">'+esc(it.p)+'</div>':'')+
       '<div class="def">'+esc(defOf(it))+'</div>'+
-      (aud?'<button class="speak-btn" data-action="speak-card" title="'+esc(t('listen'))+'">🔊</button>':'');
+      (aud&&!lv.wy?'<button class="speak-btn" data-action="speak-card" title="'+esc(t('listen'))+'">🔊</button>':'');
   }
   let tags;
   if(lv.wy){
@@ -1730,6 +1878,10 @@ function makeQuiz(){
 }
 function screenQuiz(){
   const q=quiz.list[quiz.i],lang=state.target;
+  /* 3.4：只有这张卡确实有内嵌发音音频、且课程允许发声时才显示🔊；
+     理科 / 编程 / 文言文 / 无声库语言不再出现朗读按钮（也就不会漏出答案或被念成字母名） */
+  const showSpeak=soundAllowed()&&!!AUDIO.map[audioKeyOf(q.it)];
+  const speakBtn=showSpeak?'<button class="q-speak" data-action="speak-q" title="'+esc(t('listen'))+'">🔊</button>':'';
   const srcLab=currentLevel().wy?t('wyCardTag'):langLabel(lang);
   const head='<div class="q-head"><span>'+esc(t('levelNum',{n:levelIdx+1}))+' · '+esc(t('forcedQuiz'))+'</span><span>'+esc(t('questionNum',{i:quiz.i+1,n:quiz.list.length}))+'</span></div>';
   if(q.type==='order'){
@@ -1740,8 +1892,7 @@ function screenQuiz(){
     return '<div class="wrap">'+topbar(true)+
       '<div class="quiz-wrap">'+head+
       '<div class="q-prompt"><div class="qdef">'+esc(defOf(q.it))+'</div>'+
-        '<div class="q-sub">'+esc(t('qOrder'))+'</div>'+
-        '<button class="q-speak" data-action="speak-q" title="'+esc(t('listen'))+'">🔊</button></div>'+
+        '<div class="q-sub">'+esc(t('qOrder'))+'</div>'+speakBtn+'</div>'+
       '<div class="ans-line'+(ans.length?'':' empty')+'" data-ph="'+esc(t('qOrderHint'))+'">'+
         ans.map((w,pos)=>'<button class="tok on" data-action="tap-ans" data-pos="'+pos+'">'+esc(w)+'</button>').join('')+'</div>'+
       '<div class="toks">'+bank.map(b=>'<button class="tok'+(b.used?' gone':'')+'" data-action="tap-tok" data-i="'+b.i+'" '+(quiz.locked?'disabled':'')+'>'+esc(b.w)+'</button>').join('')+'</div>'+
@@ -1755,7 +1906,7 @@ function screenQuiz(){
   const opts=q.options.map(o=>'<button class="opt '+(quiz.locked?(o===q.correct?'correct':(o===quiz.picked?'wrong':'')):'')+'" data-action="answer" data-opt="'+esc(o)+'">'+o+'</button>').join('');
   return '<div class="wrap">'+topbar(true)+
     '<div class="quiz-wrap">'+head+
-    '<div class="q-prompt">'+prompt+'<button class="q-speak" data-action="speak-q" title="'+esc(t('listen'))+'">🔊</button></div>'+
+    '<div class="q-prompt">'+prompt+speakBtn+'</div>'+
     '<div class="options">'+opts+'</div>'+
     '<div class="q-feedback '+(quiz.locked?(quiz.picked===q.correct?'ok':'no'):'')+'">'+
       (quiz.locked?(quiz.picked===q.correct?esc(t('qCorrect')):esc(t('correctAnswer'))+esc(q.correct)):esc(t('pleaseSelect')))+'</div>'+
@@ -1993,6 +2144,45 @@ function trProperLookup(text){
   const q=trPropNorm(String(text||'').trim());
   if(!q)return null;
   return PROPER_NOUNS[q]||null;
+}
+/* 3.4：蒙古语——译文一律用传统蒙古文（Hudum），不让西里尔字母混进来。
+   ① 先查课程词典（词条原文就是传统蒙文）；② 机翻得到的是西里尔蒙文，再按字母转成传统蒙文。 */
+const MN_CYR={'а':'ᠠ','э':'ᠡ','и':'ᠢ','о':'ᠣ','у':'ᠤ','ө':'ᠥ','ү':'ᠦ','ы':'ᠢ',
+  'б':'ᠪ','в':'ᠸ','г':'ᠭ','д':'ᠳ','ж':'ᠵ','з':'ᠽ','й':'ᠶ','к':'ᠺ','л':'ᠯ','м':'ᠮ','н':'ᠨ',
+  'п':'ᠫ','р':'ᠷ','с':'ᠰ','т':'ᠲ','ф':'ᠹ','х':'ᠬ','ц':'ᠼ','ч':'ᠴ','ш':'ᠱ','щ':'ᠱ','ъ':'','ь':''};
+const MN_VOW='аэиоуөүы';
+function mnCyrToScript(text){
+  const src=String(text||'');
+  if(!/[\u0400-\u04ff]/.test(src))return src;
+  let out='';
+  const chs=Array.from(src);
+  for(let i=0;i<chs.length;i++){
+    const c=chs[i],lo=c.toLowerCase();
+    if(lo==='е'&&!MN_CYR[c]){out+='ᠶᠡ';continue;}
+    if(lo==='ё'){out+='ᠶᠣ';continue;}
+    if(lo==='ю'){out+='ᠶᠤ';continue;}
+    if(lo==='я'){out+='ᠶᠠ';continue;}
+    if(lo==='й'){const prev=(i>0?chs[i-1].toLowerCase():'');out+=MN_VOW.indexOf(prev)>=0?'ᠶᠢ':'ᠶ';continue;}
+    if(c==='Е'){out+='ᠶᠡ';continue;}
+    if(c==='Ё'){out+='ᠶᠣ';continue;}
+    if(c==='Ю'){out+='ᠶᠤ';continue;}
+    if(c==='Я'){out+='ᠶᠠ';continue;}
+    out+=(MN_CYR[lo]!==undefined?MN_CYR[lo]:c);
+  }
+  return out;
+}
+/* 汉语 / 英语 单词 → 传统蒙文（反向查课程词典） */
+function trMnLookup(text){
+  const d=DICT['mn'];if(!d||!d.entries)return null;
+  const q=trNorm(text);
+  if(!q)return null;
+  let best=null;
+  for(const e of d.entries){
+    const zh=trNorm(e[1]||''),en=trNorm(e[2]||'');
+    if(zh===q||en===q){best=e[0];break;}
+    if(!best&&zh&&zh.indexOf(q)>=0&&q.length>1)best=e[0];
+  }
+  return best;
 }
 /* 词典结果 -> 目标语言释义：词典的 zh/en 就是中文释义/英文释义。
    目标=中文 -> 中文释义；目标=英语 -> 英文释义；其他语言 -> 按界面母语优先中/英 */
@@ -2269,17 +2459,65 @@ async function trOnline(text, from, to){
       }
       if(best)out=best;
     }
-    if(!out||String(out).toUpperCase().indexOf('QUERY LENGTH')===0)throw new Error('no result');
-    return String(out);
+    if(!myMemoryBad(out))return String(out);
+    return null;
   }catch(e){
     return null;
   }
+}
+/* 3.4：MyMemory 出错时会把错误提示塞进 translatedText（例如
+   "'ZA' IS AN INVALID TARGET LANGUAGE ..." / "MYMEMORY WARNING: YOU USED ALL AVAILABLE FREE TRANSLATIONS ..."），
+   以前这些句子被当成译文直接弹给用户看——现在一律识别为失败，不再显示 */
+function myMemoryBad(out){
+  const t=String(out==null?'':out).trim();
+  if(!t)return true;
+  return /MYMEMORY WARNING|QUERY LENGTH LIMIT|INVALID (TARGET|SOURCE)? ?LANGUAGE|IS AN INVALID|PLEASE SELECT (TWO|A) LANGUAGE|NO QUERY SPECIFIED|USED ALL AVAILABLE FREE TRANSLATIONS|IS NOT SUPPORTED/i.test(t);
+}
+/* 3.4：单个数字词（一 / 四 / 两 … 或 0–10）直接给出目标语的说法，
+   避免机翻把「四」译成阿拉伯数字 4（韩语应是 사，日语 四，英语 four…） */
+const NUM_ZH={'零':0,'〇':0,'一':1,'二':2,'两':2,'三':3,'四':4,'五':5,'六':6,'七':7,'八':8,'九':9,'十':10};
+const NUM_WORDS={
+  en:['zero','one','two','three','four','five','six','seven','eight','nine','ten'],
+  ko:['영','일','이','삼','사','오','육','칠','팔','구','십'],
+  ja:['零','一','二','三','四','五','六','七','八','九','十'],
+  es:['cero','uno','dos','tres','cuatro','cinco','seis','siete','ocho','nueve','diez'],
+  de:['null','eins','zwei','drei','vier','fünf','sechs','sieben','acht','neun','zehn'],
+  fr:['zéro','un','deux','trois','quatre','cinq','six','sept','huit','neuf','dix'],
+  ru:['ноль','один','два','три','четыре','пять','шесть','семь','восемь','девять','десять'],
+  th:['ศูนย์','หนึ่ง','สอง','สาม','สี่','ห้า','หก','เจ็ด','แปด','เก้า','สิบ'],
+  vi:['không','một','hai','ba','bốn','năm','sáu','bảy','tám','chín','mười'],
+  ar:['صفر','واحد','اثنان','ثلاثة','أربعة','خمسة','ستة','سبعة','ثمانية','تسعة','عشرة'],
+  id:['nol','satu','dua','tiga','empat','lima','enam','tujuh','delapan','sembilan','sepuluh'],
+  it:['zero','uno','due','tre','quattro','cinque','sei','sette','otto','nove','dieci'],
+  pt:['zero','um','dois','três','quatro','cinco','seis','sete','oito','nove','dez'],
+  tr:['sıfır','bir','iki','üç','dört','beş','altı','yedi','sekiz','dokuz','on'],
+  nl:['nul','een','twee','drie','vier','vijf','zes','zeven','acht','negen','tien'],
+  pl:['zero','jeden','dwa','trzy','cztery','pięć','sześć','siedem','osiem','dziewięć','dziesięć'],
+  hi:['शून्य','एक','दो','तीन','चार','पाँच','छह','सात','आठ','नौ','दस']
+};
+function trNumWords(text, dst){
+  const q=String(text||'').trim();
+  let n=-1;
+  if(/^(零|〇|一|二|两|三|四|五|六|七|八|九|十)$/.test(q))n=NUM_ZH[q];
+  else if(/^\d{1,2}$/.test(q)&&+q>=0&&+q<=10)n=+q;
+  if(n<0)return null;
+  const w=NUM_WORDS[dst];
+  return w?w[n]:null;
 }
 async function trDo(){
   const src=trFrom(), dst=trTo();
   const text=trInput.trim();
   trApiNote='';trOffNote='';
   if(!text){trResult=null;trSource=null;return;}
+  /* 0) 3.4：独个数字词（四 / 一 / 两…）直接用目标语写法，避免机翻给出阿拉伯数字 */
+  const numw=trNumWords(text,dst);
+  if(numw){trResult=numw;trSource='dict';return;}
+  /* 0.5) 3.4：译成蒙古语 → 先查词典里的传统蒙文，后面机翻结果也统一转写成传统蒙文 */
+  if(dst==='mn'){
+    const mnh=trMnLookup(text);
+    if(mnh){trResult=mnh;trSource='dict';return;}
+  }
+  const fixMn=(v)=>(dst==='mn'&&v)?mnCyrToScript(v):v;
   /* 1) 离线词典：词典只存了中文 / 英文两路释义，所以只有目标语是 zh/en 才能直接出译文；
         目标是德/日等其它语言时跳过词典，走在线翻译，避免把中/英释义错当译文。 */
   const hit=trDictLookup(src,text);
@@ -2325,14 +2563,14 @@ async function trDo(){
     return null;
   };
   let out=await step(trBaidu,t('bdName'),bdErrText);
-  if(out){if(firstErr)trApiNote=firstErr;trResult=out;return;}
+  if(out){if(firstErr)trApiNote=firstErr;trResult=fixMn(out);return;}
   out=await step(trAzure,t('azName'),azErrText);
-  if(out){if(firstErr)trApiNote=firstErr;trResult=out;return;}
+  if(out){if(firstErr)trApiNote=firstErr;trResult=fixMn(out);return;}
   out=await step(trLibre,'LibreTranslate',libreErrText);
-  if(out){if(firstErr)trApiNote=firstErr;trResult=out;return;}
+  if(out){if(firstErr)trApiNote=firstErr;trResult=fixMn(out);return;}
   /* 6) 免费兜底：MyMemory（无需任何配置） */
   const mm=await trOnline(text,src,dst);
-  if(mm){if(firstErr)trApiNote=firstErr;trResult=mm;return;}
+  if(mm){if(firstErr)trApiNote=firstErr;trResult=fixMn(mm);return;}
   /* 7) 全部失败：有配置项报错先提示；网络类失败按“临时离线”提示；再退词典释义 */
   if(firstErr)trApiNote=firstErr;
   if(netFail>0||(!anyTried&&typeof navigator!=='undefined'&&navigator.onLine===false))trOffNote='net';
@@ -3233,10 +3471,11 @@ function screenCompiler(){
 }
 function screenTools(){
   const tab=toolsTab;
-  const tabs=[['kana',t('tabKana')],['pinyin',t('tabPinyin')],['ipa',t('tabIpa')],['alpha',t('tabAlpha')]].map(function(x){
+  const tabs=[['kana',t('tabKana')],['pinyin',t('tabPinyin')],['ipa',t('tabIpa')],['alpha',t('tabAlpha')],['hist',t('tabHistory')]].map(function(x){
     return '<button class="tab '+(tab===x[0]?'active':'')+'" data-action="tool-tab" data-tab="'+x[0]+'">'+esc(x[1])+'</button>';}).join('');
   let body='';
-  if(tab==='kana'){
+  if(tab==='hist'){body=histBody();}
+  else if(tab==='kana'){
     const T=TOOLS.kana;
     const rowsHTML=function(rows){
       return '<div class="kana-grid">'+rows.map(function(r){
@@ -3282,6 +3521,269 @@ function screenTools(){
   return '<div class="wrap">'+topbar(true)+
     '<div class="tools-head"><div><h1>'+esc(t('toolsTitle'))+'</h1><p>'+esc(t('toolsSub'))+'</p></div></div>'+
     '<div class="tabs">'+tabs+'</div>'+body+'</div>';
+}
+
+/* ===== 3.4：历史地图 · 中国历代政权时间轴（夏 — 2027） =====
+   数据：HISTORY（22 期政权，每期各自分色）、HCITY（441 个地级单元路径，作为 <defs> 复用）、
+         HYDRO（河湖、古海岸，带始现/消失年份，随年代开关）、WMAP（世界陆地与国界，画周边/藩属）、
+         RELIEF（今地貌山影，底图 + 叠色两层）。
+   交互：点朝代色带 / 拖时间轴 / ▶ 自动播放；全部离线 SVG，不发任何声音。 */
+let histIdx=0,histTimer=null,_hmDefs=null;
+const HM_W=1479,HM_H=1218,HM_VB='150 70 1190 940';
+function histYearFmt(y){y=+y;return y<0?('前 '+(-y)):(''+y);}
+/* 颜色工具：深色 = 与墨混合（国界线用）；所有边界都取该政权自身色系 */
+function histHex(h){
+  h=String(h).replace('#','');
+  if(h.length===3)h=h[0]+h[0]+h[1]+h[1]+h[2]+h[2];
+  return [parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)];
+}
+function histDark(h){
+  const c=histHex(h),t=[26,20,15];
+  return 'rgb('+c.map(function(v,i){return Math.round(v*.52+t[i]*.48);}).join(',')+')';
+}
+function histHex2(h){const c=histHex(h);return '#'+c.map(function(v){return ('0'+v.toString(16)).slice(-2);}).join('');}
+function hmOk(a,v,year){return (a==null||year>=a)&&(v==null||year<v);}
+function histRoleKey(r){return r==='m'?'histRoleM':r==='r'?'histRoleR':r==='p'?'histRoleP':'histRoleN';}
+/* 山影/底图只挂一次（隐藏的 symbol），地图里用 <use> 引用，避免每次重画都塞 500KB data URI */
+function histArt(){
+  if(document.getElementById('hmArt'))return;
+  const box=document.createElement('div');
+  box.innerHTML='<svg id="hmArt" width="0" height="0" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">'+
+    '<symbol id="hmRelL" viewBox="0 0 '+HM_W+' '+HM_H+'"><image width="'+HM_W+'" height="'+HM_H+'" href="'+RELIEF.light+'"/></symbol>'+
+    '<symbol id="hmRelD" viewBox="0 0 '+HM_W+' '+HM_H+'"><image width="'+HM_W+'" height="'+HM_H+'" href="'+RELIEF.dark+'"/></symbol>'+
+    '<symbol id="hmRelS" viewBox="0 0 '+HM_W+' '+HM_H+'"><image width="'+HM_W+'" height="'+HM_H+'" href="'+RELIEF.shade+'"/></symbol>'+
+    '</svg>';
+  if(box.firstChild)document.body.appendChild(box.firstChild);
+}
+/* 441 个地级单元路径只定义一次，各期用 <use> 引用 */
+function histDefs(){
+  if(_hmDefs)return _hmDefs;
+  let s='<defs>';
+  const cs=(typeof HCITY!=='undefined'&&HCITY.cities)||[];
+  for(let i=0;i<cs.length;i++)s+='<path id="hc'+i+'" d="'+cs[i][5]+'"/>';
+  _hmDefs=s+'</defs>';
+  return _hmDefs;
+}
+/* 单元归属：as 串第 i 位 = 政权下标 + 1（base36）。每个政权先描粗边、再填色，
+   后画的政权会盖住先画政权外溢的边线，于是每段国界都是「后画那一方」的颜色，且不显内部接缝。 */
+function histCellsSvg(p){
+  const as=p.as||'',n=HCITY.cities.length,np=p.pol.length,user=[];
+  for(let k=0;k<np;k++)user.push('');
+  for(let i=0;i<n;i++){
+    const ch=as.charAt(i),k=parseInt(ch,36);
+    if(k>0&&k<=np)user[k-1]+='<use href="#hc'+i+'"/>';
+  }
+  let out='';
+  for(let k=0;k<np;k++){
+    if(!user[k])continue;
+    const c=p.pol[k].c;
+    out+='<g class="hm-pol"><g class="hm-rim" style="stroke:'+histDark(c)+'">'+user[k]+'</g>'+
+         '<g class="hm-cfill" style="fill:'+c+';stroke:'+c+'">'+user[k]+'</g></g>';
+  }
+  return out;
+}
+function histLayers(p){
+  const yr=p.year||2000,FC=(typeof WMAP!=='undefined'&&WMAP.c)||{};
+  let foreign='';
+  p.pol.forEach(function(q){
+    (q.f||[]).forEach(function(k){
+      const d=FC[k];if(!d)return;
+      foreign+='<path d="'+d+'" style="fill:'+q.c+';stroke:'+histDark(q.c)+'"><title>'+esc(q.n)+'</title></path>';
+    });
+  });
+  let paleo='';
+  ((typeof HYDRO!=='undefined'&&HYDRO.paleo)||[]).forEach(function(z){
+    if(!hmOk(z.a,z.v,yr))return;
+    paleo+='<path class="hm-paleo" d="'+z.d+'"><title>'+esc(z.n)+'</title></path>';
+    if(z.lb&&z.x!=null)paleo+='<text class="hm-hl h-k-paleo" x="'+z.x+'" y="'+z.y+'" text-anchor="middle">'+esc(z.lb)+'</text>';
+  });
+  let riv='',lake='',case_='';
+  ((typeof HYDRO!=='undefined'&&HYDRO.rivers)||[]).forEach(function(r){
+    if(!hmOk(r.a,r.v,yr))return;
+    riv+='<path class="hm-riv r'+(r.k||3)+'" d="'+r.d+'"/>';
+  });
+  ((typeof HYDRO!=='undefined'&&HYDRO.lakes)||[]).forEach(function(l){
+    if(!hmOk(l.a,l.v,yr))return;
+    lake+='<path class="hm-lake" d="'+l.d+'"/>';
+  });
+  let hl='',lb='',ct='';
+  /* ---- 标注避让：政权大字 → 都城 → 部族 → 山川河湖 → 一般城邑，按优先级依次占位，挤不下的舍弃 ---- */
+  const BX=[];
+  function fits(x,y,hw,hh){
+    for(let j=0;j<BX.length;j++){const o=BX[j];if(Math.abs(x-o[0])<hw+o[2]&&Math.abs(y-o[1])<hh+o[3])return false;}
+    return true;
+  }
+  function put(x,y,hw,hh){if(!fits(x,y,hw,hh))return false;BX.push([x,y,hw,hh]);return true;}
+  function hwOf(s,fs,ls){
+    let w=0;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);w+=c===32?fs*0.3:(c>=0x2e80?fs:fs*0.58);}
+    return w/2+(s.length-1)*(ls||0)/2+2;
+  }
+  const CPS={m:40,r:30,p:24,n:21},CLS={m:4,r:2,p:1,n:1};
+  function cityAt(z){
+    const cap=z[1]===1;
+    const chw=(cap?9.8:8.6)*z[0].length,hw=Math.max(10,chw)+3,hh=cap?10:8;
+    const cands=[[0,(cap?27:21),'middle'],[0,-(cap?14:12),'middle'],[(cap?11:9),(cap?8:6),'start'],[-(cap?11:9),(cap?8:6),'end'],[(cap?10:8),(cap?20:16),'start'],[-(cap?10:8),(cap?20:16),'end'],[(cap?11:9),(cap?27:21),'start'],[-(cap?11:9),(cap?27:21),'end'],[(cap?10:8),-(cap?22:18),'start'],[-(cap?10:8),-(cap?22:18),'end']];
+    for(let k=0;k<cands.length;k++){
+      const c=cands[k],tx=z[2]+(c[2]==='middle'?0:c[0]),ty=z[3]+c[1];
+      const cx=c[2]==='middle'?tx:(c[2]==='start'?tx+chw/2:tx-chw/2);
+      if(!fits(cx,ty-6,hw,hh))continue;
+      BX.push([cx,ty-6,hw,hh]);
+      return '<g class="hm-ct'+(cap?' hm-ct-cap':'')+'"><circle cx="'+z[2]+'" cy="'+z[3]+'" r="'+(cap?7.5:4.8)+'"></circle>'+
+        '<text x="'+tx+'" y="'+ty+'" text-anchor="'+c[2]+'">'+esc(z[0])+'</text></g>';
+    }
+    if(!cap)return '';
+    return '<g class="hm-ct hm-ct-cap"><circle cx="'+z[2]+'" cy="'+z[3]+'" r="7.5"></circle></g>';
+  }
+  function polLabel(q){
+    const base=CPS[q.r]||21,ls0=CLS[q.r]||1;
+    const qx=Math.min(1305,Math.max(185,q.x)),qy=Math.min(975,Math.max(120,q.y));
+    const scales=q.r==='m'?[1]:[1,0.76,0.6];
+    for(let si=0;si<scales.length;si++){
+      const fs=Math.round(base*scales[si]),ls=Math.max(0,Math.round(ls0*scales[si]));
+      const hw=hwOf(q.n,fs,ls),hh=fs*0.54;
+      const offs=[[0,0],[-hw*0.72,0],[hw*0.72,0],[0,-fs*1.06],[0,fs*1.06],[-hw*0.9,fs*1.08],[hw*0.9,fs*1.08]];
+      for(let k=0;k<offs.length;k++){
+        const nx=Math.min(1305,Math.max(185,qx+offs[k][0])),ny=qy+offs[k][1];
+        if(!fits(nx,ny-fs*0.3,hw,hh))continue;
+        BX.push([nx,ny-fs*0.3,hw,hh]);
+        lb+='<text class="hm-pl hm-r-'+q.r+'"'+(si?' style="font-size:'+fs+'px;stroke-width:'+(fs*0.26).toFixed(1)+'px"':'')+' x="'+nx+'" y="'+ny+'" text-anchor="middle">'+esc(q.n)+'</text>';
+        return;
+      }
+    }
+    if(q.r==='m'){
+      const hw=hwOf(q.n,base,ls0),hh=base*0.54;
+      BX.push([qx,qy-base*0.3,hw,hh]);
+      lb+='<text class="hm-pl hm-r-m" x="'+qx+'" y="'+qy+'" text-anchor="middle">'+esc(q.n)+'</text>';
+    }
+  }
+  const csrc=(p.cs||[]).slice().sort(function(a,b){return (b[1]===1?1:0)-(a[1]===1?1:0);});
+  /* 先占位：政权大字 → 都邑（挤不下时绕点挪位）；挤不下的政权名依次缩小，最小仍不行则略去 */
+  p.pol.forEach(function(q){if(q.x!=null&&q.r==='m')polLabel(q);});
+  p.pol.forEach(function(q){if(q.x!=null&&q.r!=='m')polLabel(q);});
+  csrc.forEach(function(z){if(z[1]===1)ct+=cityAt(z);});
+  (p.tb||[]).forEach(function(z){
+    const hw=hwOf(z[0],20,0);
+    if(!put(z[1],z[2]-6,hw,10))return;
+    lb+='<text class="hm-tb" x="'+z[1]+'" y="'+z[2]+'" text-anchor="middle">'+esc(z[0])+'</text>';
+  });
+  const HL_PRI={trunk:0,range:1,desert:2,lake:3,river:4,paleo:5};
+  const HL_FS={trunk:19,range:15,desert:15,lake:14,river:14,paleo:14};
+  const HL_LS={trunk:2,range:3,desert:3,lake:0,river:0,paleo:0};
+  const HL_SEEN={};
+  ((typeof HYDRO!=='undefined'&&HYDRO.labels)||[]).filter(function(z){return hmOk(z[5],z[6],yr);})
+    .slice().sort(function(a,b){return (HL_PRI[a[1]]==null?9:HL_PRI[a[1]])-(HL_PRI[b[1]]==null?9:HL_PRI[b[1]]);})
+    .forEach(function(z){
+      if(HL_SEEN[z[0]])return;HL_SEEN[z[0]]=1;
+      const k=z[1],fs=HL_FS[k]||14,ls=HL_LS[k]||0;
+      const hw=hwOf(z[0],fs,ls),hh=fs*0.5;
+      const a=(z[4]||0)*Math.PI/180,ca=Math.abs(Math.cos(a)),sa=Math.abs(Math.sin(a));
+      const bw=hw*ca+hh*sa,bh=hw*sa+hh*ca;
+      if(!put(z[2],z[3]-fs*0.3,bw,bh))return;
+      const rot=z[4]?(' transform="rotate('+z[4]+' '+z[2]+' '+z[3]+')"'):'';
+      hl+='<text class="hm-hl h-k-'+k+'" x="'+z[2]+'" y="'+z[3]+'" text-anchor="middle"'+rot+'>'+esc(z[0])+'</text>';
+    });
+  csrc.forEach(function(z){if(z[1]!==1)ct+=cityAt(z);});
+  return {foreign:foreign,cells:histCellsSvg(p),paleo:paleo,riv:riv,lake:lake,hl:hl,lb:lb,ct:ct};
+}
+function histMapSvg(p){
+  const L=histLayers(p);
+  return '<svg class="hm-svg" viewBox="'+HM_VB+'" role="img" aria-label="'+esc(p.name)+'">'+histDefs()+
+    '<rect class="hm-sea" x="0" y="0" width="'+HM_W+'" height="'+HM_H+'"/>'+
+    '<path class="hm-land" d="'+((typeof WMAP!=='undefined'&&WMAP.land)||'')+'"/>'+
+    '<use class="hm-relief hm-relief-l" href="#hmRelL" x="0" y="0" width="'+HM_W+'" height="'+HM_H+'"/>'+
+    '<use class="hm-relief hm-relief-d" href="#hmRelD" x="0" y="0" width="'+HM_W+'" height="'+HM_H+'"/>'+
+    '<g class="hm-foreign">'+L.foreign+'</g>'+
+    '<g class="hm-cells">'+L.cells+'</g>'+
+    '<g class="hm-paleo">'+L.paleo+'</g>'+
+    '<use class="hm-shade" href="#hmRelS" x="0" y="0" width="'+HM_W+'" height="'+HM_H+'"/>'+
+    '<g class="hm-hydro">'+L.lake+L.riv+'</g>'+
+    '<g class="hm-cities">'+L.ct+'</g>'+
+    '<g class="hm-hlabels">'+L.hl+'</g>'+
+    '<g class="hm-labels">'+L.lb+'</g>'+
+    '</svg>';
+}
+function histPolList(p){
+  return (p.pol||[]).map(function(q){
+    return '<li><i class="hm-chip2" style="background:'+q.c+';border-color:'+histDark(q.c)+'"></i><b>'+esc(q.n)+'</b>'+
+      '<em class="hm-rg hm-rg-'+q.r+'">'+esc(t(histRoleKey(q.r)))+'</em>'+
+      (q.d?'<span>'+esc(q.d)+'</span>':'')+'</li>';
+  }).join('');
+}
+function histEventsHtml(p){
+  return (p.ev||[]).map(function(e){
+    return '<li><span class="hm-yr">'+esc(e[0])+'</span><span class="hm-et">'+esc(e[1])+'</span></li>';
+  }).join('');
+}
+function histBody(){
+  histArt();
+  const list=HISTORY,n=list.length;
+  if(histIdx<0||histIdx>=n)histIdx=0;
+  const p=list[histIdx];
+  const bands=list.map(function(x,i){
+    const dur=Math.max(20,x.y2-x.y1);
+    const g=Math.pow(dur,0.5).toFixed(2);
+    return '<button class="hm-band'+(i===histIdx?' on':'')+'" data-action="hist-pick" data-i="'+i+'" style="flex:'+g+' 0 auto" title="'+esc(x.name)+' '+esc(x.era)+'">'+esc(x.name)+'</button>';
+  }).join('');
+  return '<div class="tool-card hm-card">'+
+    '<div class="hm-head"><div><p class="tc-t">'+esc(t('tabHistory'))+'</p><p class="tc-s">'+esc(t('histSub'))+'</p></div>'+
+      '<div class="hm-now"><span class="hm-name">'+esc(p.name)+'</span><span class="hm-era">'+esc(p.era)+'</span></div></div>'+
+    '<div class="hm-main">'+
+      '<div class="hm-map">'+histMapSvg(p)+
+        '<div class="hm-legend">'+
+          '<span><i class="hm-sw cap"></i>'+esc(t('histLegCap'))+'</span>'+
+          '<span><i class="hm-sw old"></i>'+esc(t('histLegOld'))+'</span>'+
+          '<span><i class="hm-sw rv"></i>'+esc(t('histLegWater'))+'</span>'+
+          '<span><i class="hm-sw ld"></i>'+esc(t('histLegLand'))+'</span>'+
+          '<span><i class="hm-sw sea"></i>'+esc(t('histLegSea'))+'</span>'+
+        '</div>'+
+      '</div>'+
+      '<div class="hm-side">'+
+        '<div class="hm-note">'+esc(p.note)+'</div>'+
+        '<div class="hm-meta"><b>'+esc(t('histCap'))+'</b> '+esc(p.cap)+'</div>'+
+        '<div class="hm-evh">'+esc(t('histEv'))+'</div>'+
+        '<ul class="hm-events">'+histEventsHtml(p)+'</ul>'+
+        '<div class="hm-evh">'+esc(t('histPols'))+'</div>'+
+        '<ul class="hm-pls">'+histPolList(p)+'</ul>'+
+      '</div>'+
+    '</div>'+
+    '<div class="hm-time">'+
+      '<div class="hm-bands">'+bands+'</div>'+
+      '<div class="hm-ctl"><button class="hm-play" data-action="hist-play" aria-label="'+esc(t('histPlay'))+'" title="'+esc(t('histPlay'))+'">'+(histTimer?'⏸':'▶')+'</button>'+
+        '<input class="hm-range" type="range" min="0" max="'+(n-1)+'" step="1" value="'+histIdx+'" data-action="hist-range" aria-label="'+esc(t('tabHistory'))+'"></div>'+
+      '<div class="hm-axis"><span>'+esc(histYearFmt(list[0].y1))+'</span><span>'+esc(t('histDrag'))+'</span><span>'+esc(histYearFmt(list[n-1].y2))+'</span></div>'+
+      '<p class="hm-discl">'+esc(t('histNote'))+'</p>'+
+    '</div></div>';
+}
+function histStop(){
+  if(histTimer){clearInterval(histTimer);histTimer=null;}
+  const b=document.querySelector('.hm-play');if(b)b.textContent='▶';
+}
+function histToggle(){
+  if(histTimer){histStop();return;}
+  const b=document.querySelector('.hm-play');if(b)b.textContent='⏸';
+  histTimer=setInterval(function(){
+    if(!document.querySelector('.hm-svg')){histStop();return;}
+    histPaint((histIdx+1)%HISTORY.length);
+  },2200);
+}
+/* 拖动时间轴 / 自动播放 / 点色带时只就地换图层（不重画整页，滑块才不会被拖断） */
+function histPaint(i){
+  const p=HISTORY[i];if(!p)return;
+  histIdx=i;
+  const svg=document.querySelector('.hm-svg');if(!svg){histStop();return;}
+  const L=histLayers(p);
+  const set=function(sel,html){const g=svg.querySelector(sel);if(g)g.innerHTML=html;};
+  set('.hm-foreign',L.foreign);set('.hm-cells',L.cells);set('.hm-paleo',L.paleo);
+  set('.hm-hydro',L.lake+L.riv);set('.hm-hlabels',L.hl);set('.hm-labels',L.lb);set('.hm-cities',L.ct);
+  const txt=function(sel,v){const e=document.querySelector(sel);if(e)e.textContent=v;};
+  txt('.hm-name',p.name);txt('.hm-era',p.era);txt('.hm-note',p.note);
+  const meta=document.querySelector('.hm-meta');if(meta)meta.innerHTML='<b>'+esc(t('histCap'))+'</b> '+esc(p.cap);
+  const ev=document.querySelector('.hm-events');if(ev)ev.innerHTML=histEventsHtml(p);
+  const pls=document.querySelector('.hm-pls');if(pls)pls.innerHTML=histPolList(p);
+  const rg=document.querySelector('.hm-range');if(rg&&+rg.value!==i)rg.value=i;
+  document.querySelectorAll('.hm-band').forEach(function(b,k){b.classList.toggle('on',k===i);});
+  const bs=document.querySelector('.hm-bands'),on=bs&&bs.querySelector('.hm-band.on');
+  if(bs&&on)bs.scrollLeft=Math.max(0,on.offsetLeft-(bs.clientWidth-on.offsetWidth)/2);
 }
 function saveModalHTML(){
   if(saveModal==='export'){
@@ -3490,8 +3992,10 @@ function confirmBox(msg,cb){
   o.addEventListener('click',e=>{if(e.target.classList.contains('overlay')){o.remove();return;}const b=e.target.closest('[data-c]');if(!b)return;if(b.dataset.c==='yes')cb();o.remove();});
 }
 function autoSpeakCard(){
-  if(state.autoSpeak&&audioUnlocked){
-    const btn=document.querySelector('.speak-btn'),itm=currentLevel().items[cardIdx];
+  if(state.autoSpeak&&audioUnlocked&&soundAllowed()){
+    const btn=document.querySelector('.speak-btn');
+    if(!btn)return;      // 3.4：这张卡没有发音按钮（理科 / 无音频语言 / 文言文）→ 不自动朗读
+    const itm=currentLevel().items[cardIdx];
     playAudio(audioKeyOf(itm),itm,btn);
   }
 }
@@ -3619,6 +4123,8 @@ app.addEventListener('click',e=>{
     case 'set-tab':settingsTab=el.dataset.tab||'lang';render();break;
     case 'open-tools':view='tools';render();window.scrollTo(0,0);break;
     case 'tool-tab':toolsTab=el.dataset.tab||'kana';render();break;
+    case 'hist-pick':{histIdx=+el.dataset.i||0;render();break;}
+    case 'hist-play':{histToggle();break;}
     case 'open-translate':view='translate';render();window.scrollTo(0,0);break;
     case 'open-compiler':view='compiler';render();window.scrollTo(0,0);break;
     case 'open-code':{
@@ -3762,6 +4268,9 @@ function finishQuiz(){
   result={score,right:quiz.right,total,passed};view='result';render();
 }
 app.addEventListener('input',e=>{
+  if(e.target&&e.target.classList&&e.target.classList.contains('hm-range')){
+    histPaint(+e.target.value||0);return;
+  }
   if(e.target&&e.target.id==='fsRange'){
     const v=FS_KEYS[+e.target.value]||'normal';
     state.fontSize=v;applyLook();
