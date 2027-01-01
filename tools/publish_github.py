@@ -53,8 +53,8 @@ VERSION_SPECS = {
     ],
 }
 ORDER = ["v3.4"]
-# GitHub 发行版标题用英文（项目英文名 Yuban；附件名用拼音 Baiyuxia）
-BRAND = {"v3.4": "Yuban"}
+# GitHub 发行版标题用英文品牌名 Baiyuxia（与附件名一致；旧名「语伴 / Yuban」只在历史归档里出现）
+BRAND = {"v3.4": "Baiyuxia"}
 
 
 def die(msg):
