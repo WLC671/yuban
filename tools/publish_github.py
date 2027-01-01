@@ -104,7 +104,7 @@ def attach_table(assets):
         "---",
         "### Assets",
         "",
-        "GitHub asset names accept ASCII only, so they use the romanised product name `Yubox`; the original file names are listed for reference.",
+        "GitHub asset names accept ASCII only, so they use the English product name `Yubox` (Chinese 百语匣 · Japanese ビャクゴヾウ); the original file names are listed for reference.",
         "",
         "| GitHub asset | Original file | Platform |",
         "| --- | --- | --- |",
