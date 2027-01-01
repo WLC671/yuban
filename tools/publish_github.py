@@ -44,11 +44,11 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # 每个版本要上传的附件：(本机路径, 平台说明)。路径相对仓库根目录。
 VERSION_SPECS = {
     "v3.4": [
-        ("release/发行版产物/百语匣-3.4-安装包.exe", "Windows 10/11 64 位（NSIS 安装包）"),
-        ("release/发行版产物/百语匣-管理员版-3.4-安装包.exe", "Windows 10/11 64 位（管理员版安装包）"),
-        ("release/发行版产物/百语匣-从零到会.exe", "Windows 10/11 64 位（免安装单文件）"),
-        ("release/发行版产物/百语匣-管理员破解版.exe", "Windows 10/11 64 位（管理员版免安装单文件）"),
-        ("release/发行版产物/百语匣-3.4.apk", "Android 7.0+（versionCode 18 / versionName 3.4）"),
+        ("release/发行版产物/百语匣-3.4-安装包.exe", "Baiyuxia-3.4-Setup.exe", "Windows 10/11 64 位（NSIS 安装包）"),
+        ("release/发行版产物/百语匣-管理员版-3.4-安装包.exe", "Baiyuxia-Admin-3.4-Setup.exe", "Windows 10/11 64 位（管理员版安装包）"),
+        ("release/发行版产物/百语匣-从零到会.exe", "Baiyuxia-3.4-Portable.exe", "Windows 10/11 64 位（免安装单文件）"),
+        ("release/发行版产物/百语匣-管理员破解版.exe", "Baiyuxia-Admin-3.4-Portable.exe", "Windows 10/11 64 位（管理员版免安装单文件）"),
+        ("release/发行版产物/百语匣-3.4.apk", "Baiyuxia-3.4.apk", "Android 7.0+（versionCode 18 / versionName 3.4）"),
     ],
 }
 ORDER = ["v3.4"]
@@ -84,6 +84,21 @@ def changelog_notes(tag):
     text = open(path, encoding="utf-8").read()
     m = re.search(r"^##\s+%s[^\n]*\n(.*?)(?=^##\s|\Z)" % re.escape(tag), text, re.S | re.M)
     return m.group(1).strip() if m else ""
+
+
+def attach_table(assets):
+    """发行版说明末尾的「附件对应」表：GitHub 附件名不支持中文，附件名用拼音，label 保留中文原名。"""
+    rows = [
+        "",
+        "---",
+        "**附件对应**（GitHub 附件名不支持中文字符，已转写为拼音；附件 label 保留中文原名；Gitee 发行版仍用中文文件名）：",
+        "",
+        "| GitHub 附件 | 对应文件 | 说明 |",
+        "| --- | --- | --- |",
+    ]
+    for path, name, plat in assets:
+        rows.append("| `%s` | %s | %s |" % (name, os.path.basename(path), plat))
+    return "\n".join(rows)
 
 
 def token_from_env():
@@ -137,11 +152,13 @@ def api(method, path, token, payload=None, timeout=60, retries=3):
     return last or (0, {"message": "unknown"})
 
 
-def upload_asset(token, upload_url, path, retries=3):
-    """把单个文件 POST 到发行版的 upload_url，返回附件对象。"""
-    name = os.path.basename(path)
+def upload_asset(token, upload_url, path, asset_name, label="", retries=3):
+    """把单个文件 POST 到发行版的 upload_url，返回附件对象。
+    asset_name 必须是 ASCII（GitHub 会剥掉中文等非 ASCII 字符，中文名放 label）。"""
     size = os.path.getsize(path)
-    url = upload_url.split("{")[0] + "?name=" + urllib.parse.quote(name)
+    url = upload_url.split("{")[0] + "?name=" + urllib.parse.quote(asset_name)
+    if label:
+        url += "&label=" + urllib.parse.quote(label)
     headers = {
         "Accept": "application/vnd.github+json",
         "Authorization": "Bearer " + token,
@@ -170,15 +187,14 @@ def upload_asset(token, upload_url, path, retries=3):
                     time.sleep(3 + attempt * 3)
                     continue
                 break
-    die("上传 %s 失败：%s" % (name, last))
+    die("上传 %s 失败：%s" % (asset_name, last))
 
 
 def verify(release, assets):
     """回读发行版：逐个附件比对 size 与 digest(sha256)。全部一致返回 True。"""
     ok = True
     have = {a["name"]: a for a in release.get("assets", [])}
-    for path, _ in assets:
-        name = os.path.basename(path)
+    for path, name, _ in assets:
         local_size = os.path.getsize(path)
         local_sha = sha256_file(path)
         a = have.get(name)
@@ -203,8 +219,10 @@ def verify(release, assets):
 
 def publish(tag, token, dry_run=False, update_notes=False, replace=False):
     root_rel = VERSION_SPECS[tag]
-    assets = [(os.path.join(ROOT, p), plat) for p, plat in root_rel]
+    assets = [(os.path.join(ROOT, p), name, plat) for p, name, plat in root_rel]
     notes = changelog_notes(tag)
+    if notes:
+        notes = notes.rstrip() + "\n" + attach_table(assets)
     brand = BRAND.get(tag, "百语匣")
 
     if not notes:
@@ -212,15 +230,15 @@ def publish(tag, token, dry_run=False, update_notes=False, replace=False):
     if len(notes) > 125000:
         die("%s 的说明超过 GitHub 的 125000 字符上限" % tag)
 
-    missing = [p for p, _ in assets if not os.path.exists(p)]
+    missing = [p for p, _, _ in assets if not os.path.exists(p)]
     if dry_run:
         print("· %s：%d 个附件，说明 %d 字" % (tag, len(assets), len(notes)))
-        for p, plat in assets:
+        for p, name, plat in assets:
             if not os.path.exists(p):
-                print("    %-44s %-34s 缺失 %s" % (os.path.basename(p), plat, p))
+                print("    %-36s %-44s %-34s 缺失 %s" % (name, os.path.basename(p), plat, p))
             else:
-                print("    %-44s %-34s %s  sha256 %s…" % (
-                    os.path.basename(p), plat, human(os.path.getsize(p)), sha256_file(p)[:16]))
+                print("    %-36s %-44s %-34s %s  sha256 %s…" % (
+                    name, os.path.basename(p), plat, human(os.path.getsize(p)), sha256_file(p)[:16]))
         return 0
     if missing:
         die("%s 缺少产物：%s" % (tag, ", ".join(os.path.relpath(p, ROOT) for p in missing)))
@@ -262,10 +280,14 @@ def publish(tag, token, dry_run=False, update_notes=False, replace=False):
         die("发行版 %s 没有拿到 id/upload_url，无法上传附件" % tag)
 
     have = {a["name"]: a for a in rel.get("assets", [])}
-    for path, plat in assets:
-        name = os.path.basename(path)
+    expect = {name for _, name, _ in assets}
+    for a in rel.get("assets", []):
+        if a.get("name") not in expect:
+            print("  ! 发现不在清单里的旧附件 %r（大小 %s）" % (a.get("name"), a.get("size")))
+    for path, name, plat in assets:
         size = os.path.getsize(path)
         digest = sha256_file(path)
+        label = os.path.basename(path)
         cur = have.get(name)
         if cur is not None:
             if cur.get("size") == size:
@@ -279,7 +301,7 @@ def publish(tag, token, dry_run=False, update_notes=False, replace=False):
                 die("删除旧附件 %s 失败：%s" % (name, code))
             print("  · 已删除大小不符的旧附件 %s，重新上传" % name)
         print("  上传 %s（%s，%s）…" % (name, human(size), plat))
-        att = upload_asset(token, upload_url, path)
+        att = upload_asset(token, upload_url, path, name, label)
         print("    ✓ %s" % (att.get("browser_download_url") or att.get("url") or "uploaded"))
         print("      sha256 %s" % digest)
 
