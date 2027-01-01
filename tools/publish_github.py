@@ -16,7 +16,8 @@
 
 脚本做四件事：
   1. 按 VERSION_SPECS 找齐该版本在本机的产物（release/发行版产物/ 里的归档件）；
-  2. 调 GitHub REST API 建发行版（说明取自 CHANGELOG.md 对应小节，tag 指向 main 的当前提交）；
+  2. 调 GitHub REST API 建发行版（说明取自 CHANGELOG.en.md —— GitHub 一律英文；Gitee 的中文说明在
+     CHANGELOG.md，由 tools/publish_gitee.py 读取；tag 指向 main 的当前提交）；
   3. 上传附件到 uploads.github.com（同名已存在则跳过），打印每个附件的 SHA-256；
   4. 回读发行版逐个比对附件的 size 与 digest（sha256），不一致时以非零码退出。
 
@@ -44,15 +45,16 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # 每个版本要上传的附件：(本机路径, 平台说明)。路径相对仓库根目录。
 VERSION_SPECS = {
     "v3.4": [
-        ("release/发行版产物/百语匣-3.4-安装包.exe", "Baiyuxia-3.4-Setup.exe", "Windows 10/11 64 位（NSIS 安装包）"),
-        ("release/发行版产物/百语匣-管理员版-3.4-安装包.exe", "Baiyuxia-Admin-3.4-Setup.exe", "Windows 10/11 64 位（管理员版安装包）"),
-        ("release/发行版产物/百语匣-从零到会.exe", "Baiyuxia-3.4-Portable.exe", "Windows 10/11 64 位（免安装单文件）"),
-        ("release/发行版产物/百语匣-管理员破解版.exe", "Baiyuxia-Admin-3.4-Portable.exe", "Windows 10/11 64 位（管理员版免安装单文件）"),
-        ("release/发行版产物/百语匣-3.4.apk", "Baiyuxia-3.4.apk", "Android 7.0+（versionCode 18 / versionName 3.4）"),
+        ("release/发行版产物/百语匣-3.4-安装包.exe", "Baiyuxia-3.4-Setup.exe", "Windows 10/11 x64 — NSIS installer, per-user"),
+        ("release/发行版产物/百语匣-管理员版-3.4-安装包.exe", "Baiyuxia-Admin-3.4-Setup.exe", "Windows 10/11 x64 — admin (unlocked) NSIS installer"),
+        ("release/发行版产物/百语匣-从零到会.exe", "Baiyuxia-3.4-Portable.exe", "Windows 10/11 x64 — portable single file"),
+        ("release/发行版产物/百语匣-管理员破解版.exe", "Baiyuxia-Admin-3.4-Portable.exe", "Windows 10/11 x64 — admin (unlocked) portable single file"),
+        ("release/发行版产物/百语匣-3.4.apk", "Baiyuxia-3.4.apk", "Android 7.0+ — versionCode 18 / versionName 3.4"),
     ],
 }
 ORDER = ["v3.4"]
-BRAND = {"v3.4": "百语匣"}
+# GitHub 发行版标题用英文（项目英文名 Yuban；附件名用拼音 Baiyuxia）
+BRAND = {"v3.4": "Yuban"}
 
 
 def die(msg):
@@ -77,23 +79,33 @@ def human(n):
 
 
 def changelog_notes(tag):
-    """从 CHANGELOG.md 取 `## vX.Y` 到下一个 `## ` 之间的正文。"""
-    path = os.path.join(ROOT, "CHANGELOG.md")
+    """GitHub 发行版说明一律英文：从 CHANGELOG.en.md 取 `## vX.Y` 到下一个 `## ` 之间的正文。
+    （中文说明在 CHANGELOG.md，只给 Gitee 用；不要回退去读它。）"""
+    path = os.path.join(ROOT, "CHANGELOG.en.md")
     if not os.path.exists(path):
         return ""
     text = open(path, encoding="utf-8").read()
     m = re.search(r"^##\s+%s[^\n]*\n(.*?)(?=^##\s|\Z)" % re.escape(tag), text, re.S | re.M)
-    return m.group(1).strip() if m else ""
+    if not m:
+        return ""
+    body = m.group(1).strip()
+    # 末尾若只剩附件表（### Assets），去掉它，由 attach_table() 重新生成，避免重复
+    k = body.find("\n### Assets")
+    if k != -1:
+        body = body[:k].rstrip()
+    return body
 
 
 def attach_table(assets):
-    """发行版说明末尾的「附件对应」表：GitHub 附件名不支持中文，附件名用拼音，label 保留中文原名。"""
+    """发行版说明末尾的附件表（英文）：GitHub 附件名只接受 ASCII，附件名用拼音，原中文文件名放表格里对照。"""
     rows = [
         "",
         "---",
-        "**附件对应**（GitHub 附件名不支持中文字符，已转写为拼音；附件 label 保留中文原名；Gitee 发行版仍用中文文件名）：",
+        "### Assets",
         "",
-        "| GitHub 附件 | 对应文件 | 说明 |",
+        "GitHub asset names accept ASCII only, so they use the romanised product name `Baiyuxia`; the original file names are listed for reference.",
+        "",
+        "| GitHub asset | Original file | Platform |",
         "| --- | --- | --- |",
     ]
     for path, name, plat in assets:
@@ -226,7 +238,7 @@ def publish(tag, token, dry_run=False, update_notes=False, replace=False):
     brand = BRAND.get(tag, "百语匣")
 
     if not notes:
-        die("CHANGELOG.md 里没有 %s 的说明" % tag)
+        die("CHANGELOG.en.md 里没有 %s 的英文说明（GitHub 发行版说明用英文，Gitee 才用 CHANGELOG.md）" % tag)
     if len(notes) > 125000:
         die("%s 的说明超过 GitHub 的 125000 字符上限" % tag)
 
@@ -287,7 +299,7 @@ def publish(tag, token, dry_run=False, update_notes=False, replace=False):
     for path, name, plat in assets:
         size = os.path.getsize(path)
         digest = sha256_file(path)
-        label = os.path.basename(path)
+        label = plat
         cur = have.get(name)
         if cur is not None:
             if cur.get("size") == size:
