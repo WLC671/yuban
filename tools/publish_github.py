@@ -8,6 +8,7 @@
     python tools/publish_github.py --tag v3.4
     python tools/publish_github.py --update-notes   # 发行版已存在时用 CHANGELOG 覆盖说明
     python tools/publish_github.py --replace        # 同名附件大小不符时删掉重传
+    python tools/publish_github.py --prune          # 删掉不在清单里的旧附件（例如改名前的旧附件名）
 
 令牌（只需其一，按顺序找）：
   1. 环境变量 GITHUB_TOKEN
@@ -45,16 +46,16 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # 每个版本要上传的附件：(本机路径, 平台说明)。路径相对仓库根目录。
 VERSION_SPECS = {
     "v3.4": [
-        ("release/发行版产物/百语匣-3.4-安装包.exe", "Baiyuxia-3.4-Setup.exe", "Windows 10/11 x64 — NSIS installer, per-user"),
-        ("release/发行版产物/百语匣-管理员版-3.4-安装包.exe", "Baiyuxia-Admin-3.4-Setup.exe", "Windows 10/11 x64 — admin (unlocked) NSIS installer"),
-        ("release/发行版产物/百语匣-从零到会.exe", "Baiyuxia-3.4-Portable.exe", "Windows 10/11 x64 — portable single file"),
-        ("release/发行版产物/百语匣-管理员破解版.exe", "Baiyuxia-Admin-3.4-Portable.exe", "Windows 10/11 x64 — admin (unlocked) portable single file"),
-        ("release/发行版产物/百语匣-3.4.apk", "Baiyuxia-3.4.apk", "Android 7.0+ — versionCode 18 / versionName 3.4"),
+        ("release/发行版产物/百语匣-3.4-安装包.exe", "Yubox-3.4-Setup.exe", "Windows 10/11 x64 — NSIS installer, per-user"),
+        ("release/发行版产物/百语匣-管理员版-3.4-安装包.exe", "Yubox-Admin-3.4-Setup.exe", "Windows 10/11 x64 — admin (unlocked) NSIS installer"),
+        ("release/发行版产物/百语匣-从零到会.exe", "Yubox-3.4-Portable.exe", "Windows 10/11 x64 — portable single file"),
+        ("release/发行版产物/百语匣-管理员破解版.exe", "Yubox-Admin-3.4-Portable.exe", "Windows 10/11 x64 — admin (unlocked) portable single file"),
+        ("release/发行版产物/百语匣-3.4.apk", "Yubox-3.4.apk", "Android 7.0+ — versionCode 18 / versionName 3.4"),
     ],
 }
 ORDER = ["v3.4"]
-# GitHub 发行版标题用英文品牌名 Baiyuxia（与附件名一致；旧名「语伴 / Yuban」只在历史归档里出现）
-BRAND = {"v3.4": "Baiyuxia"}
+# GitHub 发行版标题用英文品牌名 Yubox（与附件名一致；旧名「语伴 / Yuban」只在历史归档里出现；日文名 ビャクゴヾウ）
+BRAND = {"v3.4": "Yubox"}
 
 
 def die(msg):
@@ -97,13 +98,13 @@ def changelog_notes(tag):
 
 
 def attach_table(assets):
-    """发行版说明末尾的附件表（英文）：GitHub 附件名只接受 ASCII，附件名用拼音，原中文文件名放表格里对照。"""
+    """发行版说明末尾的附件表（英文）：GitHub 附件名只接受 ASCII，附件名用英文名（Yubox-*），原中文文件名放表格里对照。"""
     rows = [
         "",
         "---",
         "### Assets",
         "",
-        "GitHub asset names accept ASCII only, so they use the romanised product name `Baiyuxia`; the original file names are listed for reference.",
+        "GitHub asset names accept ASCII only, so they use the romanised product name `Yubox`; the original file names are listed for reference.",
         "",
         "| GitHub asset | Original file | Platform |",
         "| --- | --- | --- |",
@@ -229,7 +230,7 @@ def verify(release, assets):
     return ok
 
 
-def publish(tag, token, dry_run=False, update_notes=False, replace=False):
+def publish(tag, token, dry_run=False, update_notes=False, replace=False, prune=False):
     root_rel = VERSION_SPECS[tag]
     assets = [(os.path.join(ROOT, p), name, plat) for p, name, plat in root_rel]
     notes = changelog_notes(tag)
@@ -293,9 +294,15 @@ def publish(tag, token, dry_run=False, update_notes=False, replace=False):
 
     have = {a["name"]: a for a in rel.get("assets", [])}
     expect = {name for _, name, _ in assets}
-    for a in rel.get("assets", []):
+    for a in list(rel.get("assets", [])):
         if a.get("name") not in expect:
-            print("  ! 发现不在清单里的旧附件 %r（大小 %s）" % (a.get("name"), a.get("size")))
+            if prune:
+                code, _ = api("DELETE", "/repos/%s/%s/releases/assets/%s" % (OWNER, REPO, a["id"]), token)
+                if code not in (200, 204):
+                    die("删除旧附件 %s 失败：%s" % (a.get("name"), code))
+                print("  · 已删除不在清单里的旧附件 %r（大小 %s）" % (a.get("name"), a.get("size")))
+            else:
+                print("  ! 发现不在清单里的旧附件 %r（大小 %s）" % (a.get("name"), a.get("size")))
     for path, name, plat in assets:
         size = os.path.getsize(path)
         digest = sha256_file(path)
@@ -332,6 +339,7 @@ def main():
     ap.add_argument("--dry-run", action="store_true", help="只检查产物与说明，不调用接口")
     ap.add_argument("--update-notes", action="store_true", help="发行版已存在时用 CHANGELOG 覆盖说明")
     ap.add_argument("--replace", action="store_true", help="同名附件大小不符时删除后重传")
+    ap.add_argument("--prune", action="store_true", help="删除不在 VERSION_SPECS 清单里的旧附件")
     a = ap.parse_args()
 
     tags = a.tag or ORDER
@@ -346,7 +354,7 @@ def main():
 
     rc = 0
     for t in tags:
-        rc = max(rc, publish(t, token, update_notes=a.update_notes, replace=a.replace))
+        rc = max(rc, publish(t, token, update_notes=a.update_notes, replace=a.replace, prune=a.prune))
     sys.exit(rc)
 
 

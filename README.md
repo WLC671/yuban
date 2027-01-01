@@ -1,6 +1,6 @@
 <div align="center">
-  <img src="icon256.png" width="112" alt="百语匣 Baiyuxia">
-  <h1>百语匣 · Baiyuxia</h1>
+  <img src="icon256.png" width="112" alt="百语匣 Yubox">
+  <h1>百语匣 · Yubox</h1>
   <p><strong>从零到会 —— 一个装进单文件 HTML 的 80 语言 + 理科 6 科 + 编程 2 门离线学习应用</strong></p>
   <p>
     <a href="https://github.com/WLC671/yuban/releases/tag/v3.4"><img src="docs/media/badges/version.svg" alt="Version 3.4" height="26"></a>
@@ -18,9 +18,9 @@
   </p>
 </div>
 
-> **百语匣（Baiyuxia，原名「语伴 / Yuban」）** 是一款**离线优先**的多语言学习应用：80 门语言课程、理科 6 科（数学 / 物理 / 化学 / 生物 / 小学科学 / 地理）、编程 2 门（Python / C++）、文言文深研、离线可用的小编译器、历史地图、74 种界面语言、发音与字体全部打包进一个可自包含运行的 HTML；Windows、Android、iOS、HarmonyOS 都只是它的「外壳」。**3.3 起应用内外统一改叫「百语匣」**，3.1 及更早的版本与历史归档保留旧名「语伴 / Yuban」；仓库地址、安装目录与存档目录等技术标识仍沿用 `yuban`。
+> **百语匣（英文名 Yubox、日文名 ビャクゴヾウ，原名「语伴 / Yuban」）** 是一款**离线优先**的多语言学习应用：80 门语言课程、理科 6 科（数学 / 物理 / 化学 / 生物 / 小学科学 / 地理）、编程 2 门（Python / C++）、文言文深研、离线可用的小编译器、历史地图、74 种界面语言、发音与字体全部打包进一个可自包含运行的 HTML；Windows、Android、iOS、HarmonyOS 都只是它的「外壳」。**3.2 起应用内外统一改叫「百语匣」**，3.1 及更早的版本与历史归档保留旧名「语伴 / Yuban」；仓库地址、安装目录与存档目录等技术标识仍沿用 `yuban`。
 >
-> 📦 所有安装包都在 [**Releases**](https://github.com/WLC671/yuban/releases)（Gitee 镜像：[gitee.com/wlc_flies/yuban/releases](https://gitee.com/wlc_flies/yuban/releases)）。GitHub 发行版说明为英文、附件名因接口限制用拼音 `Baiyuxia-*`；Gitee 发行版说明为中文、附件保留中文原名 `百语匣-*`。
+> 📦 所有安装包都在 [**Releases**](https://github.com/WLC671/yuban/releases)（Gitee 镜像：[gitee.com/wlc_flies/yuban/releases](https://gitee.com/wlc_flies/yuban/releases)）。GitHub 发行版说明为英文、附件名因接口限制用英文名 `Yubox-*`；Gitee 发行版说明为中文、旧版本附件保留中文原名 `百语匣-*`。**v3.4 的附件目前只在 GitHub Releases**：Gitee 仓库的附件配额（1 GB）已被 v1.2–v3.3 的历史附件占满，Gitee v3.4 发行版只有中文说明与 GitHub 下载指引（见下）。
 >
 > 💬 **用过就来留两句** → [GitHub Issues](https://github.com/WLC671/yuban/issues) / [Gitee 评论区](https://gitee.com/wlc_flies/yuban/issues)
 >
@@ -84,7 +84,7 @@
 
 | 版本 | 平台 | GitHub 下载（英文说明） | Gitee 镜像（中文说明） |
 | :--- | :--- | :--- | :--- |
-| **v3.4（当前最新 · 2027-01-01）** | Windows 10/11 · Android 7.0+ | [前往 v3.4](https://github.com/WLC671/yuban/releases/tag/v3.4) | [前往 v3.4](https://gitee.com/wlc_flies/yuban/releases/tag/v3.4) |
+| **v3.4（当前最新 · 2027-01-01）** | Windows 10/11 · Android 7.0+ | [前往 v3.4 下载](https://github.com/WLC671/yuban/releases/tag/v3.4) | [v3.4 中文说明](https://gitee.com/wlc_flies/yuban/releases/tag/v3.4)（Gitee 无附件，配额已满） |
 | v3.3（2026-12-28） | Windows 10/11 · Android 7.0+ | [前往 v3.3](https://github.com/WLC671/yuban/releases/tag/v3.3) | [前往 v3.3](https://gitee.com/wlc_flies/yuban/releases/tag/v3.3) |
 | v3.2（2026-12-27） | Windows 10/11 · Android 7.0+ | [前往 v3.2](https://github.com/WLC671/yuban/releases/tag/v3.2) | [前往 v3.2](https://gitee.com/wlc_flies/yuban/releases/tag/v3.2) |
 | v3.1（12-26 修订 7） | Windows 10/11 · Android 7.0+ | [前往 v3.1](https://github.com/WLC671/yuban/releases/tag/v3.1) | [前往 v3.1](https://gitee.com/wlc_flies/yuban/releases/tag/v3.1) |
@@ -94,32 +94,34 @@
 
 **v3.4 附件（2027-01-01 打包，Windows 与 Android 同步、功能一致）**
 
-| Gitee 附件（中文原名） | GitHub 附件（ASCII 拼音名） | 大小 | 说明 |
+| 中文原名（本地归档 / Gitee 旧版） | GitHub 附件（v3.4 实际下载名） | 大小 | 说明 |
 | :--- | :--- | :---: | :--- |
-| `百语匣-3.4-安装包.exe` | `Baiyuxia-3.4-Setup.exe` | 70.0 MB | Windows 安装向导（普通版，免管理员权限，可选桌面快捷方式） |
-| `百语匣-管理员版-3.4-安装包.exe` | `Baiyuxia-Admin-3.4-Setup.exe` | 70.0 MB | Windows 管理员版安装包（全解锁调试版，存档独立） |
-| `百语匣-从零到会.exe` | `Baiyuxia-3.4-Portable.exe` | 70.2 MB | Windows 免安装绿色版，双击即用（主题曲、音频均已内嵌，单文件自包含） |
-| `百语匣-管理员破解版.exe` | `Baiyuxia-Admin-3.4-Portable.exe` | 70.2 MB | Windows 管理员版绿色版 |
-| `百语匣-3.4.apk` | `Baiyuxia-3.4.apk` | 67.2 MB | Android 7.0+（鸿蒙 4.x 及以下同样可装），`versionCode 18` / `versionName 3.4`，与 3.0 起同一签名可覆盖安装 |
+| `百语匣-3.4-安装包.exe` | `Yubox-3.4-Setup.exe` | 70.0 MB | Windows 安装向导（普通版，免管理员权限，可选桌面快捷方式） |
+| `百语匣-管理员版-3.4-安装包.exe` | `Yubox-Admin-3.4-Setup.exe` | 70.0 MB | Windows 管理员版安装包（全解锁调试版，存档独立） |
+| `百语匣-从零到会.exe` | `Yubox-3.4-Portable.exe` | 70.2 MB | Windows 免安装绿色版，双击即用（主题曲、音频均已内嵌，单文件自包含） |
+| `百语匣-管理员破解版.exe` | `Yubox-Admin-3.4-Portable.exe` | 70.2 MB | Windows 管理员版绿色版 |
+| `百语匣-3.4.apk` | `Yubox-3.4.apk` | 67.2 MB | Android 7.0+（鸿蒙 4.x 及以下同样可装），`versionCode 18` / `versionName 3.4`，与 3.0 起同一签名可覆盖安装 |
 
-> GitHub 的附件接口只接受 ASCII 文件名，所以 GitHub 上附件名用拼音 `Baiyuxia-*`（发行版说明里附有原名对照表）；Gitee 上保留中文原名 `百语匣-*`。3.2 及更早的 GitHub 附件名多为旧名 `yuban-*` / 拼音，属历史归档。
+> **v3.4 的 5 个附件只在 [GitHub Releases v3.4](https://github.com/WLC671/yuban/releases/tag/v3.4) 提供**（Gitee 仓库附件配额 1 GB 已被 v1.2–v3.3 的历史附件占满，Gitee v3.4 发行版仅保留中文说明与下载指引）。GitHub 的附件接口只接受 ASCII 文件名，所以 GitHub 上附件名只用 ASCII 的英文名 `Yubox-*`（发行版说明里附有原名对照表）；本地归档 `release/发行版产物/` 与 Gitee v3.3 及更早的附件保留中文原名 `百语匣-*` / 旧名 `语伴-*`。
 >
-> v3.3 的附件（`百语匣-3.3-安装包.exe`、`百语匣-3.3.apk` 等）在 [v3.3 发行版](https://github.com/WLC671/yuban/releases/tag/v3.3)；v3.1 的附件（`语伴-3.1-安装包.exe`、`语伴-3.1.apk`、`yuban-3.1-promo.mp4` 等）仍保留在 [v3.1 发行版](https://github.com/WLC671/yuban/releases/tag/v3.1) 中。
+> v3.3 的附件（`百语匣-3.3-安装包.exe`、`百语匣-3.3.apk` 等）在 [v3.3 发行版](https://gitee.com/wlc_flies/yuban/releases/tag/v3.3)（Gitee，有附件）与 [GitHub v3.3](https://github.com/WLC671/yuban/releases/tag/v3.3)；v3.1 的附件（`语伴-3.1-安装包.exe`、`语伴-3.1.apk`、`yuban-3.1-promo.mp4` 等）仍保留在 [v3.1 发行版](https://github.com/WLC671/yuban/releases/tag/v3.1) 中。
 
 **怎么选**
 
-- **Windows 新手**：下载安装包（Gitee：`百语匣-3.4-安装包.exe`；GitHub：`Baiyuxia-3.4-Setup.exe`），双击按向导安装（默认装到 `%LOCALAPPDATA%\Programs\Yuban`，程序名 `百语匣.exe`，免管理员权限）。升级安装会**接管旧版快捷方式**：桌面的 `语伴.lnk` / `语伴 · 管理员版.lnk` 与开始菜单旧文件夹会被清掉并重建为「百语匣」。
-- **Windows 免安装**：下载 `百语匣-从零到会.exe`（GitHub：`Baiyuxia-3.4-Portable.exe`），放哪都能双击运行；`管理员版 / 管理员破解版` 是全解锁调试版，存档独立（`.yuban-admin`）。
-- **Android**：下载 `百语匣-3.4.apk`（GitHub：`Baiyuxia-3.4.apk`）直接安装；覆盖安装自动保留进度。
+- **Windows 新手**：下载安装包（GitHub：`Yubox-3.4-Setup.exe`，中文原名 `百语匣-3.4-安装包.exe`），双击按向导安装（默认装到 `%LOCALAPPDATA%\Programs\Yuban`，程序名 `百语匣.exe`，免管理员权限）。升级安装会**接管旧版快捷方式**：桌面的 `语伴.lnk` / `语伴 · 管理员版.lnk` 与开始菜单旧文件夹会被清掉并重建为「百语匣」。
+- **Windows 免安装**：下载 `Yubox-3.4-Portable.exe`（中文原名 `百语匣-从零到会.exe`），放哪都能双击运行；`管理员版 / 管理员破解版` 是全解锁调试版，存档独立（`.yuban-admin`）。
+- **Android**：下载 `Yubox-3.4.apk`（中文原名 `百语匣-3.4.apk`）直接安装；覆盖安装自动保留进度。
 - 每个附件的 SHA-256 校验值都写在对应发行版的说明里（GitHub 附件另带 GitHub 计算的 `sha256:` 摘要）。
 
 > 更早的 v1.0 – v1.4 是最初一天的连续迭代（9 → 21 门语言、APK `versionCode 1–5`）。当时还没有 Windows 安装包（安装向导从 v2.1 才提供），只有免安装单文件 EXE 和 APK。v1.2 / v1.3 / v1.4 的 APK 已找回并归档，其 Windows EXE 与 v1.0 / v1.1 的产物未能找回；版本要点见 [CHANGELOG.md](CHANGELOG.md)。
 
 ## 🎬 宣传视频
 
-[![语伴 3.1 宣传片](docs/media/promo-cover-3.1.jpg)](docs/media/yuban-3.1-promo.mp4)
+[![百语匣 3.4 宣传片](docs/media/promo-cover-3.4.jpg)](docs/media/yubox-3.4-promo.mp4)
 
-> 点击封面观看 [语伴 3.1 宣传片 · 2K 重制版](docs/media/yuban-3.1-promo.mp4)（**2560×1440 · 2 分 30 秒 · 30 fps · 全新原创配乐**，纯字幕无旁白；全部画面取自重建后的 3.1 真实界面 2× 像素密度采集，含 83 种图标文字 / 48 套配色逐切与 Windows、Android 真机演示）。影片为 3.1 时期制作，片中名称仍是当时的「语伴」。
+> 点击封面观看 [百语匣 3.4 宣传片（第三版 · 更新篇）](docs/media/yubox-3.4-promo.mp4)：**1920×1080 · 2 分 30 秒 · 30 fps · 62 镜 · 主题曲《Companion of Languages》剪辑版配乐**，纯字幕无旁白。这一版不把它当新软件：片头先认领往期三支片子（语伴 2.2 / 3.0 / 3.1），再交代 **语伴 → 百语匣** 的更名（英文名 **Yubox**、日文名 **ビャクゴヾウ**；同一枚「语」字图标、同一张签名证书、同一份存档，覆盖安装即可），然后把 **v3.2 / v3.3 / v3.4 三次更新逐条讲透**——v3.2：理科扩到 6 科 + 活动理科栏、编译器与迷你 Python 解释器（含能力边界）、主题曲进应用；v3.3：编程 2 门（Python / C++）平级、完整 C++ 子集解释器、120 个专有名词精确译名、语言名六语补全、检查更新、伪音按音素朗读；v3.4：历史地图 22 期（441 个地级单元、政权独立配色、黄河五道与湖泊海岸、山影地貌、标注自动避让）、启动提速、发音与翻译修订、Windows / Android 双端一致。收尾是 **20 天 13 个版本（v1.0 → v3.4 版本长河折线）**、GitHub / Gitee 获取指引、名称沿革与落版 **官网 www.companionoflanguage.com**。正片（1080p，约 43 MB）归档在 `release/宣传素材/百语匣-3.4-宣传视频.mp4`，分镜大纲与全部数字见 [docs/百语匣-3.4-宣传片大纲.md](docs/百语匣-3.4-宣传片大纲.md)。
+>
+> 往期：[语伴 3.1 宣传片 · 2K 重制版](docs/media/yuban-3.1-promo.mp4)（2560×1440，片中名称仍是当时的「语伴」）。
 
 > 🎵 **应用主题曲《Companion of Languages》**（中文名《语言的伴侣》，即旧名 Yuban 的字面之意）：**4 分 09 秒纯音乐完整版**，D 大调 100 BPM，九段曲式（前奏 → 主歌 → 导歌 → 副歌 → 主歌二 → 副歌二 → 桥段 → 终副歌 → 尾奏），前奏与尾奏用八音盒奏出副歌主题动机；全曲由代码逐样本合成，无外部采样、无音效人声，AAC 256 kbps · 48 kHz 立体声 · 8.1 MB → [docs/media/companion-of-languages.m4a](docs/media/companion-of-languages.m4a)
 >
@@ -314,15 +316,15 @@ cd mobile/android
 <details>
 <summary><b>English</b></summary>
 
-**Baiyuxia (百语匣, formerly Yuban / 语伴)** is an offline-first language learning app that packs **80 language courses** (including 7 Chinese dialects, Braille, and 30 languages added in 3.1 such as Icelandic, Welsh, Finnish, Kazakh, Lao, Khmer, Burmese, Dzongkha and Māori), **STEM in 6 subjects**, **2 programming courses** (Python and C++), **74 UI languages**, **5,482 pronunciation clips**, a **9,662-entry offline dictionary**, a **22-period history map**, and **13 Noto script families** into a single self-contained HTML file (~103 MB on desktop, ~54 MB + separate audio on mobile). It runs as a Windows desktop app (PyInstaller + NSIS installer) and an Android APK (Capacitor 7), with iOS and HarmonyOS NEXT project skeletons, and uses a multi-provider translation stack (Baidu / Azure / LibreTranslate / MyMemory). Names from v3.1 and earlier, old release archives, the repository URL and the on-disk data folders still use the former name "Yuban / 语伴".
+**Yubox (百语匣, Japanese name ビャクゴヾウ, formerly Yuban / 语伴)** is an offline-first language learning app that packs **80 language courses** (including 7 Chinese dialects, Braille, and 30 languages added in 3.1 such as Icelandic, Welsh, Finnish, Kazakh, Lao, Khmer, Burmese, Dzongkha and Māori), **STEM in 6 subjects**, **2 programming courses** (Python and C++), **74 UI languages**, **5,482 pronunciation clips**, a **9,662-entry offline dictionary**, a **22-period history map**, and **13 Noto script families** into a single self-contained HTML file (~103 MB on desktop, ~54 MB + separate audio on mobile). It runs as a Windows desktop app (PyInstaller + NSIS installer) and an Android APK (Capacitor 7), with iOS and HarmonyOS NEXT project skeletons, and uses a multi-provider translation stack (Baidu / Azure / LibreTranslate / MyMemory). Names from v3.1 and earlier, old release archives, the repository URL and the on-disk data folders still use the former name "Yuban / 语伴".
 
 v3.4 (2027-01-01) rebuilds the **History Map** tool (22 periods from the Xia dynasty to 2027, opaque per-regime colours with matching opaque borders, neighbouring regimes and tribes, rivers/lakes and ancient coastlines that appear and vanish by year, hillshade terrain, annotation collision avoidance, fully offline SVG and completely silent) and makes startup faster by moving the audio payload into a lazily parsed JSON script. It also fixes pronunciation and translation: non-spoken courses are fully muted, letter cards read phonemes instead of letter names, Mongolian translations are normalised to traditional Mongolian script, MyMemory error strings are filtered out, and the pinyin table only keeps valid Mandarin syllables.
 
-v3.3 (2026-12-28) adds two parallel programming courses (**Python** and **C++**, 2 stages × 8 levels × 8 cards each) in their own section, a C++ subset interpreter alongside the Python one, a 120-entry proper-noun translation table, an update check on launch (Gitee by default, GitHub optional), phoneme-based Cantonese romanisation, and the **Baiyuxia** rebrand (application, installers and release titles; the icon and its 「语」 glyph stay unchanged).
+v3.3 (2026-12-28) adds two parallel programming courses (**Python** and **C++**, 2 stages × 8 levels × 8 cards each) in their own section, a C++ subset interpreter alongside the Python one, a 120-entry proper-noun translation table, an update check on launch (Gitee by default, GitHub optional), phoneme-based Cantonese romanisation, and the **Yubox** rebrand (application, installers and release titles; the icon and its 「语」 glyph stay unchanged).
 
 v3.2 (2026-12-27) expanded STEM to four subjects (Mathematics, Physics, Chemistry, Biology) plus Science Activities (Primary Science, Geography), added the mini Python compiler and the theme song (ducking from 0.55 to 0.16 while study/quiz cards are open). v3.1 added Classical Chinese deep-dive courses (128 passages), the Mathematics track (PEP, 12 grades, 96 levels), the Korean neural voice for dialects and Ainu, multi-script font embedding, an 83-variant icon text option with 48 colour palettes and real Android launcher-icon switching via 528 `activity-alias` entries and a `YubanIcon` bridge.
 
-The library totals **88 courses · 16,320 levels · 130,560 cards**; the latest Android APK is `versionCode 18` / `versionName 3.4`. GitHub releases use English notes and ASCII asset names (`Baiyuxia-*`); Gitee releases use Chinese notes and keep the original Chinese file names (`百语匣-*`). Progress is stored locally and can be exported/imported as a save code.
+The library totals **88 courses · 16,320 levels · 130,560 cards**; the latest Android APK is `versionCode 18` / `versionName 3.4`. GitHub releases use English notes and ASCII asset names (`Yubox-*`); **the v3.4 assets are hosted on GitHub only**, because Gitee's 1 GB repository attachment quota is already used by the v1.2–v3.3 archives (the Gitee v3.4 release carries the Chinese notes and a download link to GitHub). Gitee releases keep the original Chinese file names (`百语匣-*`) for older versions. Progress is stored locally and can be exported/imported as a save code.
 
 Built with pure Python standard library for the web bundle; no runtime dependencies. Licensed under MIT.
 

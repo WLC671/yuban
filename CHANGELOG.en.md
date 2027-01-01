@@ -3,6 +3,8 @@
 > Installers and APKs live in the [GitHub Releases](https://github.com/WLC671/yuban/releases) (English notes) and [Gitee Releases](https://gitee.com/wlc_flies/yuban/releases) (Chinese notes) — they are never committed to Git history.
 > Versions before 3.4 are documented in the Chinese [CHANGELOG.md](CHANGELOG.md).
 >
+> Product names: **百语匣** (Chinese) · **Yubox** (English) · **ビャクゴヾウ** (Japanese). Versions up to v3.1 used the former name **语伴 / Yuban**; only historical archives keep it.
+>
 > Repo convention: **GitHub release notes are written in English; Gitee release notes in Chinese** (`tools/publish_github.py` reads this file, `tools/publish_gitee.py` reads `CHANGELOG.md`).
 
 ## v3.4 — History map rebuilt · faster startup · pronunciation & translation fixes (2027-01-01)
@@ -38,12 +40,12 @@
 
 ### Assets
 
-GitHub asset names accept ASCII only, so they use the romanised product name `Baiyuxia`; the original file names and what each one is are listed below.
+GitHub asset names accept ASCII only, so they use the English product name `Yubox`; the original file names and what each one is are listed below.
 
 | GitHub asset | Original file | Platform |
 | --- | --- | --- |
-| `Baiyuxia-3.4-Setup.exe` | 百语匣-3.4-安装包.exe | Windows 10/11 x64 — NSIS installer, per-user |
-| `Baiyuxia-Admin-3.4-Setup.exe` | 百语匣-管理员版-3.4-安装包.exe | Windows 10/11 x64 — admin (unlocked) NSIS installer |
-| `Baiyuxia-3.4-Portable.exe` | 百语匣-从零到会.exe | Windows 10/11 x64 — portable single file |
-| `Baiyuxia-Admin-3.4-Portable.exe` | 百语匣-管理员破解版.exe | Windows 10/11 x64 — admin (unlocked) portable single file |
-| `Baiyuxia-3.4.apk` | 百语匣-3.4.apk | Android 7.0+ — versionCode 18 / versionName 3.4 |
+| `Yubox-3.4-Setup.exe` | 百语匣-3.4-安装包.exe | Windows 10/11 x64 — NSIS installer, per-user |
+| `Yubox-Admin-3.4-Setup.exe` | 百语匣-管理员版-3.4-安装包.exe | Windows 10/11 x64 — admin (unlocked) NSIS installer |
+| `Yubox-3.4-Portable.exe` | 百语匣-从零到会.exe | Windows 10/11 x64 — portable single file |
+| `Yubox-Admin-3.4-Portable.exe` | 百语匣-管理员破解版.exe | Windows 10/11 x64 — admin (unlocked) portable single file |
+| `Yubox-3.4.apk` | 百语匣-3.4.apk | Android 7.0+ — versionCode 18 / versionName 3.4 |
