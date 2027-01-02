@@ -37,6 +37,11 @@ REPO = "yuban"
 # 每个版本要上传的附件：(本机路径, 平台说明)
 # 2.0/2.1/2.2 的产物分别保存在 dist/、dist-android/、release/Windows/（均不入库）。
 VERSION_SPECS = {
+    "v3.5": [
+        ("release/发行版产物/百语匣-3.5-安装包.exe", "Windows 10/11 64 位"),
+        ("release/发行版产物/百语匣-管理员版-3.5-安装包.exe", "Windows 10/11 64 位（管理员破解版）"),
+        ("release/发行版产物/百语匣-3.5.apk", "Android 7.0+"),
+    ],
     "v1.2": [
         ("release/发行版产物/语伴-v1.2.apk", "Android 7.0+（历史归档）"),
     ],
@@ -93,11 +98,11 @@ VERSION_SPECS = {
         ("dist-android/百语匣-3.4.apk", "Android 7.0+"),
     ],
 }
-ORDER = ["v1.2", "v1.3", "v1.4", "v2.0", "v2.1", "v2.2", "v3.1", "v3.2", "v3.3", "v3.4"]
+ORDER = ["v1.2", "v1.3", "v1.4", "v2.0", "v2.1", "v2.2", "v3.1", "v3.2", "v3.3", "v3.4", "v3.5"]
 
 # 发行版标题里的软件名：v3.2 起对外改叫「百语匣」（英文名 Yubox、日文名 ビャクゴヾウ），更早的版本保持历史名称「语伴」
 BRAND_DEFAULT = "语伴"
-BRAND_OVERRIDE = {"v3.2": "百语匣", "v3.3": "百语匣", "v3.4": "百语匣"}
+BRAND_OVERRIDE = {"v3.2": "百语匣", "v3.3": "百语匣", "v3.4": "百语匣", "v3.5": "百语匣"}
 
 
 def brand_of(tag):

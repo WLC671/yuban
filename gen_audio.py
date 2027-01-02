@@ -1,5 +1,12 @@
 # -*- coding: utf-8 -*-
-"""为全部词条生成 mp3 发音，带磁盘缓存（可断点续跑），最后组装 audio_data.json。"""
+"""为全部词条生成 mp3 发音，带磁盘缓存（可断点续跑），最后组装 audio_data.json。
+
+用法：
+  python gen_audio.py                       # 生成全部缺失音频 + 压缩 + 组装
+  python gen_audio.py --langs ltc,ain --force   # 只重生成指定语言（覆盖旧缓存）
+  python gen_audio.py --compress            # 重新压缩缺失项并组装
+  python gen_audio.py --assemble            # 只组装 audio_data.json
+"""
 import os
 import json
 import asyncio
@@ -9,11 +16,11 @@ import sys
 
 import edge_tts
 from curriculum import LANGS, audio_jobs
+from voicebank import opts_for
 
 CACHE = "audio_cache"
 SMALL = "audio_small"
 os.makedirs(CACHE, exist_ok=True)
-VOICE = {k: v["voice"] for k, v in LANGS.items()}
 JOBS = audio_jobs()
 
 
@@ -21,15 +28,22 @@ def fname(aid, base=None):
     return os.path.join(base or CACHE, hashlib.md5(aid.encode()).hexdigest() + ".mp3")
 
 
-def compress_all():
+def select_jobs(langs=None):
+    if not langs:
+        return JOBS
+    keep = set(langs)
+    return [j for j in JOBS if j[2] in keep]
+
+
+def compress_all(jobs=None, force=False):
     """把 48kbps 原始 mp3 重编码成 24kbps 单声道，体积约减半。"""
     import miniaudio
     import lameenc
     os.makedirs(SMALL, exist_ok=True)
     n = 0
-    for aid, text, lang in JOBS:
+    for aid, text, lang in (jobs if jobs is not None else JOBS):
         src, dst = fname(aid), fname(aid, SMALL)
-        if os.path.exists(dst) and os.path.getsize(dst) > 500:
+        if not force and os.path.exists(dst) and os.path.getsize(dst) > 500:
             continue
         if not os.path.exists(src):
             continue
@@ -51,15 +65,16 @@ def compress_all():
     print("压缩完成 %d 个" % n, flush=True)
 
 
-async def one(sem, aid, text, lang):
+async def one(sem, aid, text, lang, force=False):
     p = fname(aid)
-    if os.path.exists(p) and os.path.getsize(p) > 500:
+    if not force and os.path.exists(p) and os.path.getsize(p) > 500:
         return 0
+    voice, rate, pitch = opts_for(lang, LANGS.get(lang, {}).get("voice"))
     async with sem:
         for attempt in range(3):
             try:
                 mp3 = b""
-                c = edge_tts.Communicate(text, VOICE[lang], rate="-8%")
+                c = edge_tts.Communicate(text, voice, rate=rate, pitch=pitch)
                 async for ch in c.stream():
                     if ch["type"] == "audio":
                         mp3 += ch["data"]
@@ -73,9 +88,9 @@ async def one(sem, aid, text, lang):
     return -1
 
 
-async def main():
+async def main(jobs, force=False):
     sem = asyncio.Semaphore(10)
-    tasks = [one(sem, aid, text, lang) for aid, text, lang in JOBS]
+    tasks = [one(sem, aid, text, lang, force) for aid, text, lang in jobs]
     done = new = fail = 0
     for coro in asyncio.as_completed(tasks):
         r = await coro
@@ -84,8 +99,8 @@ async def main():
             new += 1
         elif r == -1:
             fail += 1
-        if done % 100 == 0 or done == len(JOBS):
-            print("进度 %d/%d 新生成 %d 失败 %d" % (done, len(JOBS), new, fail), flush=True)
+        if done % 100 == 0 or done == len(jobs):
+            print("进度 %d/%d 新生成 %d 失败 %d" % (done, len(jobs), new, fail), flush=True)
 
 
 def assemble():
@@ -111,12 +126,19 @@ def assemble():
 
 
 if __name__ == "__main__":
-    if "--assemble" in sys.argv:
+    args = sys.argv[1:]
+    langs = None
+    if "--langs" in args:
+        langs = args[args.index("--langs") + 1].split(",")
+    force = "--force" in args
+    jobs = select_jobs(langs)
+    if "--assemble" in args:
         assemble()
-    elif "--compress" in sys.argv:
-        compress_all()
+    elif "--compress" in args:
+        compress_all(jobs, force)
         assemble()
     else:
-        asyncio.run(main())
-        compress_all()
+        if jobs:
+            asyncio.run(main(jobs, force))
+        compress_all(jobs, force)
         assemble()

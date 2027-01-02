@@ -229,9 +229,21 @@ LANGS.update(V31_LANGS)
 SYMBOLS.update(V31_SYMBOLS)
 SIDE_UNITS.update(V31_UNITS)
 
+# ===== 3.5 新增：汉音汉语（唐代中古汉语拟音，活动语言）=====
+from hanyin_data import HANYIN_LANG, HANYIN_META, HANYIN_SYMBOLS, HANYIN_UNITS
+LANGS["ltc"] = HANYIN_LANG
+SYMBOLS["ltc"] = HANYIN_SYMBOLS
+SIDE_UNITS["ltc"] = HANYIN_UNITS
+
+# 3.5：汉音汉语读音已确定（与韩语读音同类）→ 走统一韩语声库，不另设声库；
+# 朗读文本按中古音拟音由 hanyin_ko.py 转写。只有尾音不确定的语言才自设声库。
+from voicebank import VOICEBANK, speak_text
+for _lg, _p in VOICEBANK.items():
+    if _lg in LANGS:
+        LANGS[_lg]["voice"] = _p["voice"]
+        LANGS[_lg]["bank"] = _p["name"]
+
 from wenyan_data import WENYAN
-from ain_ko import ain_to_hangul
-from yue_phon import yue_to_hangul
 
 # ===== 每单元的"词组 + 语法 + 句子"扩展内容 =====
 # 单元 3-20：九门语言通用；21-30：只有英语课程会用到
@@ -644,6 +656,7 @@ COURSE_META.update(ACT_META)
 COURSE_META.update(WORLD_META)
 COURSE_META.update(V3_META)
 COURSE_META.update(V31_META)
+COURSE_META["ltc"] = HANYIN_META
 
 
 def _unit_pool(lang, u, n_units):
@@ -1148,13 +1161,10 @@ def audio_jobs():
             for it in lv["items"]:
                 if it.get("wy"):
                     continue                      # 文言文卡片不配音，突出原文阅读与字词
-                text = it["sp"] or it["f"]
+                text = speak_text(lang, it)     # 3.5：按语言取朗读文本（阿伊努按音位、汉音按中古音、粤语按粤拼）
+                text = text or it.get("sp") or it.get("f")
                 if not text or it["aid"] in seen:
                     continue
-                if lang == "ain":
-                    text = ain_to_hangul(text)     # 阿伊努语片假名转韩文谚文后交韩语语音库朗读
-                elif lang == "yue":
-                    text = yue_to_hangul(text)     # 粤语粤拼转韩文谚文，避免单字母被读成字母名
                 seen.add(it["aid"])
                 jobs.append((it["aid"], text, lang))
     return jobs

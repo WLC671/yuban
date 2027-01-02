@@ -136,6 +136,8 @@ body[data-theme="dark"] .new-tag{color:#fdba74;background:rgba(234,88,12,.22);}
 .badge.teo,.brand .logo.teo{background:linear-gradient(135deg,#0891b2,#0ea5e9);}
 .badge.wz,.brand .logo.wz{background:linear-gradient(135deg,#7c3aed,#c084fc);}
 .badge.nt,.brand .logo.nt{background:linear-gradient(135deg,#475569,#94a3b8);}
+/* 3.5 汉音汉语：唐音暖褐—朱橙渐变，白字「唐」在任何底色上都清晰 */
+.badge.ltc,.brand .logo.ltc{background:linear-gradient(135deg,#92400e,#ea580c);}
 .badge.brl,.brand .logo.brl{background:linear-gradient(135deg,#1f2937,#64748b);}
 .badge.zh-CN,.brand .logo.zh-CN{background:linear-gradient(135deg,#f43f5e,#fb923c);}
 .badge.zh-TW,.brand .logo.zh-TW{background:linear-gradient(135deg,#8b5cf6,#ec4899);}
@@ -216,7 +218,10 @@ html[data-vert="1"] .g-tok,html[data-vert="1"] .g-toks{font-family:"Yuban Mongol
 /* 3.3：编程栏（Python / C++）—— 独立区块，卡片带「练习」入口 */
 .act-block.code-block{background:rgba(190,24,93,.05);border-color:rgba(190,24,93,.32);}
 .act-tag.code{background:linear-gradient(135deg,#be185d,#fb7185);}
-.code-block .lang-grid{grid-template-columns:repeat(4,minmax(0,1fr));}
+.code-block .lang-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+.code-block .lang-card{padding:12px 14px;align-items:center;}
+.code-block .lang-card .name{white-space:nowrap;}
+.code-block .lang-card .code-practice{flex:none;margin-top:0;align-self:center;}
 .code-block .lang-card .en{white-space:normal;line-height:1.35;}
 .badge.py,.brand .logo.py{background:linear-gradient(135deg,#2563eb,#60a5fa);}
 .badge.cpp,.brand .logo.cpp{background:linear-gradient(135deg,#0e7490,#22d3ee);}
@@ -700,7 +705,7 @@ html[data-vert="1"] .g-tok,html[data-vert="1"] .g-toks{font-family:"Yuban Mongol
   .cmp-chip{display:inline-flex;align-items:center;min-height:38px;padding:7px 12px;}
   .cmp-scroll{flex:1 1 100%;margin-left:0;}
   .sci-block .lang-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
-  .code-block .lang-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .code-block .lang-grid{grid-template-columns:1fr;}
 }
 @media(max-width:430px){
   .cmp-chips{gap:6px;}
@@ -725,6 +730,7 @@ html[data-vert="1"] .g-tok,html[data-vert="1"] .g-toks{font-family:"Yuban Mongol
 .hm-now{display:flex;align-items:baseline;gap:10px;}
 .hm-name{font-size:1.45rem;font-weight:800;color:var(--primary);}
 .hm-era{font-size:.85rem;color:var(--muted);font-weight:700;}
+.hm-year{font-size:.92rem;font-weight:800;color:var(--text);background:var(--soft);border:1px solid var(--border);border-radius:8px;padding:1px 9px;white-space:nowrap;letter-spacing:.4px;}
 .hm-main{display:flex;gap:14px;margin-top:12px;align-items:stretch;}
 .hm-map{flex:1.45 1 0;min-width:0;background:var(--hm-sea);border:1px solid var(--border);border-radius:16px;padding:6px;position:relative;overflow:hidden;}
 .hm-svg{width:100%;height:auto;display:block;max-height:620px;border-radius:11px;background:var(--hm-sea);}
@@ -1497,14 +1503,12 @@ function render(){
   if(settingsOpen){const m=document.querySelector('.modal');if(m)m.scrollTop=modalScroll;}
   window.scrollTo(0,winScroll);
 }
-/* 3.3 改名：顶栏品牌字样用「百语匣」；图标文字仍取 LOGOS/ICON_TEXT_VARIANTS 的首字「语」，图标不变 */
-const BRAND_LOGOS={'zh':'百语匣','yue':'百語匣','sh':'百语匣','sc':'百语匣','nan':'百语匣','hak':'百语匣','teo':'百语匣','wz':'百语匣','nt':'百语匣'};
+/* 3.4 修订：顶栏品牌字样按「界面语言」取该语言自己的名字（appName）：
+   中文界面 百语匣/百語匣、英文界面 Yubox、日文界面 ビャクゴヾウ，其余各语言各自构词（见 brand_names.py）。
+   图标文字仍取 LOGOS/ICON_TEXT_VARIANTS 的首字「语」，图标不变 */
 function logoInfo(){
   const lg=(state.target&&LOGOS[state.target])?state.target:uiLang();
-  /* 3.4：顶栏品牌一律「百语匣 / 百語匣」，不再随目标语言显示旧名（yuban / юбан / ゴバン 等） */
-  const trad=(lg==='yue'||lg==='zh-TW'||lg==='zh-HK'||uiLang()==='yue'||uiLang()==='zh-TW');
-  const txt=trad?'百語匣':'百语匣';
-  return {lang:lg,txt:txt,cls:'many'};
+  return {lang:lg,txt:t('appName'),cls:'many'};
 }
 function topbar(showMap){
   const lo=logoInfo();
@@ -3524,13 +3528,29 @@ function screenTools(){
 }
 
 /* ===== 3.4：历史地图 · 中国历代政权时间轴（夏 — 2027） =====
-   数据：HISTORY（22 期政权，每期各自分色）、HCITY（441 个地级单元路径，作为 <defs> 复用）、
+   数据：HISTORY（25 期政权，每期各自分色；政权可带 a / v 存续年段与逐年 alt 替换）、HCITY（441 个地级单元路径，作为 <defs> 复用）、
          HYDRO（河湖、古海岸，带始现/消失年份，随年代开关）、WMAP（世界陆地与国界，画周边/藩属）、
          RELIEF（今地貌山影，底图 + 叠色两层）。
    交互：点朝代色带 / 拖时间轴 / ▶ 自动播放；全部离线 SVG，不发任何声音。 */
-let histIdx=0,histTimer=null,_hmDefs=null;
+let histIdx=0,histYear=null,histTimer=null,_hmDefs=null;
 const HM_W=1479,HM_H=1218,HM_VB='150 70 1190 940';
 function histYearFmt(y){y=+y;return y<0?('前 '+(-y)):(''+y);}
+function histYearLabel(y){y=+y;return y<0?('前 '+(-y)+' 年'):(y+' 年');}
+/* 3.4 修订：时间轴改为逐年 —— 公元前 2070 到 2027 共 4098 年，每年都能停。 */
+function histRange(){const n=HISTORY.length;return [HISTORY[0].y1,HISTORY[n-1].y2];}
+function histFind(y){
+  /* 3.5：从后往前找 —— 两期在交接年重叠（如 23 年新朝 / 玄汉、1644 年明 / 清、1949 年民国 / 共和国）时归入后一期 */
+  for(let i=HISTORY.length-1;i>=0;i--){const p=HISTORY[i];if(y>=p.y1&&y<=p.y2)return i;}
+  let best=0,bd=1e12;
+  for(let i=0;i<HISTORY.length;i++){const p=HISTORY[i],d=y<p.y1?p.y1-y:y-p.y2;if(d<bd){bd=d;best=i;}}
+  return best;
+}
+/* 取该年的「画面」：该年所属的那一期 + 把期内的代表年换成这一年（河湖、海岸随之按年开关） */
+function histFrame(y){
+  const R=histRange(),Y=Math.max(R[0],Math.min(R[1],Math.round(+y)));
+  const i=histFind(Y),p=HISTORY[i];
+  return {i:i,y:Y,p:(p.year===Y)?p:Object.assign({},p,{year:Y})};
+}
 /* 颜色工具：深色 = 与墨混合（国界线用）；所有边界都取该政权自身色系 */
 function histHex(h){
   h=String(h).replace('#','');
@@ -3543,6 +3563,21 @@ function histDark(h){
 }
 function histHex2(h){const c=histHex(h);return '#'+c.map(function(v){return ('0'+v.toString(16)).slice(-2);}).join('');}
 function hmOk(a,v,year){return (a==null||year>=a)&&(v==null||year<v);}
+/* 3.5：政权在某一年的在场判定与逐年替换。政权可带 a（始） / v（止，不含）存续年段；
+   alt 表示同一块疆域在不同年段由不同政权占据（五代中原王朝、南北朝南朝 / 北朝），按年份取当年那一档。 */
+function hmPolOn(q,yr){return (q.a==null||yr>=q.a)&&(q.v==null||yr<q.v);}
+function hmPolAt(q,yr){
+  if(q.alt&&q.alt.length){
+    for(let k=0;k<q.alt.length;k++){const al=q.alt[k];if(hmPolOn(al,yr))return {n:al.n,r:q.r,c:al.c,d:al.d,x:q.x,y:q.y,f:q.f};}
+    return null;
+  }
+  return hmPolOn(q,yr)?q:null;
+}
+function hmPolsAt(p){
+  const yr=p.year||2000,out=[];
+  for(let k=0;k<p.pol.length;k++){const q=hmPolAt(p.pol[k],yr);if(q)out.push(q);}
+  return out;
+}
 function histRoleKey(r){return r==='m'?'histRoleM':r==='r'?'histRoleR':r==='p'?'histRoleP':'histRoleN';}
 /* 山影/底图只挂一次（隐藏的 symbol），地图里用 <use> 引用，避免每次重画都塞 500KB data URI */
 function histArt(){
@@ -3567,16 +3602,16 @@ function histDefs(){
 /* 单元归属：as 串第 i 位 = 政权下标 + 1（base36）。每个政权先描粗边、再填色，
    后画的政权会盖住先画政权外溢的边线，于是每段国界都是「后画那一方」的颜色，且不显内部接缝。 */
 function histCellsSvg(p){
-  const as=p.as||'',n=HCITY.cities.length,np=p.pol.length,user=[];
-  for(let k=0;k<np;k++)user.push('');
+  const as=p.as||'',n=HCITY.cities.length,np=p.pol.length,user=[],yr=p.year||2000,act=[];
+  for(let k=0;k<np;k++){user.push('');act.push(hmPolAt(p.pol[k],yr));}
   for(let i=0;i<n;i++){
     const ch=as.charAt(i),k=parseInt(ch,36);
-    if(k>0&&k<=np)user[k-1]+='<use href="#hc'+i+'"/>';
+    if(k>0&&k<=np&&act[k-1])user[k-1]+='<use href="#hc'+i+'"/>';
   }
   let out='';
   for(let k=0;k<np;k++){
-    if(!user[k])continue;
-    const c=p.pol[k].c;
+    if(!user[k]||!act[k])continue;
+    const c=act[k].c;
     out+='<g class="hm-pol"><g class="hm-rim" style="stroke:'+histDark(c)+'">'+user[k]+'</g>'+
          '<g class="hm-cfill" style="fill:'+c+';stroke:'+c+'">'+user[k]+'</g></g>';
   }
@@ -3584,8 +3619,9 @@ function histCellsSvg(p){
 }
 function histLayers(p){
   const yr=p.year||2000,FC=(typeof WMAP!=='undefined'&&WMAP.c)||{};
+  const PA=hmPolsAt(p);
   let foreign='';
-  p.pol.forEach(function(q){
+  PA.forEach(function(q){
     (q.f||[]).forEach(function(k){
       const d=FC[k];if(!d)return;
       foreign+='<path d="'+d+'" style="fill:'+q.c+';stroke:'+histDark(q.c)+'"><title>'+esc(q.n)+'</title></path>';
@@ -3656,10 +3692,10 @@ function histLayers(p){
       lb+='<text class="hm-pl hm-r-m" x="'+qx+'" y="'+qy+'" text-anchor="middle">'+esc(q.n)+'</text>';
     }
   }
-  const csrc=(p.cs||[]).slice().sort(function(a,b){return (b[1]===1?1:0)-(a[1]===1?1:0);});
+  const csrc=(p.cs||[]).filter(function(z){return hmOk(z[4],z[5],yr);}).sort(function(a,b){return (b[1]===1?1:0)-(a[1]===1?1:0);});
   /* 先占位：政权大字 → 都邑（挤不下时绕点挪位）；挤不下的政权名依次缩小，最小仍不行则略去 */
-  p.pol.forEach(function(q){if(q.x!=null&&q.r==='m')polLabel(q);});
-  p.pol.forEach(function(q){if(q.x!=null&&q.r!=='m')polLabel(q);});
+  PA.forEach(function(q){if(q.x!=null&&q.r==='m')polLabel(q);});
+  PA.forEach(function(q){if(q.x!=null&&q.r!=='m')polLabel(q);});
   csrc.forEach(function(z){if(z[1]===1)ct+=cityAt(z);});
   (p.tb||[]).forEach(function(z){
     const hw=hwOf(z[0],20,0);
@@ -3703,30 +3739,40 @@ function histMapSvg(p){
     '</svg>';
 }
 function histPolList(p){
-  return (p.pol||[]).map(function(q){
+  return hmPolsAt(p).map(function(q){
     return '<li><i class="hm-chip2" style="background:'+q.c+';border-color:'+histDark(q.c)+'"></i><b>'+esc(q.n)+'</b>'+
       '<em class="hm-rg hm-rg-'+q.r+'">'+esc(t(histRoleKey(q.r)))+'</em>'+
       (q.d?'<span>'+esc(q.d)+'</span>':'')+'</li>';
   }).join('');
 }
+/* 大事记只列出截至当年已经发生的事（拖动年份时逐年放出；「约前 1600」这类写法也能读出年份） */
+function histEvYear(s){
+  s=String(s||'').replace(/约/g,'').trim();
+  const m=s.match(/前\s*(\d+)/);
+  if(m)return -parseInt(m[1],10);
+  const n=parseInt(s,10);
+  return isNaN(n)?0:n;
+}
 function histEventsHtml(p){
-  return (p.ev||[]).map(function(e){
+  const yr=(p.year==null?2000:p.year);
+  return (p.ev||[]).filter(function(e){return histEvYear(e[0])<=yr;}).map(function(e){
     return '<li><span class="hm-yr">'+esc(e[0])+'</span><span class="hm-et">'+esc(e[1])+'</span></li>';
   }).join('');
 }
 function histBody(){
   histArt();
-  const list=HISTORY,n=list.length;
+  const list=HISTORY,n=list.length,R=histRange();
   if(histIdx<0||histIdx>=n)histIdx=0;
-  const p=list[histIdx];
+  if(histYear==null||histYear<R[0]||histYear>R[1])histYear=list[histIdx].year||list[histIdx].y1;
+  const F=histFrame(histYear),p=F.p;
   const bands=list.map(function(x,i){
     const dur=Math.max(20,x.y2-x.y1);
     const g=Math.pow(dur,0.5).toFixed(2);
-    return '<button class="hm-band'+(i===histIdx?' on':'')+'" data-action="hist-pick" data-i="'+i+'" style="flex:'+g+' 0 auto" title="'+esc(x.name)+' '+esc(x.era)+'">'+esc(x.name)+'</button>';
+    return '<button class="hm-band'+(i===F.i?' on':'')+'" data-action="hist-pick" data-i="'+i+'" style="flex:'+g+' 0 auto" title="'+esc(x.name)+' '+esc(x.era)+'">'+esc(x.name)+'</button>';
   }).join('');
   return '<div class="tool-card hm-card">'+
     '<div class="hm-head"><div><p class="tc-t">'+esc(t('tabHistory'))+'</p><p class="tc-s">'+esc(t('histSub'))+'</p></div>'+
-      '<div class="hm-now"><span class="hm-name">'+esc(p.name)+'</span><span class="hm-era">'+esc(p.era)+'</span></div></div>'+
+      '<div class="hm-now"><span class="hm-name">'+esc(p.name)+'</span><span class="hm-year">'+esc(histYearLabel(F.y))+'</span><span class="hm-era">'+esc(p.era)+'</span></div></div>'+
     '<div class="hm-main">'+
       '<div class="hm-map">'+histMapSvg(p)+
         '<div class="hm-legend">'+
@@ -3749,39 +3795,44 @@ function histBody(){
     '<div class="hm-time">'+
       '<div class="hm-bands">'+bands+'</div>'+
       '<div class="hm-ctl"><button class="hm-play" data-action="hist-play" aria-label="'+esc(t('histPlay'))+'" title="'+esc(t('histPlay'))+'">'+(histTimer?'⏸':'▶')+'</button>'+
-        '<input class="hm-range" type="range" min="0" max="'+(n-1)+'" step="1" value="'+histIdx+'" data-action="hist-range" aria-label="'+esc(t('tabHistory'))+'"></div>'+
-      '<div class="hm-axis"><span>'+esc(histYearFmt(list[0].y1))+'</span><span>'+esc(t('histDrag'))+'</span><span>'+esc(histYearFmt(list[n-1].y2))+'</span></div>'+
+        '<input class="hm-range" type="range" min="'+R[0]+'" max="'+R[1]+'" step="1" value="'+F.y+'" data-action="hist-range" aria-label="'+esc(t('tabHistory'))+'"></div>'+
+      '<div class="hm-axis"><span>'+esc(histYearFmt(R[0]))+'</span><span>'+esc(t('histDrag'))+'</span><span>'+esc(histYearFmt(R[1]))+'</span></div>'+
       '<p class="hm-discl">'+esc(t('histNote'))+'</p>'+
     '</div></div>';
 }
 function histStop(){
-  if(histTimer){clearInterval(histTimer);histTimer=null;}
+  if(histTimer){clearTimeout(histTimer);histTimer=null;}
   const b=document.querySelector('.hm-play');if(b)b.textContent='▶';
 }
+/* 自动播放：一年一帧往后走（约 45ms 一年），走完 2027 回到公元前 2070 */
 function histToggle(){
   if(histTimer){histStop();return;}
   const b=document.querySelector('.hm-play');if(b)b.textContent='⏸';
-  histTimer=setInterval(function(){
+  const tick=function(){
+    if(!histTimer)return;
     if(!document.querySelector('.hm-svg')){histStop();return;}
-    histPaint((histIdx+1)%HISTORY.length);
-  },2200);
+    const R=histRange(),nxt=(histYear==null?R[0]:histYear+1);
+    histPaint(nxt>R[1]?R[0]:nxt);
+    histTimer=setTimeout(tick,45);
+  };
+  histTimer=setTimeout(tick,250);
 }
-/* 拖动时间轴 / 自动播放 / 点色带时只就地换图层（不重画整页，滑块才不会被拖断） */
-function histPaint(i){
-  const p=HISTORY[i];if(!p)return;
-  histIdx=i;
+/* 拖动年份 / 自动播放 / 点朝代色带时只就地换图层（不重画整页，滑块才不会被拖断） */
+function histPaint(y){
+  const F=histFrame(y),p=F.p;
+  histYear=F.y;histIdx=F.i;
   const svg=document.querySelector('.hm-svg');if(!svg){histStop();return;}
   const L=histLayers(p);
   const set=function(sel,html){const g=svg.querySelector(sel);if(g)g.innerHTML=html;};
   set('.hm-foreign',L.foreign);set('.hm-cells',L.cells);set('.hm-paleo',L.paleo);
   set('.hm-hydro',L.lake+L.riv);set('.hm-hlabels',L.hl);set('.hm-labels',L.lb);set('.hm-cities',L.ct);
   const txt=function(sel,v){const e=document.querySelector(sel);if(e)e.textContent=v;};
-  txt('.hm-name',p.name);txt('.hm-era',p.era);txt('.hm-note',p.note);
+  txt('.hm-name',p.name);txt('.hm-year',histYearLabel(F.y));txt('.hm-era',p.era);txt('.hm-note',p.note);
   const meta=document.querySelector('.hm-meta');if(meta)meta.innerHTML='<b>'+esc(t('histCap'))+'</b> '+esc(p.cap);
   const ev=document.querySelector('.hm-events');if(ev)ev.innerHTML=histEventsHtml(p);
   const pls=document.querySelector('.hm-pls');if(pls)pls.innerHTML=histPolList(p);
-  const rg=document.querySelector('.hm-range');if(rg&&+rg.value!==i)rg.value=i;
-  document.querySelectorAll('.hm-band').forEach(function(b,k){b.classList.toggle('on',k===i);});
+  const rg=document.querySelector('.hm-range');if(rg&&+rg.value!==F.y)rg.value=F.y;
+  document.querySelectorAll('.hm-band').forEach(function(b,k){b.classList.toggle('on',k===F.i);});
   const bs=document.querySelector('.hm-bands'),on=bs&&bs.querySelector('.hm-band.on');
   if(bs&&on)bs.scrollLeft=Math.max(0,on.offsetLeft-(bs.clientWidth-on.offsetWidth)/2);
 }
@@ -4123,7 +4174,7 @@ app.addEventListener('click',e=>{
     case 'set-tab':settingsTab=el.dataset.tab||'lang';render();break;
     case 'open-tools':view='tools';render();window.scrollTo(0,0);break;
     case 'tool-tab':toolsTab=el.dataset.tab||'kana';render();break;
-    case 'hist-pick':{histIdx=+el.dataset.i||0;render();break;}
+    case 'hist-pick':{histIdx=+el.dataset.i||0;histYear=(HISTORY[histIdx]&&(HISTORY[histIdx].year||HISTORY[histIdx].y1));render();break;}
     case 'hist-play':{histToggle();break;}
     case 'open-translate':view='translate';render();window.scrollTo(0,0);break;
     case 'open-compiler':view='compiler';render();window.scrollTo(0,0);break;
@@ -4269,7 +4320,7 @@ function finishQuiz(){
 }
 app.addEventListener('input',e=>{
   if(e.target&&e.target.classList&&e.target.classList.contains('hm-range')){
-    histPaint(+e.target.value||0);return;
+    histPaint(+e.target.value);return;
   }
   if(e.target&&e.target.id==='fsRange'){
     const v=FS_KEYS[+e.target.value]||'normal';

@@ -1,101 +1,219 @@
 # -*- coding: utf-8 -*-
-"""阿伊努语（片假名）→ 韩文谚文近似转写：交给韩语语音库（ko-KR）朗读。
+"""阿伊努语（罗马字 / 片假名）→ 韩文谚文转写：按阿伊努语音位（IPA）对应，交给阿伊努自设声库。
 
-只用于 TTS 朗读文本，不改变界面/卡片上的片假名原文。
+阿伊努语的音位与日语、韩语都不同，不能照搬日语假名读音或韩语汉字音：
+  * 元音 5 个：/a i u e o/（u 是 [u]，不是日语式的 [ɯ]，也不是韩语的 ㅡ）
+  * 辅音：/p t k c[tʃ] m n r[ɾ] s h w j/；没有浊音对立，没有日语的 つ[tsɯ]
+  * 「ト゚ / tu」是 /tu/（ㅌ 无送气对立，按平音读 두），不是日语的 つ（츠）
+  * 「シ / si」是 [ɕi]，「チ / ci」是 [tʃi]
+  * 音节结构 CV，韵尾只能是 /p t k s m n r/（小写假名 ㇷ゚ ㇰ ㇱ ㇳ ㇴ ㇻ 等）
+
+因此这里先把罗马字（或片假名）还原为阿伊努语音位，再映射到最接近的谚文：
+  p→ㅂ（平音，词首不送气）、t→ㄷ、k→ㄱ、c→ㅈ、s→ㅅ、h→ㅎ、m→ㅁ、n→ㄴ、r→ㄹ
+  韵尾 p/t/k/s/m/n/r → 收音 ㅂ/ㄷ/ㄱ/ㅅ/ㅁ/ㄴ/ㄹ
+  半元音 w/j 与元音拼成 와/웨/위/워、야/예/유/요；元音后的 j 读成 이
+
+只用于 TTS 朗读文本，不改界面与卡片上的片假名、罗马字原文。
 """
 
-S_BASE = {
-    'ア': '아', 'イ': '이', 'ウ': '우', 'エ': '에', 'オ': '오',
-    'カ': '카', 'キ': '키', 'ク': '쿠', 'ケ': '케', 'コ': '코',
-    'サ': '사', 'シ': '시', 'ス': '수', 'セ': '세', 'ソ': '소',
-    'タ': '타', 'チ': '치', 'ツ': '츠', 'テ': '테', 'ト': '토',
-    'ナ': '나', 'ニ': '니', 'ヌ': '누', 'ネ': '네', 'ノ': '노',
-    'ハ': '하', 'ヒ': '히', 'フ': '후', 'ヘ': '헤', 'ホ': '호',
-    'マ': '마', 'ミ': '미', 'ム': '무', 'メ': '메', 'モ': '모',
-    'ヤ': '야', 'ユ': '유', 'ヨ': '요',
-    'ラ': '라', 'リ': '리', 'ル': '루', 'レ': '레', 'ロ': '로',
-    'ワ': '와', 'ヲ': '오', 'ン': 'ㄴ',
-    'ヴ': '부', 'ヰ': '이', 'ヱ': '에',
-    'ァ': '아', 'ィ': '이', 'ゥ': '우', 'ェ': '에', 'ォ': '오',
-    'チャ': '차', 'チュ': '추', 'チョ': '초',
-    'ト゚': '투', 'ト゜': '투',
-    'ガ': '가', 'ギ': '기', 'グ': '구', 'ゲ': '게', 'ゴ': '고',
-    'ザ': '자', 'ジ': '지', 'ズ': '즈', 'ゼ': '제', 'ゾ': '조',
-    'ダ': '다', 'ヂ': '지', 'ヅ': '즈', 'デ': '데', 'ド': '도',
-    'バ': '바', 'ビ': '비', 'ブ': '부', 'ベ': '베', 'ボ': '보',
-    'パ': '파', 'ピ': '피', 'プ': '푸', 'ペ': '페', 'ポ': '포',
-    'ファ': '화', 'フィ': '휘', 'フェ': '훼', 'フォ': '호',
+# 片假名 → 阿伊努语音位罗马字（教材用片假名记阿伊努语，按阿伊努语读法还原）
+_KANA = {
+    "ア": "a", "イ": "i", "ウ": "u", "エ": "e", "オ": "o",
+    "カ": "ka", "キ": "ki", "ク": "ku", "ケ": "ke", "コ": "ko",
+    "サ": "sa", "シ": "si", "ス": "su", "セ": "se", "ソ": "so",
+    "タ": "ta", "チ": "ci", "ツ": "tu", "テ": "te", "ト": "to",
+    "ナ": "na", "ニ": "ni", "ヌ": "nu", "ネ": "ne", "ノ": "no",
+    "ハ": "ha", "ヒ": "hi", "フ": "hu", "ヘ": "he", "ホ": "ho",
+    "パ": "pa", "ピ": "pi", "プ": "pu", "ペ": "pe", "ポ": "po",
+    "マ": "ma", "ミ": "mi", "ム": "mu", "メ": "me", "モ": "mo",
+    "ヤ": "ya", "ユ": "yu", "ヨ": "yo",
+    "ラ": "ra", "リ": "ri", "ル": "ru", "レ": "re", "ロ": "ro",
+    "ワ": "wa", "ヲ": "o", "ン": "n",
+    "ト゚": "tu", "ト゜": "tu", "ツ゚": "tu", "ツ゜": "tu", "ヴ": "u", "ヰ": "i", "ヱ": "e",
+    "ァ": "a", "ィ": "i", "ゥ": "u", "ェ": "e", "ォ": "o",
+    # 小写假名（韵尾）
+    "ㇰ": "k", "ㇱ": "s", "ㇳ": "t", "ㇴ": "n", "ㇵ": "h", "ㇶ": "h",
+    "ㇷ": "h", "ㇸ": "h", "ㇹ": "h", "ㇺ": "m", "ㇻ": "r", "ㇼ": "r",
+    "ㇽ": "r", "ㇾ": "r", "ㇿ": "r", "ㇷ゚": "p", "ッ": "t", "っ": "t",
 }
-DIGRAPH = {
-    'キャ': '캬', 'キュ': '큐', 'キョ': '쿄',
-    'シャ': '샤', 'シュ': '슈', 'ショ': '쇼',
-    'ニャ': '냐', 'ニュ': '뉴', 'ニョ': '뇨',
-    'ヒャ': '햐', 'ヒュ': '휴', 'ヒョ': '효',
-    'ミャ': '먀', 'ミュ': '뮤', 'ミョ': '묘',
-    'リャ': '랴', 'リュ': '류', 'リョ': '료',
-    'ギャ': '갸', 'ギュ': '규', 'ギョ': '교',
-    'ジャ': '자', 'ジュ': '주', 'ジョ': '조',
-    'ビャ': '뱌', 'ビュ': '뷰', 'ビョ': '뵤',
-    'ピャ': '퍄', 'ピュ': '퓨', 'ピョ': '표',
-}
-# 阿伊努语小假名韵尾 → 韩文收尾音（jongseong）
-FINAL = {
-    'ㇰ': 1, 'ㇱ': 19, 'ㇳ': 15, 'ㇴ': 4, 'ㇵ': 27, 'ㇶ': 27,
-    'ㇷ': 27, 'ㇸ': 27, 'ㇹ': 27, 'ㇺ': 16, 'ㇻ': 8, 'ㇼ': 8,
-    'ㇽ': 8, 'ㇾ': 8, 'ㇿ': 8, 'ッ': 19, 'っ': 19,
-}
-FINAL_TERM = {'ㄴ': 4, 'ㄱ': 1, 'ㅅ': 19, 'ㅁ': 16, 'ㄹ': 8, 'ㅎ': 27}
 
-SBASE, SFIN = 0xAC00, 0xD7A3
+_VOWEL = {"a": "아", "i": "이", "u": "우", "e": "에", "o": "오"}
+_ONSET = {"": "", "p": "ㅂ", "t": "ㄷ", "k": "ㄱ", "c": "ㅈ", "s": "ㅅ",
+          "h": "ㅎ", "m": "ㅁ", "n": "ㄴ", "r": "ㄹ"}
+_ONSET_ORDER = ["ㄱ", "ㄲ", "ㄴ", "ㄷ", "ㄸ", "ㄹ", "ㅁ", "ㅂ", "ㅃ", "ㅅ",
+                "ㅆ", "ㅇ", "ㅈ", "ㅉ", "ㅊ", "ㅋ", "ㅌ", "ㅍ", "ㅎ"]
+# 收音在「初声—中声—终声」索引里的位置
+_JONG = {"": 0, "k": 1, "n": 4, "t": 7, "r": 8, "m": 16, "p": 17, "s": 19, "ng": 21}
+
+# 元音（含 w / j 半元音）→ 中声
+_V = {
+    "a": "아", "i": "이", "u": "우", "e": "에", "o": "오",
+    "wa": "와", "wi": "위", "we": "웨", "wo": "워",
+    "ya": "야", "yi": "이", "yu": "유", "ye": "예", "yo": "요",
+}
 
 
-def _add_final(last, jong):
-    if SBASE <= ord(last) <= SFIN:
-        code = ord(last) - SBASE
-        cho, jung = divmod(code, 588)[0], (code % 588) // 28
-        return chr(SBASE + cho * 588 + jung * 28 + jong)
-    return last
+def _syl(onset, vowel, coda=""):
+    """拼一个谚文音节：onset 为 ㄱ/ㄴ/… 或 ''（ㅇ），vowel 为 a/i/u/e/o/wa…"""
+    v = _V.get(vowel)
+    if v is None:
+        return ""
+    c = _ONSET_ORDER.index(onset) if onset else 11
+    j = _JONG[coda]
+    # 中声在 v 里的位置由 v 本身决定（借 _V 反查）
+    jung = _JUNG[v]
+    return chr(0xAC00 + c * 588 + jung * 28 + j)
+
+
+# _V 值 → 中声索引
+_JUNG = {"아": 0, "애": 1, "야": 2, "얘": 3, "어": 4, "에": 5, "여": 6, "예": 7,
+         "오": 8, "와": 9, "왜": 10, "외": 11, "요": 12, "우": 13, "워": 14,
+         "웨": 15, "위": 16, "유": 17, "으": 18, "의": 19, "이": 20}
+
+
+def _kana_to_roman(text):
+    s = str(text or "")
+    out, i = [], 0
+    while i < len(s):
+        if s[i:i + 2] in _KANA:
+            out.append(_KANA[s[i:i + 2]])
+            i += 2
+        elif s[i] in _KANA:
+            out.append(_KANA[s[i]])
+            i += 1
+        elif s[i] == "ー":
+            i += 1
+        else:
+            out.append(" ")
+            i += 1
+    return "".join(out)
+
+
+def _parse_onset(cluster):
+    """辅音丛拆成 (前一音节的韵尾, 本音节的声母)。"""
+    # 二合辅音 ch / sh / ts 作为单辅音（均只出现在音节首）
+    if cluster in ("ch", "sh", "ts"):
+        return "", {"ch": "c", "sh": "s", "ts": "t"}[cluster]
+    if cluster.startswith("ch"):
+        return "", "c"
+    if cluster.startswith("sh"):
+        return "", "s"
+    if len(cluster) <= 1:
+        return "", cluster
+    # 多辅音：前面的作韵尾，最后一个作声母
+    return cluster[:-1], cluster[-1]
+
+
+def roman_to_hangul(text):
+    """阿伊努语罗马字 → 谚文近似读音（按 IPA 音位对应）。"""
+    s = str(text or "").strip().lower()
+    if not s:
+        return ""
+    s = s.replace("’", "'")
+    out, i, n = [], 0, len(s)
+    buf = []
+    while i < n:
+        ch = s[i]
+        if ch in " \t\u3000,.;:!?，。！？":
+            i += 1
+            continue
+        if ch == "-":
+            i += 1
+            continue
+        if ch in "aeiouy":
+            # 元音（y 在词尾或辅音前表示 j 韵尾 → 이）
+            j = i
+            if ch == "y":
+                # y 在元音前是声母，单独处理
+                if i + 1 < n and s[i + 1] in "aeiou":
+                    cluster = "".join(buf); buf = []
+                    _, onset = _parse_onset(cluster)
+                    out.append(_syl("ㅇ", "y" + s[i + 1]))
+                    i += 2
+                    continue
+                # y 在元音后/词尾：读 이
+                if out:
+                    out.append("이")
+                    i += 1
+                    continue
+                out.append("이"); i += 1; continue
+            # 找元音前的辅音丛（可能含 w / y 半元音）
+            cluster = "".join(buf); buf = []
+            prev_coda, onset_r = _parse_onset(cluster)
+            if prev_coda:
+                # 挂到上一音节（如果已有音节）
+                if out:
+                    last = out[-1]
+                    code = ord(last[-1])
+                    if 0xAC00 <= code <= 0xD7A3 and (code - 0xAC00) % 28 == 0:
+                        base = code - (code - 0xAC00) % 28
+                        out[-1] = last[:-1] + chr(base + _JONG.get(prev_coda, 0))
+                    else:
+                        out.append("으")
+                else:
+                    out.append(_syl("ㅇ", "u", prev_coda))
+            vowel = ch
+            # 半元音组合：wa/wi/we/wo, ya/yu/ye/yo
+            if onset_r == "w":
+                vowel = "w" + ch
+                onset = "ㅇ"
+            elif onset_r == "y":
+                vowel = "y" + ch
+                onset = "ㅇ"
+            else:
+                onset = _ONSET.get(onset_r, "")
+            if vowel not in _V:
+                vowel = ch
+            out.append(_syl(onset, vowel))
+            i += 1
+            continue
+        buf.append(ch)
+        i += 1
+    # 词尾辅音丛
+    if buf:
+        cluster = "".join(buf)
+        prev_coda, last_r = _parse_onset(cluster) if len(cluster) > 1 else ("", cluster)
+        coda = prev_coda + last_r
+        # 词尾所有辅音都尝试作韵尾（只取第一个可作韵尾的）
+        c = coda[0] if coda else ""
+        if out:
+            last = out[-1]
+            code = ord(last[-1])
+            if 0xAC00 <= code <= 0xD7A3 and (code - 0xAC00) % 28 == 0 and c in _JONG:
+                base = code - (code - 0xAC00) % 28
+                out[-1] = last[:-1] + chr(base + _JONG[c])
+    return " ".join("".join(out).split())
+
+
+def katakana_to_hangul(text):
+    return roman_to_hangul(_kana_to_roman(text))
 
 
 def ain_to_hangul(text):
-    s = str(text or '')
-    out = []
-    i, n = 0, len(s)
-    while i < n:
-        ch = s[i]
-        if ch in FINAL:
-            if out:
-                out[-1] = _add_final(out[-1], FINAL[ch])
-            i += 1
-            continue
-        if ch == 'ー' or ch == ' ' or ch == '\u3000':
-            if ch != 'ー':
-                out.append(' ')
-            i += 1
-            continue
-        two = s[i:i + 2]
-        if len(two) == 2 and two in DIGRAPH:
-            out.append(DIGRAPH[two])
-            i += 2
-            continue
-        if len(two) == 2 and two in S_BASE:
-            out.append(S_BASE[two])
-            i += 2
-            continue
-        if ch in S_BASE:
-            v = S_BASE[ch]
-            if ch == 'ン' or v in FINAL_TERM:
-                if out and SBASE <= ord(out[-1]) <= SFIN:
-                    out[-1] = _add_final(out[-1], FINAL_TERM[v])
-                    i += 1
-                    continue
-                out.append('느' if v == 'ㄴ' else '으')
-            else:
-                out.append(v)
-            i += 1
-            continue
-        out.append(ch)
-        i += 1
-    res = ''.join(out).strip()
-    res = ''.join(ch for ch in res if ch == ' ' or '\uac00' <= ch <= '\ud7a3' or '\u3131' <= ch <= '\u318e')
-    return res or str(text or '')
+    """兼容入口：片假名或罗马字都可，统一按阿伊努语音位转写。"""
+    t = str(text or "")
+    if any(ch in _KANA for ch in t):
+        return katakana_to_hangul(t)
+    return roman_to_hangul(t)
+
+
+def ain_reading(form, roman, sp=None):
+    """阿伊努语卡片朗读文本：优先按罗马字音位（p 字段）转写。
+
+    p 是阿伊努语音位记音（如 sine / tup / ashikne），比片假名更贴近音标；
+    片假名只给写法（如「ト゚」看不出词尾 -p），所以词条以 p 为准。
+    单元 1/2 的「小写假名」符号卡 p 写作 "-k"、"-p" 这类纯韵尾，本身不能成
+    音节，这时回到片假名写法（ク / プ…）按音位读。
+    """
+    r = str(roman or "").strip().lower()
+    if r and not r.startswith("-") and any(c in "aeiou" for c in r):
+        return roman_to_hangul(r)
+    return katakana_to_hangul(sp or form or "")
+
+
+if __name__ == "__main__":
+    for w in ("sine", "tup", "ashikne", "irankarapte", "pirka", "aynu", "kur",
+              "wakka", "chep", "mosir", "chironnup", "pet", "nupuri", "atuy",
+              "chup", "sik", "kisar", "char", "arpa", "itak", "apkas", "iwanke ya"):
+        print("%-14s -> %s" % (w, roman_to_hangul(w)))
+    print("kana:", katakana_to_hangul("シネ"), katakana_to_hangul("ト゚"), katakana_to_hangul("プ"))

@@ -1,0 +1,111 @@
+{
+  "banks": {
+    "ain": {
+      "jobs": 96,
+      "missing": [],
+      "bad_audio": [],
+      "dur_mean": 1.74,
+      "rms_mean": 0.062,
+      "name": "阿伊努语·自设声库 01",
+      "voice": "ko-KR-SunHiNeural",
+      "rate": "-6%",
+      "pitch": "-15Hz",
+      "f0_test": 207.8,
+      "f0_test_repeat": 207.8,
+      "stable": true
+    },
+    "sh": {
+      "jobs": 60,
+      "missing": [],
+      "bad_audio": [],
+      "dur_mean": 1.91,
+      "rms_mean": 0.068
+    },
+    "sc": {
+      "jobs": 59,
+      "missing": [],
+      "bad_audio": [],
+      "dur_mean": 1.98,
+      "rms_mean": 0.071
+    },
+    "nan": {
+      "jobs": 59,
+      "missing": [],
+      "bad_audio": [],
+      "dur_mean": 1.88,
+      "rms_mean": 0.065
+    },
+    "hak": {
+      "jobs": 59,
+      "missing": [],
+      "bad_audio": [],
+      "dur_mean": 1.99,
+      "rms_mean": 0.076
+    },
+    "teo": {
+      "jobs": 59,
+      "missing": [],
+      "bad_audio": [],
+      "dur_mean": 1.9,
+      "rms_mean": 0.07
+    },
+    "wz": {
+      "jobs": 59,
+      "missing": [],
+      "bad_audio": [],
+      "dur_mean": 1.88,
+      "rms_mean": 0.066
+    },
+    "nt": {
+      "jobs": 59,
+      "missing": [],
+      "bad_audio": [],
+      "dur_mean": 1.92,
+      "rms_mean": 0.066
+    },
+    "yue": {
+      "jobs": 366,
+      "missing": [],
+      "bad_audio": [],
+      "dur_mean": 1.87,
+      "rms_mean": 0.063
+    },
+    "ltc": {
+      "jobs": 100,
+      "missing": [],
+      "bad_audio": [],
+      "dur_mean": 1.72,
+      "rms_mean": 0.052
+    },
+    "unified_ko": {
+      "voice": "ko-KR-SunHiNeural",
+      "rate": "-8%",
+      "pitch": "+0Hz",
+      "langs": [
+        "sh",
+        "sc",
+        "nan",
+        "hak",
+        "teo",
+        "wz",
+        "nt",
+        "yue",
+        "ltc"
+      ],
+      "f0_test": 231.9
+    }
+  },
+  "checks": {
+    "hanyin": "80 词 + 20 符号，p/sp 齐全；100 张卡全部按 Baxter 拟音转写，10 个声母读音两两不同（帮 방 / 滂 팡 / 并 뼁 / 明 맹 / 端 돤 …）",
+    "bank_scope": "仅阿伊努语（ain）自设声库；7 门方言 + 粤语 + 汉音汉语走统一韩语声库 ko-KR-SunHiNeural / -8% / +0Hz；其余 71 门语言未设声库",
+    "reading_text": "方言：3.4 原拉丁记音直接朗读；粤语：Jyutping 转谚文；汉音汉语：Baxter 拟音转谚文；阿伊努语：按音位转谚文（无拉丁残留）",
+    "unified_f0": 231.9,
+    "same_as_34": {
+      "bytes_identical": 5386,
+      "diff": 0,
+      "missing": 0,
+      "diff_by_lang": {}
+    }
+  },
+  "ok": true
+}

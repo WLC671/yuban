@@ -2,7 +2,7 @@
 """把 website/ 构建成可发布到 WorkBuddy 云服务的精简站点 website-cloud/。
 
 为什么单独构建（而不是直接发布 website/）：
-1. website/downloads/ 有 5 个安装包共 347.6 MB（PyInstaller exe + APK，文件本身已压缩，
+1. website/downloads/ 有当前版安装包（3.5 为 3 个共约 218 MB：安装包 / 管理员破解版安装包 / APK；PyInstaller exe + APK，文件本身已压缩，
    再压也省不下空间），云发布必然超限。云站点不托管安装包：下载按钮改写为
    GitHub Releases 附件直链（点击即开始下载，不跳版本页）。
 2. assets/audio/companion-of-languages.m4a 与 try/audio/theme.m4a 是同一首主题曲
@@ -27,7 +27,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "website"
 OUT = ROOT / "website-cloud"
-RELEASE_TAG = "v3.4"
+RELEASE_TAG = "v3.5"
 GH_REPO = "WLC671/yubox"
 
 def mb(n: int) -> float:
@@ -149,15 +149,15 @@ def main() -> None:
 
     old_intro = "安装包由本站直接提供，点击按钮即在浏览器开始下载，不跳转 GitHub。"
     new_intro = (
-        "安装包共 5 个、合计约 348 MB，体积较大，由 GitHub Releases 直接托管："
+        "安装包共 3 个、合计约 218 MB（Windows 安装包、管理员破解版安装包、Android APK），由 GitHub Releases 直接托管："
         "点击按钮即开始下载，不跳转版本页。"
     )
     assert old_intro in idx, "找不到下载区引言原文"
     idx = idx.replace(old_intro, new_intro)
     assert idx.count("点击直接下载，不跳转外站 · ") == 2
     idx = idx.replace("点击直接下载，不跳转外站 · ", "点击即开始下载（GitHub Releases 直链） · ")
-    assert "第一次打开需要下载约 56 MB" in idx
-    idx = idx.replace("第一次打开需要下载约 56 MB", f"第一次打开需要下载约 {try_mb} MB")
+    assert "第一次打开需要下载约 57 MB" in idx
+    idx = idx.replace("第一次打开需要下载约 57 MB", f"第一次打开需要下载约 {try_mb} MB")
     assert '<span class="chip">AAC 256 kbps</span>' in idx
     idx = idx.replace('<span class="chip">AAC 256 kbps</span>', '<span class="chip">AAC 128 kbps</span>')
     (OUT / "index.html").write_text(idx, encoding="utf-8", newline="")

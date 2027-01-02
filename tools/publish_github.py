@@ -4,8 +4,8 @@
 用法（在仓库根目录）：
 
     python tools/publish_github.py --dry-run     # 只检查产物与说明，不调用接口
-    python tools/publish_github.py               # 发布 v3.4（建 tag + 发行版 + 传 5 个附件）
-    python tools/publish_github.py --tag v3.4
+    python tools/publish_github.py               # 发布 ORDER 里的版本（建 tag + 发行版 + 传附件）
+    python tools/publish_github.py --tag v3.5    # 只发布 v3.5（3 个附件：安装包 / 管理员破解版安装包 / APK）
     python tools/publish_github.py --update-notes   # 发行版已存在时用 CHANGELOG 覆盖说明
     python tools/publish_github.py --replace        # 同名附件大小不符时删掉重传
     python tools/publish_github.py --prune          # 删掉不在清单里的旧附件（例如改名前的旧附件名）
@@ -39,12 +39,17 @@ import urllib.request
 API = "https://api.github.com"
 UPLOADS = "https://uploads.github.com"
 OWNER = "WLC671"
-REPO = "yuban"
+REPO = "yubox"
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 # 每个版本要上传的附件：(本机路径, 平台说明)。路径相对仓库根目录。
 VERSION_SPECS = {
+    "v3.5": [
+        ("release/发行版产物/百语匣-3.5-安装包.exe", "Yubox-3.5-Setup.exe", "Windows 10/11 x64 — NSIS installer, per-user"),
+        ("release/发行版产物/百语匣-管理员版-3.5-安装包.exe", "Yubox-Admin-3.5-Setup.exe", "Windows 10/11 x64 — admin (unlocked) NSIS installer"),
+        ("release/发行版产物/百语匣-3.5.apk", "Yubox-3.5.apk", "Android 7.0+ — versionCode 19 / versionName 3.5"),
+    ],
     "v3.4": [
         ("release/发行版产物/百语匣-3.4-安装包.exe", "Yubox-3.4-Setup.exe", "Windows 10/11 x64 — NSIS installer, per-user"),
         ("release/发行版产物/百语匣-管理员版-3.4-安装包.exe", "Yubox-Admin-3.4-Setup.exe", "Windows 10/11 x64 — admin (unlocked) NSIS installer"),
@@ -53,9 +58,9 @@ VERSION_SPECS = {
         ("release/发行版产物/百语匣-3.4.apk", "Yubox-3.4.apk", "Android 7.0+ — versionCode 18 / versionName 3.4"),
     ],
 }
-ORDER = ["v3.4"]
+ORDER = ["v3.4", "v3.5"]
 # GitHub 发行版标题用英文品牌名 Yubox（与附件名一致；旧名「语伴 / Yuban」只在历史归档里出现；日文名 ビャクゴヾウ）
-BRAND = {"v3.4": "Yubox"}
+BRAND = {"v3.4": "Yubox", "v3.5": "Yubox"}
 
 
 def die(msg):

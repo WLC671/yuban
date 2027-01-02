@@ -12,10 +12,11 @@ from i18n_v2 import V2
 from i18n_v21 import V21
 from i18n_more import MORE
 from lang_names import LOCAL_NAMES
+from brand_names import BRAND
 from proper_nouns import NORM_PROPER as PROPER_NOUNS
 from translate_data import build_dict as _build_dict
 
-VERSION = "3.4"
+VERSION = "3.5"
 
 # 之后陆续上线的活动语言（只显示名字，做一门加一门）；夏威夷语已在 2.1 正式上线
 ACTIVITY_SOON = ["Kernewek"]
@@ -45,6 +46,12 @@ LOGOS = {
     "lo": "ຍູບານ", "km": "យូបាន", "my": "ယူဘန်", "si": "යුබාන්", "ne": "युबान", "dz": "ཡུ་བན",
     "so": "yuban", "zu": "yuban", "xh": "yuban", "nv": "yuban", "ay": "yuban", "mi": "yuban",
 }
+
+# 3.4 修订：图标文字变体里的界面语言改取各自品牌名（见 brand_names.py）；
+# 方言 / 盲文等非界面语言（sh、sc、nan、hak、teo、wz、nt、brl）保留原值。
+for _k, _n in BRAND.items():
+    if _k in LOGOS:
+        LOGOS[_k] = _n
 
 # 新增文案：key -> [zh, en, ja, ko, es, de]（fr/ru 见 i18n_fr_ru）
 EXTRA = {
@@ -527,6 +534,18 @@ for _lang in NATIVE_LANGS:
     _d = dict(UI_BY_LANG[_base])
     _d.update(MORE.get(_lang, {}))
     UI_BY_LANG[_lang] = _d
+
+# 3.4 修订：品牌名按界面语言本地化（英文 Yubox / 日文 ビャクゴヾウ / 中文 百语匣，其余各语言自构词）
+# appFull 只换品牌前缀，" · 从零到会"那段保留各语言原有译法。
+for _lg, _nm in BRAND.items():
+    if _lg not in UI_BY_LANG:
+        continue
+    _row = UI_BY_LANG[_lg]
+    _old = _row.get("appName") or ""
+    _full = _row.get("appFull") or ""
+    _suf = _full[len(_old):] if (_old and _full.startswith(_old)) else ""
+    _row["appName"] = _nm
+    _row["appFull"] = _nm + _suf
 
 # 3.0：伪发音标记（卡片上「伪音」）。各语言给个短标签，未覆盖的回退英文。
 _PSEUDO_TAG = {"zh": "伪音", "zh-CN": "伪音", "zh-TW": "偽音", "zh-SG": "伪音",
