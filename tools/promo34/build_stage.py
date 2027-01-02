@@ -878,9 +878,11 @@ def _():
 @shot('s5-10')
 def _():
     h = left('官网', '官网、仓库都在这', '官网可在线试用；GitHub 与 Gitee 双仓库同步发布', top=110, w=700)
-    h += ('<div style="position:absolute;left:800px;top:150px;width:1060px;text-align:center" data-in="0.30" data-anim="pop">'
-          '<span class="bigpill"><small>官网</small>www.companionoflanguage.com</span></div>')
-    h += ('<div class="repoline" style="left:800px;top:300px;width:1060px" data-in="0.65" data-anim="fade">'
+    h += ('<div style="position:absolute;left:800px;top:132px;width:1060px;text-align:center" data-in="0.30" data-anim="pop">'
+          '<span class="bigpill"><small>官网</small>yuboxlan.app.workbuddy.host</span></div>')
+    h += ('<div class="shareline" style="left:800px;top:250px;width:1060px" data-in="0.48" data-anim="fade">'
+          '<span class="k">临时官网 · 访问需带分享码</span><span class="v">?sharecode=F4XEPIXSV2</span></div>')
+    h += ('<div class="repoline" style="left:800px;top:322px;width:1060px" data-in="0.65" data-anim="fade">'
           '<span class="chip">GitHub · WLC671/yuban</span><span class="chip">Gitee · wlc_flies/yuban</span>'
           '<span class="chip gold">在线试用 · 打开网页就能学</span></div>')
     h += win('site_home', 990, 420, di=0.80, crop=(0, 0, 1920, 1080, 700))
@@ -913,7 +915,8 @@ def _():
     h += '<div class="endcn" data-in="0.40" data-anim="up">百语匣</div>'
     h += '<div class="enden" data-in="0.70" data-anim="up">YUBOX　·　ビャクゴヾウ</div>'
     h += '<div class="endtag" data-in="0.95" data-anim="fade">原名 语伴 Yuban　·　从零到会　·　v3.4　·　免费开源</div>'
-    h += '<div class="endpill" data-in="1.25" data-anim="pop"><span class="bigpill" style="font-size:42px;padding:18px 42px"><small style="font-size:23px">官网</small>www.companionoflanguage.com</span></div>'
+    h += '<div class="endpill" data-in="1.25" data-anim="pop"><span class="bigpill" style="font-size:42px;padding:18px 42px"><small style="font-size:23px">官网</small>yuboxlan.app.workbuddy.host</span></div>'
+    h += '<div class="endshare" data-in="1.42" data-anim="fade"><span class="k">临时官网 · 访问需带分享码</span><span class="v">?sharecode=F4XEPIXSV2</span></div>'
     h += '<div class="endrepo" data-in="1.60" data-anim="fade">GitHub · WLC671/yuban　　·　　Gitee · wlc_flies/yuban　　·　　Windows / Android / 浏览器</div>'
     h += '<div class="endthx" data-in="1.95" data-anim="fade">往期：语伴 2.2 · 3.0 · 3.1——谢谢一路看过来的你</div>'
     h += '<div class="blackout" data-in="4.5" data-dur="1.4" data-anim="fade"></div>'
@@ -1170,6 +1173,11 @@ h2 { display: inline-block; }
 .endtag { position: absolute; left: 0; top: 502px; width: 1920px; text-align: center; font-size: 31px; color: #e9e4ff; letter-spacing: 3px; }
 .endpill { position: absolute; left: 0; top: 606px; width: 1920px; text-align: center; }
 .endrepo { position: absolute; left: 0; top: 786px; width: 1920px; text-align: center; font-size: 27px; color: #cfc8f2; letter-spacing: 2px; font-family: "Segoe UI", "Microsoft YaHei", sans-serif; }
+.shareline { position: absolute; display: flex; align-items: center; justify-content: center; gap: 14px; }
+.endshare { position: absolute; left: 0; top: 716px; width: 1920px; display: flex; align-items: center; justify-content: center; gap: 14px; }
+.shareline .k, .endshare .k { font-size: 22px; color: #cfc8f2; letter-spacing: 2px; }
+.shareline .v, .endshare .v { font-family: Consolas, "Cascadia Mono", "Segoe UI", monospace; font-size: 27px; font-weight: 800; color: #ffe2a8;
+          letter-spacing: 1px; padding: 5px 16px; border-radius: 12px; background: rgba(255,190,90,.12); border: 1px solid rgba(255,200,120,.5); }
 .endthx { position: absolute; left: 0; top: 872px; width: 1920px; text-align: center; font-size: 25px; color: #9b90d6; letter-spacing: 2px; }
 .blackout { position: absolute; inset: 0; background: #05030f; opacity: 0; pointer-events: none; }
 
