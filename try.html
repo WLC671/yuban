@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>在线试用 · 语伴 Yuban</title>
-<meta name="description" content="直接在浏览器里试用语伴 Yuban：80 门语言、理科 6 科、文言文、Python 编译器。学习记录自动保存在本机浏览器。">
+<title>在线试用 · 百语匣 Yubox</title>
+<meta name="description" content="直接在浏览器里试用百语匣 Yubox（ビャクゴヾウ，v3.4）：80 门语言、理科 6 科、编程 2 门、文言文、编译器、22 期历史地图。学习记录自动保存在本机浏览器。">
 <meta name="theme-color" content="#6366f1">
 <link rel="icon" type="image/png" href="assets/icon.png">
 <style>
@@ -66,11 +66,11 @@
 <body>
 
 <header class="try-bar">
-  <a class="try-home" href="index.html" aria-label="返回语伴官网" title="返回语伴官网"><span aria-hidden="true">←</span><span class="lbl">返回官网</span></a>
+  <a class="try-home" href="index.html" aria-label="返回百语匣官网" title="返回百语匣官网"><span aria-hidden="true">←</span><span class="lbl">返回官网</span></a>
   <div class="try-title">
     <img src="assets/icon.png" alt="" width="24" height="24">
-    <span>语伴 · 在线试用</span>
-    <span class="ver">v3.2</span>
+    <span>百语匣 · 在线试用</span>
+    <span class="ver">v3.4</span>
   </div>
   <div class="try-right">
     <span class="try-save" id="saveState" role="status" aria-live="polite">进度自动保存在此浏览器</span>
@@ -81,10 +81,10 @@
 </header>
 
 <div class="try-stage">
-  <iframe id="appFrame" src="try/index.html" title="语伴 · 在线试用" allow="autoplay; fullscreen; clipboard-write"></iframe>
+  <iframe id="appFrame" src="try/index.html" title="百语匣 · 在线试用" allow="autoplay; fullscreen; clipboard-write"></iframe>
   <div class="try-loading" id="loading">
     <div class="spinner" aria-hidden="true"></div>
-    <b>正在加载语伴…</b>
+    <b>正在加载百语匣…</b>
     <small>首次加载约 55 MB（发音音频按需加载），之后浏览器会缓存。加载完成后，你的学习进度会自动保存在本机。</small>
   </div>
 </div>
@@ -164,7 +164,7 @@
     var blob = new Blob([raw], { type: 'application/json;charset=utf-8' });
     var a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = '语伴-在线试玩存档-' + fmtFileDate() + '.json';
+    a.download = '百语匣-在线试玩存档-' + fmtFileDate() + '.json';
     document.body.appendChild(a);
     a.click();
     a.remove();
@@ -184,7 +184,7 @@
       var data;
       try { data = JSON.parse(txt); } catch (e) { data = null; }
       if (!data || typeof data !== 'object' || !data.data || typeof data.data !== 'object') {
-        toast('这不是有效的语伴备份文件（应为在试用页导出的 JSON）。');
+        toast('这不是有效的百语匣备份文件（应为在试用页导出的 JSON）。');
         return;
       }
       if (!window.confirm('导入会覆盖当前浏览器里的在线试玩记录，确定继续吗？')) return;

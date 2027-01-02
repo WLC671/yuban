@@ -265,6 +265,12 @@ h1,h2,h3,h4{font-weight:800;letter-spacing:-.015em}
 .dl-foot{margin:30px 0 0;text-align:center;font-size:.84rem;color:var(--muted)}
 .dl-foot a{color:var(--primary-d);font-weight:600;text-decoration:none}
 .dl-foot a:hover{text-decoration:underline}
+.sha{max-width:900px;margin:22px auto 0;padding:4px 22px;background:var(--surface);border:1px solid var(--line);border-radius:18px;font-size:.82rem;color:var(--muted)}
+.sha summary{cursor:pointer;padding:13px 0;font-weight:700;color:var(--text);line-height:1.5}
+.sha ul{list-style:none;margin:0 0 12px;padding:0}
+.sha li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;padding:8px 0;border-top:1px dashed var(--line);font-family:ui-monospace,Consolas,monospace;font-size:.78rem}
+.sha li b{font-weight:600;color:var(--text)}
+.sha li span{word-break:break-all}
 
 /* ---------- 主题曲 ---------- */
 .music{
