@@ -70,6 +70,7 @@ __pycache__/
 .pages-build/
 .work-src/
 website/
+website-cloud/
 website-downloads/
 output/
 .wbapp_*
