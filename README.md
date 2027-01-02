@@ -86,7 +86,7 @@
 
 | 版本 | 平台 | GitHub 下载（英文说明） | Gitee 镜像（中文说明） |
 | :--- | :--- | :--- | :--- |
-| **v3.5（当前最新 · 2027-01-02）** | Windows 10/11 · Android 7.0+ | [前往 v3.5 下载](https://github.com/WLC671/yubox/releases/tag/v3.5) | [v3.5 中文说明](https://gitee.com/wlc_flies/yuban/releases/tag/v3.5)（Gitee 无附件，配额已满） |
+| **v3.5（当前最新 · 2027-01-02，已发布）** | Windows 10/11（安装包）· Android 7.0+ | [前往 v3.5 下载](https://github.com/WLC671/yubox/releases/tag/v3.5) | [v3.5 标签页](https://gitee.com/wlc_flies/yuban/releases/tag/v3.5)（Gitee 无附件，配额已满） |
 | v3.4（2027-01-01） | Windows 10/11 · Android 7.0+ | [前往 v3.4 下载](https://github.com/WLC671/yubox/releases/tag/v3.4) | [v3.4 中文说明](https://gitee.com/wlc_flies/yuban/releases/tag/v3.4)（Gitee 无附件，配额已满） |
 | v3.3（2026-12-28） | Windows 10/11 · Android 7.0+ | [前往 v3.3](https://github.com/WLC671/yubox/releases/tag/v3.3) | [前往 v3.3](https://gitee.com/wlc_flies/yuban/releases/tag/v3.3) |
 | v3.2（2026-12-27） | Windows 10/11 · Android 7.0+ | [前往 v3.2](https://github.com/WLC671/yubox/releases/tag/v3.2) | [前往 v3.2](https://gitee.com/wlc_flies/yuban/releases/tag/v3.2) |
@@ -105,7 +105,7 @@
 | `百语匣-3.5-管理员破解版.exe` | —（不发布） | 70.5 MB | Windows 管理员版绿色版，**仅本地归档，不上传** |
 | `百语匣-3.5.apk` | `Yubox-3.5.apk` | 67.2 MB | Android 7.0+，`versionCode 19` / `versionName 3.5`，与 3.0 起同一签名可覆盖安装 |
 
-> v3.5 已发布到 [GitHub Releases v3.5](https://github.com/WLC671/yubox/releases/tag/v3.5)（3 个附件：`Yubox-3.5-Setup.exe`、`Yubox-Admin-3.5-Setup.exe`、`Yubox-3.5.apk`）；两个免安装单文件只保留在本地归档 `release/发行版产物/`（与 `SHA256SUMS.txt`），不发布。官网下载区与云站点同步为这 3 个文件（`website/downloads/` 放同名 ASCII 文件，共约 218 MB）。
+> v3.5 已发布到 [GitHub Releases v3.5](https://github.com/WLC671/yubox/releases/tag/v3.5)（3 个附件：`Yubox-3.5-Setup.exe`、`Yubox-Admin-3.5-Setup.exe`、`Yubox-3.5.apk`）；两个免安装单文件只保留在本地归档 `release/发行版产物/`（与 `SHA256SUMS.txt`），不发布。官网下载区与云站点同步为这 3 个文件（`website/downloads/` 放同名 ASCII 文件，共约 218 MB）；正式官网 <https://www.companionoflanguage.com>（gh-pages）与云站点 <https://yuboxlan.app.workbuddy.host/?sharecode=F4XEPIXSV2> 均已更新到 3.5。
 
 **v3.4 附件（2027-01-01 打包，Windows 与 Android 同步、功能一致）**
 
